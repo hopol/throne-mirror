@@ -31,11 +31,11 @@ namespace Configs::SettingsSchema {
         UiLogLines = 1u << 18,
         UiLogFont = 1u << 19,
         UiLogFilter = 1u << 20,
-        UiMode = 1u << 21,
         UiProfileList = 1u << 22,
         UiTrafficStats = 1u << 23,
         UiShortcuts = 1u << 24,
         UiMirrors = 1u << 25,
+        UiDashboard = 1u << 26,
     };
 
     // For the members whose type has no generic encoding (the shortcut map, the VLESS preference enum).

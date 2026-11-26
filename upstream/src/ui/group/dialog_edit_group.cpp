@@ -15,7 +15,6 @@
 #include "include/global/RunningProfiles.hpp"
 #include "include/global/Validation.hpp"
 #include "include/ui/group/dialog_edit_group_advanced.h"
-#include "include/ui/utils/UiMode.h"
 #include "include/ui/utils/ValidationForm.h"
 
 
@@ -83,8 +82,8 @@ DialogEditGroup::DialogEditGroup(const std::shared_ptr<Configs::Group> &ent, QWi
     ui->type->setCurrentIndex(ent->url.isEmpty() ? 0 : 1);
     ui->type->currentIndexChanged(ui->type->currentIndex());
     ui->cat_share->setVisible(false);
-    CACHE.front_proxy = ent->front_proxy_id;
-    LANDING.landing_proxy = ent->landing_proxy_id;
+    loadedFrontProxy = CACHE.front_proxy = ent->front_proxy_id;
+    loadedLandingProxy = LANDING.landing_proxy = ent->landing_proxy_id;
 
     if (ent->id >= 0) { // already a group
         ui->type->setDisabled(true);
@@ -106,7 +105,7 @@ DialogEditGroup::DialogEditGroup(const std::shared_ptr<Configs::Group> &ent, QWi
         auto group = Configs::dataManager->groupsRepo->GetGroup(groupID);
         if (!group) continue;
         const QString prefix = "[" + group->name + "] ";
-        for (int profileID : group->profiles) {
+        for (int profileID : group->DisplayedProfiles()) {
             if (selectorIDs.contains(profileID)) continue;
             auto it = idToName.constFind(profileID);
             if (it == idToName.constEnd()) continue;
@@ -229,6 +228,7 @@ DialogEditGroup::DialogEditGroup(const std::shared_ptr<Configs::Group> &ent, QWi
         QStringList links;
         auto profiles = Configs::dataManager->profilesRepo->GetProfileBatch(ent->Profiles());
         for (const auto &profile: profiles) {
+            if (profile->outbound->invalid) continue;
             auto link = profile->outbound->ExportToLink();
             if (link.isEmpty()) link = profile->outbound->ExportJsonLink();
             links += link;
@@ -240,13 +240,12 @@ DialogEditGroup::DialogEditGroup(const std::shared_ptr<Configs::Group> &ent, QWi
         QStringList links;
         auto profiles = Configs::dataManager->profilesRepo->GetProfileBatch(ent->Profiles());
         for (const auto &profile: profiles) {
-            links += profile->outbound->ExportJsonLink();
+            if (!profile->outbound->invalid) links += profile->outbound->ExportJsonLink();
         }
         QApplication::clipboard()->setText(links.join("\n"));
         MessageBoxInfo(software_name, tr("Copied"));
     });
 
-    UiMode::Apply(this);
     ui->name->setFocus();
     form->markAll();
 
@@ -306,9 +305,9 @@ void DialogEditGroup::accept() {
     }
     ent->route_id = routeId;
     ent->import_sub_route = !newUrl.isEmpty() && ui->import_sub_route->isChecked();
-    // Written only when changed here: deleting the profile meanwhile cleared the live pointer, and OK must not restore it.
-    if (const int front = resolve_proxy_selection(ui->front_proxy, CACHE.front_proxy); front != CACHE.front_proxy) ent->front_proxy_id = front;
-    if (const int landing = resolve_proxy_selection(ui->landing_proxy, LANDING.landing_proxy); landing != LANDING.landing_proxy) {
+    // Written only when changed from the loaded value: deleting the profile meanwhile cleared the live pointer, and OK must not restore it.
+    if (const int front = resolve_proxy_selection(ui->front_proxy, CACHE.front_proxy); front != loadedFrontProxy) ent->front_proxy_id = front;
+    if (const int landing = resolve_proxy_selection(ui->landing_proxy, LANDING.landing_proxy); landing != loadedLandingProxy) {
         ent->landing_proxy_id = landing;
     }
     QDialog::accept();

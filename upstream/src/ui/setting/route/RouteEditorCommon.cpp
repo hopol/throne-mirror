@@ -77,7 +77,7 @@ namespace RouteEditor {
             for (const int groupId : Configs::dataManager->groupsRepo->GetGroupsTabOrder()) {
                 const auto group = Configs::dataManager->groupsRepo->GetGroup(groupId);
                 if (group == nullptr) continue;
-                for (const int profileId : group->profiles) {
+                for (const int profileId : group->DisplayedProfiles()) {
                     const auto it = next.names.constFind(profileId);
                     if (it == next.names.cend()) continue;
                     const QString label = QStringLiteral("[%1] %2").arg(group->name, it.value());
@@ -321,7 +321,7 @@ namespace RouteEditor {
         switch (then) {
             case Then::Proxy: return tr("Proxy");
             case Then::Direct: return tr("Direct");
-            case Then::NoWarp: return tr("Proxy without WARP");
+            case Then::NoWarp: return tr("Proxy without exit");
             case Then::Block: return tr("Block");
             case Then::HijackDns: return tr("Hijack DNS");
             case Then::Sniff: return tr("Sniff");
@@ -479,9 +479,9 @@ namespace RouteEditor {
             {"outbound", QT_TRANSLATE_NOOP("RouteEditor", "Outbound")},
             {"override_address", QT_TRANSLATE_NOOP("RouteEditor", "Override address")},
             {"override_port", QT_TRANSLATE_NOOP("RouteEditor", "Override port")},
-            {"tls_fragment", QT_TRANSLATE_NOOP("RouteEditor", "Fragment the TLS handshake")},
+            {"tls_fragment", QT_TRANSLATE_NOOP("RouteEditor", "Fragment TLS")},
             {"tls_fragment_fallback_delay", QT_TRANSLATE_NOOP("RouteEditor", "Fallback delay")},
-            {"tls_record_fragment", QT_TRANSLATE_NOOP("RouteEditor", "Split into TLS records")},
+            {"tls_record_fragment", QT_TRANSLATE_NOOP("RouteEditor", "Fragment TLS")},
             {"tls_spoof", QT_TRANSLATE_NOOP("RouteEditor", "Spoof SNI")},
             {"tls_spoof_method", QT_TRANSLATE_NOOP("RouteEditor", "Spoof method")},
             {"method", QT_TRANSLATE_NOOP("RouteEditor", "Reject with")},

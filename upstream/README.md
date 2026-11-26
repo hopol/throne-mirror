@@ -47,7 +47,6 @@ brew install --cask throneproj/tap/throne
 - Mieru
 - Snell
 - NaïveProxy
-- Juicity
 - TrustTunnel
 - ShadowTLS
 - WireGuard

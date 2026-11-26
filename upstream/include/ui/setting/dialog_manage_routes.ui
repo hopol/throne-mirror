@@ -29,9 +29,6 @@
          <property name="title">
           <string>Domain Strategy</string>
          </property>
-         <property name="uiLevel" stdset="0">
-          <string notr="true">advanced</string>
-         </property>
          <layout class="QGridLayout" name="domain_strategy_layout">
           <item row="0" column="0">
            <widget class="QLabel" name="label_3">
@@ -44,18 +41,12 @@
             <property name="buddy">
              <cstring>default_domain_strategy</cstring>
             </property>
-            <property name="uiLevel" stdset="0">
-             <string notr="true">advanced</string>
-            </property>
            </widget>
           </item>
           <item row="0" column="1">
            <widget class="QComboBox" name="default_domain_strategy">
             <property name="editable">
              <bool>false</bool>
-            </property>
-            <property name="uiLevel" stdset="0">
-             <string notr="true">advanced</string>
             </property>
            </widget>
           </item>
@@ -70,18 +61,12 @@
             <property name="buddy">
              <cstring>domainStrategyCombo</cstring>
             </property>
-            <property name="uiLevel" stdset="0">
-             <string notr="true">advanced</string>
-            </property>
            </widget>
           </item>
           <item row="1" column="1">
            <widget class="QComboBox" name="domainStrategyCombo">
             <property name="editable">
              <bool>false</bool>
-            </property>
-            <property name="uiLevel" stdset="0">
-             <string notr="true">advanced</string>
             </property>
            </widget>
           </item>
@@ -97,7 +82,7 @@
           <item row="0" column="0">
            <layout class="QHBoxLayout" name="route_profiles_row">
             <item>
-             <widget class="QListWidget" name="route_profiles"/>
+             <widget class="ReorderListWidget" name="route_profiles"/>
             </item>
             <item>
              <layout class="QVBoxLayout" name="route_buttons">
@@ -178,9 +163,6 @@
          <property name="title">
           <string>Updates</string>
          </property>
-         <property name="uiLevel" stdset="0">
-          <string notr="true">advanced</string>
-         </property>
          <layout class="QGridLayout" name="route_updates_layout">
           <item row="0" column="0">
            <widget class="QLabel" name="label_route_auto_update">
@@ -192,9 +174,6 @@
             </property>
             <property name="text">
              <string>Routing profiles auto update</string>
-            </property>
-            <property name="uiLevel" stdset="0">
-             <string notr="true">advanced</string>
             </property>
            </widget>
           </item>
@@ -211,18 +190,12 @@
               <property name="text">
                <string>Enable</string>
               </property>
-              <property name="uiLevel" stdset="0">
-               <string notr="true">advanced</string>
-              </property>
              </widget>
             </item>
             <item>
              <widget class="QLabel" name="label_route_auto_update_interval">
               <property name="text">
                <string>Interval (minute, invalid if less than 30)</string>
-              </property>
-              <property name="uiLevel" stdset="0">
-               <string notr="true">advanced</string>
               </property>
              </widget>
             </item>
@@ -233,9 +206,6 @@
                 <horstretch>0</horstretch>
                 <verstretch>0</verstretch>
                </sizepolicy>
-              </property>
-              <property name="uiLevel" stdset="0">
-               <string notr="true">advanced</string>
               </property>
              </widget>
             </item>
@@ -249,16 +219,10 @@
             <property name="buddy">
              <cstring>ruleset_mirror</cstring>
             </property>
-            <property name="uiLevel" stdset="0">
-             <string notr="true">advanced</string>
-            </property>
            </widget>
           </item>
           <item row="1" column="1">
            <widget class="QComboBox" name="ruleset_mirror">
-            <property name="uiLevel" stdset="0">
-             <string notr="true">advanced</string>
-            </property>
             <item>
              <property name="text">
               <string>GitHub</string>
@@ -289,6 +253,35 @@
               <string>jsDelivr(CDN)</string>
              </property>
             </item>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="ip_lists_box">
+         <property name="title">
+          <string>IP Lists</string>
+         </property>
+         <layout class="QGridLayout" name="ip_lists_layout" columnstretch="1,0">
+          <item row="0" column="0">
+           <widget class="QLabel" name="ip_lists_hint">
+            <property name="text">
+             <string>Address and resolver lists that profiles, groups and DNS tunnels use.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="colorRole" stdset="0">
+             <string notr="true">muted</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QPushButton" name="manage_ip_lists">
+            <property name="text">
+             <string>Manage IP lists</string>
+            </property>
            </widget>
           </item>
          </layout>
@@ -374,9 +367,6 @@
               <property name="text">
                <string>Disable IPv6</string>
               </property>
-              <property name="uiLevel" stdset="0">
-               <string notr="true">advanced</string>
-              </property>
              </widget>
             </item>
            </layout>
@@ -407,9 +397,6 @@
               <property name="text">
                <string>Disable IPv6</string>
               </property>
-              <property name="uiLevel" stdset="0">
-               <string notr="true">advanced</string>
-              </property>
              </widget>
             </item>
            </layout>
@@ -425,16 +412,10 @@
             <property name="buddy">
              <cstring>local_override</cstring>
             </property>
-            <property name="uiLevel" stdset="0">
-             <string notr="true">advanced</string>
-            </property>
            </widget>
           </item>
           <item row="3" column="1">
            <widget class="QLineEdit" name="local_override">
-            <property name="uiLevel" stdset="0">
-             <string notr="true">advanced</string>
-            </property>
            </widget>
           </item>
          </layout>
@@ -444,9 +425,6 @@
         <widget class="QGroupBox" name="dns_resolution_box">
          <property name="title">
           <string>Resolution</string>
-         </property>
-         <property name="uiLevel" stdset="0">
-          <string notr="true">advanced</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_2">
           <item>
@@ -459,9 +437,6 @@
               <property name="text">
                <string>Enable DNS routing</string>
               </property>
-              <property name="uiLevel" stdset="0">
-               <string notr="true">advanced</string>
-              </property>
              </widget>
             </item>
             <item>
@@ -471,9 +446,6 @@
               </property>
               <property name="text">
                <string>Respect hosts file</string>
-              </property>
-              <property name="uiLevel" stdset="0">
-               <string notr="true">advanced</string>
               </property>
              </widget>
             </item>
@@ -488,9 +460,6 @@
               <property name="text">
                <string>Predefined Answers</string>
               </property>
-              <property name="uiLevel" stdset="0">
-               <string notr="true">advanced</string>
-              </property>
              </widget>
             </item>
            </layout>
@@ -502,9 +471,6 @@
               <property name="text">
                <string>Enable FakeIP</string>
               </property>
-              <property name="uiLevel" stdset="0">
-               <string notr="true">advanced</string>
-              </property>
              </widget>
             </item>
             <item>
@@ -514,9 +480,6 @@
               </property>
               <property name="text">
                <string>Disable IPv6 for FakeIP</string>
-              </property>
-              <property name="uiLevel" stdset="0">
-               <string notr="true">advanced</string>
               </property>
              </widget>
             </item>
@@ -548,9 +511,6 @@
          </property>
          <property name="title">
           <string>Advanced</string>
-         </property>
-         <property name="uiLevel" stdset="0">
-          <string notr="true">advanced</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_5">
           <item>
@@ -650,12 +610,12 @@
            </layout>
           </item>
           <item row="1" column="0">
-           <layout class="QVBoxLayout" name="enable_warp_option">
+           <layout class="QVBoxLayout" name="exit_warp_option">
             <property name="spacing">
              <number>2</number>
             </property>
             <item>
-             <widget class="QRadioButton" name="enable_warp">
+             <widget class="QRadioButton" name="exit_warp">
               <property name="toolTip">
                <string>Send traffic out through WARP, for services that block other VPNs.</string>
               </property>
@@ -665,37 +625,10 @@
              </widget>
             </item>
             <item>
-             <widget class="QLabel" name="enable_warp_hint">
+             <widget class="QLabel" name="exit_warp_hint">
               <property name="text">
                <string>WARP runs over the selected profile.</string>
               </property>
-              <property name="wordWrap">
-               <bool>true</bool>
-              </property>
-              <property name="colorRole" stdset="0">
-               <string notr="true">muted</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item row="2" column="0">
-           <layout class="QVBoxLayout" name="enable_tor_option">
-            <property name="spacing">
-             <number>2</number>
-            </property>
-            <item>
-             <widget class="QRadioButton" name="enable_tor">
-              <property name="toolTip">
-               <string>Send proxied traffic out through Tor over the selected profile; TCP only.</string>
-              </property>
-              <property name="text">
-               <string notr="true">Tor</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QLabel" name="tor_status">
               <property name="wordWrap">
                <bool>true</bool>
               </property>
@@ -750,197 +683,37 @@
             </item>
            </widget>
           </item>
-          <item row="1" column="0" colspan="2">
-           <widget class="QGroupBox" name="warp_wg_box">
-            <property name="title">
-             <string notr="true">WireGuard</string>
+          <item row="1" column="0">
+           <widget class="QLabel" name="warp_ep_l">
+            <property name="text">
+             <string>Endpoint</string>
             </property>
-            <property name="uiLevel" stdset="0">
-             <string notr="true">advanced</string>
+            <property name="buddy">
+             <cstring>warp_ep</cstring>
             </property>
-            <layout class="QFormLayout" name="warp_wg_form">
-             <item row="0" column="0">
-              <widget class="QLabel" name="label_7">
-               <property name="text">
-                <string>Endpoint</string>
-               </property>
-               <property name="buddy">
-                <cstring>warp_ep</cstring>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="1">
-              <widget class="QLineEdit" name="warp_ep"/>
-             </item>
-             <item row="1" column="0">
-              <widget class="QLabel" name="label_4">
-               <property name="text">
-                <string>Private Key</string>
-               </property>
-               <property name="buddy">
-                <cstring>warp_private_key</cstring>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="1">
-              <widget class="QLineEdit" name="warp_private_key"/>
-             </item>
-             <item row="2" column="0">
-              <widget class="QLabel" name="label_5">
-               <property name="text">
-                <string>Public Key</string>
-               </property>
-               <property name="buddy">
-                <cstring>warp_public_key</cstring>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="1">
-              <widget class="QLineEdit" name="warp_public_key"/>
-             </item>
-             <item row="3" column="0">
-              <widget class="QLabel" name="label_12">
-               <property name="text">
-                <string>Interface Addresses</string>
-               </property>
-               <property name="buddy">
-                <cstring>warp_ifc_addrs</cstring>
-               </property>
-              </widget>
-             </item>
-             <item row="3" column="1">
-              <widget class="QLineEdit" name="warp_ifc_addrs"/>
-             </item>
-             <item row="4" column="0">
-              <widget class="QLabel" name="label">
-               <property name="text">
-                <string>Reserved</string>
-               </property>
-               <property name="buddy">
-                <cstring>warp_reserved</cstring>
-               </property>
-              </widget>
-             </item>
-             <item row="4" column="1">
-              <widget class="QLineEdit" name="warp_reserved"/>
-             </item>
-            </layout>
            </widget>
           </item>
-          <item row="2" column="0" colspan="2">
-           <widget class="QGroupBox" name="warp_masque_box">
-            <property name="title">
-             <string notr="true">MASQUE</string>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="warp_ep"/>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="warp_masque_ep"/>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="warp_ifc_addrs_l">
+            <property name="text">
+             <string>Interface Addresses</string>
             </property>
-            <property name="uiLevel" stdset="0">
-             <string notr="true">advanced</string>
+            <property name="buddy">
+             <cstring>warp_ifc_addrs</cstring>
             </property>
-            <layout class="QFormLayout" name="warp_masque_form">
-             <item row="0" column="0">
-              <widget class="QLabel" name="warp_masque_ep_l">
-               <property name="text">
-                <string>Endpoint</string>
-               </property>
-               <property name="buddy">
-                <cstring>warp_masque_ep</cstring>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="1">
-              <widget class="QLineEdit" name="warp_masque_ep"/>
-             </item>
-             <item row="1" column="0">
-              <widget class="QLabel" name="warp_masque_private_key_l">
-               <property name="text">
-                <string>Private Key</string>
-               </property>
-               <property name="buddy">
-                <cstring>warp_masque_private_key</cstring>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="1">
-              <widget class="QLineEdit" name="warp_masque_private_key"/>
-             </item>
-             <item row="2" column="0">
-              <widget class="QLabel" name="warp_masque_peer_public_key_l">
-               <property name="toolTip">
-                <string>Base64 DER of the server's public key. When set, it pins the server certificate.</string>
-               </property>
-               <property name="text">
-                <string>Peer Public Key</string>
-               </property>
-               <property name="buddy">
-                <cstring>warp_masque_peer_public_key</cstring>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="1">
-              <widget class="QLineEdit" name="warp_masque_peer_public_key"/>
-             </item>
-             <item row="3" column="0">
-              <widget class="QLabel" name="warp_masque_ifc_addrs_l">
-               <property name="text">
-                <string>Interface Addresses</string>
-               </property>
-               <property name="buddy">
-                <cstring>warp_masque_ifc_addrs</cstring>
-               </property>
-              </widget>
-             </item>
-             <item row="3" column="1">
-              <widget class="QLineEdit" name="warp_masque_ifc_addrs"/>
-             </item>
-             <item row="4" column="0">
-              <widget class="QLabel" name="warp_masque_sni_l">
-               <property name="text">
-                <string notr="true">SNI</string>
-               </property>
-               <property name="buddy">
-                <cstring>warp_masque_sni</cstring>
-               </property>
-              </widget>
-             </item>
-             <item row="4" column="1">
-              <widget class="QLineEdit" name="warp_masque_sni"/>
-             </item>
-             <item row="5" column="0">
-              <widget class="QLabel" name="warp_masque_http_mode_l">
-               <property name="toolTip">
-                <string>HTTP/3 runs over UDP; HTTP/2 runs over TLS on TCP and works where UDP is blocked.</string>
-               </property>
-               <property name="text">
-                <string>HTTP Version</string>
-               </property>
-               <property name="buddy">
-                <cstring>warp_masque_http_mode</cstring>
-               </property>
-              </widget>
-             </item>
-             <item row="5" column="1">
-              <widget class="QComboBox" name="warp_masque_http_mode">
-               <property name="toolTip">
-                <string>HTTP/3 runs over UDP; HTTP/2 runs over TLS on TCP and works where UDP is blocked.</string>
-               </property>
-               <item>
-                <property name="text">
-                 <string>HTTP/3 (fallback to HTTP/2)</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>HTTP/3 only</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string notr="true">HTTP/2</string>
-                </property>
-               </item>
-              </widget>
-             </item>
-            </layout>
            </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLineEdit" name="warp_ifc_addrs"/>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLineEdit" name="warp_masque_ifc_addrs"/>
           </item>
           <item row="3" column="0" colspan="2">
            <layout class="QHBoxLayout" name="warp_autogen_row">
@@ -955,28 +728,12 @@
              </widget>
             </item>
             <item>
-             <widget class="QPushButton" name="warp_api_hosts_btn">
-              <property name="toolTip">
-               <string>Cloudflare API domains to try, in order, when generating a WARP config</string>
-              </property>
-              <property name="text">
-               <string>Registration Domains</string>
-              </property>
-              <property name="uiLevel" stdset="0">
-               <string notr="true">advanced</string>
-              </property>
-             </widget>
-            </item>
-            <item>
              <widget class="QPushButton" name="warp_advanced_btn">
               <property name="toolTip">
-               <string>TLS fragmentation for WARP registration</string>
+               <string>Keys, MASQUE options, registration domains and TLS fragmentation</string>
               </property>
               <property name="text">
                <string>Advanced</string>
-              </property>
-              <property name="uiLevel" stdset="0">
-               <string notr="true">advanced</string>
               </property>
              </widget>
             </item>
@@ -1039,6 +796,11 @@
    <class>DnsServerListEdit</class>
    <extends>QWidget</extends>
    <header>include/ui/widget/DnsServerListEdit.h</header>
+  </customwidget>
+  <customwidget>
+   <class>ReorderListWidget</class>
+   <extends>QListWidget</extends>
+   <header>include/ui/utils/ReorderListWidget.h</header>
   </customwidget>
  </customwidgets>
  <resources/>

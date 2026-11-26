@@ -342,6 +342,7 @@ void MainWindow::applySettingsUi(quint32 effects) {
         ui->actionTraffic_Stats->setVisible(!settings->disable_traffic_aggregation);
         refresh_traffic_graph_settings();
     }
+    if (has(Schema::UiDashboard)) ui->menu_open_dashboard->setVisible(settings->core_box_api_port > 0);
     if (has(Schema::UiTrayIcon)) {
         Icon::InvalidateTrayIconCache();
         icon_status.reset();
@@ -351,7 +352,6 @@ void MainWindow::applySettingsUi(quint32 effects) {
         rebuildLogView();
     }
     if (has(Schema::UiLogFont)) applyLogBrowserFont();
-    if (has(Schema::UiMode)) applyUiMode();
     if (has(Schema::UiTray)) tray->setVisible(!settings->disable_tray);
     if (has(Schema::UiProfileList)) {
         if (auto group = Configs::dataManager->groupsRepo->CurrentGroup();
@@ -360,7 +360,7 @@ void MainWindow::applySettingsUi(quint32 effects) {
         // Both settings feed the security a Type sort reads.
         for (const int gid : Configs::dataManager->groupsRepo->GetAllGroupIds()) {
             const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
-            if (group != nullptr && ProfilesTableModel::columnOfSort(group->sort.method) == ProfilesTableModel::ColType) {
+            if (group != nullptr && ProfilesTableModel::columnOfSort(*group) == ProfilesTableModel::ColType) {
                 Configs::ResortLater(gid);
             }
         }
