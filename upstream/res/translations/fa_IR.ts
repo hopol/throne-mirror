@@ -1538,12 +1538,12 @@ Included: %2</source>
         <translation>پروکسی مقصد</translation>
     </message>
     <message>
-        <source>Default (%1)</source>
-        <translation>پیش فرض (%1)</translation>
+        <source>Global (%1)</source>
+        <translation>سراسری (%1)</translation>
     </message>
     <message>
-        <source>Default</source>
-        <translation>پیش فرض</translation>
+        <source>Global</source>
+        <translation>سراسری</translation>
     </message>
     <message>
         <source>%1 (from this subscription)</source>
@@ -1558,8 +1558,8 @@ Included: %2</source>
         <translation>استفاده از نمایه مسیریابی اشتراک</translation>
     </message>
     <message>
-        <source>Routing profile this group&apos;s profiles use. Default: the Routing menu&apos;s choice.</source>
-        <translation>نمایه مسیریابی که نمایه‌های این گروه از آن استفاده می‌کنند. «پیش فرض»: گزینهٔ انتخاب‌شده در منوی مسیریابی.</translation>
+        <source>Routing profile this group&apos;s profiles use. Global: the Routing menu&apos;s choice.</source>
+        <translation>نمایه مسیریابی که نمایه‌های این گروه از آن استفاده می‌کنند. «سراسری»: گزینهٔ انتخاب‌شده در منوی مسیریابی.</translation>
     </message>
     <message>
         <source>Each update saves the subscription&apos;s Happ routing profile for this group.</source>
@@ -3857,6 +3857,18 @@ Close without saving?</source>
         <translation>بازیابی ترتیب اولیه</translation>
     </message>
     <message>
+        <source>Restore default order</source>
+        <translation>بازیابی ترتیب پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>Reorder columns</source>
+        <translation>تغییر ترتیب ستون‌ها</translation>
+    </message>
+    <message>
+        <source>Drag the columns into the order you want.</source>
+        <translation>ستون‌ها را به ترتیب دلخواه بکشید و رها کنید.</translation>
+    </message>
+    <message>
         <source>Show:</source>
         <translation>نمایش:</translation>
     </message>
@@ -4865,21 +4877,13 @@ Error: %2</source>
         <translation>نمایه در این فاصله حذف شد.</translation>
     </message>
     <message>
-        <source>Network unavailable</source>
-        <translation>شبکه در دسترس نیست</translation>
-    </message>
-    <message>
-        <source>Retest</source>
-        <translation>تست دوباره</translation>
-    </message>
-    <message>
-        <source>Ignore</source>
-        <translation>نادیده گرفتن</translation>
+        <source>Unknown</source>
+        <translation>نامشخص</translation>
     </message>
     <message numerus="yes">
-        <source>%n profile(s) could not be tested because the network was unavailable. Their earlier results were kept.</source>
+        <source>%n profile(s) could not be tested because the network was unavailable.</source>
         <translation>
-            <numerusform>%n نمایه به دلیل در دسترس نبودن شبکه تست نشد. نتایج قبلی حفظ شد.</numerusform>
+            <numerusform>%n نمایه به دلیل در دسترس نبودن شبکه تست نشد.</numerusform>
         </translation>
     </message>
 </context>
@@ -4923,6 +4927,10 @@ Error: %2</source>
     <message>
         <source>Traffic</source>
         <translation type="unfinished">ترافیک</translation>
+    </message>
+    <message>
+        <source>The network was down during the test, so it says nothing about this profile.</source>
+        <translation>هنگام تست شبکه قطع بود، پس نتیجه چیزی درباره این نمایه نمی‌گوید.</translation>
     </message>
 </context>
 <context>
@@ -5224,6 +5232,10 @@ Error: %2</source>
     <message>
         <source>Rules</source>
         <translation>قوانین</translation>
+    </message>
+    <message>
+        <source>Quick lists</source>
+        <translation>فهرست‌های سریع</translation>
     </message>
     <message>
         <source>DNS</source>
@@ -5821,6 +5833,10 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
+        <source>Nothing confirmed yet; searching again with longer timeouts</source>
+        <translation>هنوز چیزی تأیید نشده؛ جستجوی دوباره با زمان انتظار بیشتر</translation>
+    </message>
+    <message>
         <source>Trying AmneziaWG junk</source>
         <translation>در حال امتحان بسته‌های زائد AmneziaWG</translation>
     </message>
@@ -6103,6 +6119,10 @@ Remove that endpoint from this routing profile as well?</source>
 </context>
 <context>
     <name>Validation</name>
+    <message>
+        <source>An Xray full config used in a routing rule cannot have a group front or landing proxy.</source>
+        <translation>پیکربندی کامل Xray در یک قانون مسیریابی نمی‌تواند پروکسی ورودی یا خروجی گروه داشته باشد.</translation>
+    </message>
     <message>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
@@ -6487,6 +6507,10 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Must be a string.</source>
         <translation>باید یک رشته باشد.</translation>
     </message>
+    <message>
+        <source>Unknown rule-set. Use a built-in name such as geosite-google, or an http(s) URL of a .srs or .json rule-set file.</source>
+        <translation>مجموعه قوانین ناشناخته است. از یک نام داخلی مانند geosite-google یا نشانی http(s) یک فایل مجموعه قوانین .srs یا .json استفاده کنید.</translation>
+    </message>
 </context>
 <context>
     <name>GuiStartup</name>
@@ -6511,6 +6535,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>The kill switch needs the core to run as administrator.</source>
         <translation>کیل سوییچ نیاز دارد هسته با دسترسی مدیر اجرا شود.</translation>
+    </message>
+    <message>
+        <source>Throne was updated: grant the core administrator rights again to turn the kill switch back on.</source>
+        <translation>Throne به‌روزرسانی شد: برای روشن شدن دوباره‌ی کیل سوییچ، دسترسی مدیر را دوباره به هسته بدهید.</translation>
     </message>
 </context>
 <context>
@@ -6559,6 +6587,10 @@ Remove that endpoint from this routing profile as well?</source>
 <context>
     <name>RuntimeStatsWidget</name>
     <message>
+        <source>Routing</source>
+        <translation>مسیریابی</translation>
+    </message>
+    <message>
         <source>Services</source>
         <translation>سرویس‌ها</translation>
     </message>
@@ -6601,6 +6633,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>capabilities</source>
         <translation>قابلیت‌ها</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>نامشخص</translation>
     </message>
 </context>
 <context>
@@ -6690,6 +6726,87 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Select All</source>
         <translation>انتخاب همه</translation>
+    </message>
+</context>
+<context>
+    <name>QKeySequenceEdit</name>
+    <message>
+        <source>Press shortcut</source>
+        <translation>کلید میان‌بر را فشار دهید</translation>
+    </message>
+    <message>
+        <source>%1, ...</source>
+        <translation>%1، ...</translation>
+    </message>
+</context>
+<context>
+    <name>QAbstractSpinBox</name>
+    <message>
+        <source>&amp;Select All</source>
+        <translation>انتخاب &amp;همه</translation>
+    </message>
+    <message>
+        <source>&amp;Step up</source>
+        <translation>&amp;افزایش</translation>
+    </message>
+    <message>
+        <source>Step &amp;down</source>
+        <translation>&amp;کاهش</translation>
+    </message>
+</context>
+<context>
+    <name>QScrollBar</name>
+    <message>
+        <source>Scroll here</source>
+        <translation>پیمایش به اینجا</translation>
+    </message>
+    <message>
+        <source>Left edge</source>
+        <translation>لبه چپ</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>بالا</translation>
+    </message>
+    <message>
+        <source>Right edge</source>
+        <translation>لبه راست</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>پایین</translation>
+    </message>
+    <message>
+        <source>Page left</source>
+        <translation>یک صفحه به چپ</translation>
+    </message>
+    <message>
+        <source>Page up</source>
+        <translation>یک صفحه به بالا</translation>
+    </message>
+    <message>
+        <source>Page right</source>
+        <translation>یک صفحه به راست</translation>
+    </message>
+    <message>
+        <source>Page down</source>
+        <translation>یک صفحه به پایین</translation>
+    </message>
+    <message>
+        <source>Scroll left</source>
+        <translation>پیمایش به چپ</translation>
+    </message>
+    <message>
+        <source>Scroll up</source>
+        <translation>پیمایش به بالا</translation>
+    </message>
+    <message>
+        <source>Scroll right</source>
+        <translation>پیمایش به راست</translation>
+    </message>
+    <message>
+        <source>Scroll down</source>
+        <translation>پیمایش به پایین</translation>
     </message>
 </context>
 <context>
@@ -7920,6 +8037,30 @@ Remove that endpoint from this routing profile as well?</source>
         <source>The %1 list also has rows at %2.</source>
         <translation>فهرست «%1» ردیف‌های دیگری هم دارد: %2.</translation>
     </message>
+    <message>
+        <source>Edit as text</source>
+        <translation>ویرایش به‌صورت متن</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>انجام شد</translation>
+    </message>
+    <message>
+        <source>One entry per line</source>
+        <translation>هر خط یک مورد</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>کپی</translation>
+    </message>
+    <message>
+        <source>Copy all</source>
+        <translation>کپی همه</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
 </context>
 <context>
     <name>EndpointRulePanel</name>
@@ -8145,6 +8286,40 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Records</source>
         <translation>رکوردها</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>انجام شد</translation>
+    </message>
+    <message>
+        <source>%1 applies, Esc reverts</source>
+        <translation>%1 اعمال می‌کند، Esc برمی‌گرداند</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n more</source>
+        <translation>
+            <numerusform>%n مورد دیگر</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Show all values</source>
+        <translation>نمایش همه مقادیر</translation>
+    </message>
+    <message>
+        <source>Edit as text</source>
+        <translation>ویرایش به‌صورت متن</translation>
+    </message>
+    <message>
+        <source>Type or paste values</source>
+        <translation>مقادیر را بنویسید یا جای‌گذاری کنید</translation>
+    </message>
+    <message>
+        <source>Copy &quot;%1&quot;</source>
+        <translation>کپی «%1»</translation>
+    </message>
+    <message>
+        <source>Copy all values</source>
+        <translation>کپی همه مقادیر</translation>
     </message>
 </context>
 <context>

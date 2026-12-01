@@ -1605,12 +1605,12 @@ Throne will restart to complete the restore.</source>
         <translation>Копировать ссылки профилей (deep links)</translation>
     </message>
     <message>
-        <source>Default (%1)</source>
-        <translation>По умолчанию (%1)</translation>
+        <source>Global (%1)</source>
+        <translation>Глобальный (%1)</translation>
     </message>
     <message>
-        <source>Default</source>
-        <translation>По умолчанию</translation>
+        <source>Global</source>
+        <translation>Глобальный</translation>
     </message>
     <message>
         <source>%1 (from this subscription)</source>
@@ -1625,8 +1625,8 @@ Throne will restart to complete the restore.</source>
         <translation>Использовать профиль маршрутизации из подписки</translation>
     </message>
     <message>
-        <source>Routing profile this group&apos;s profiles use. Default: the Routing menu&apos;s choice.</source>
-        <translation>Профиль маршрутизации для профилей этой группы. По умолчанию: выбор в меню «Маршруты».</translation>
+        <source>Routing profile this group&apos;s profiles use. Global: the Routing menu&apos;s choice.</source>
+        <translation>Профиль маршрутизации для профилей этой группы. Глобальный: выбор в меню «Маршруты».</translation>
     </message>
     <message>
         <source>Each update saves the subscription&apos;s Happ routing profile for this group.</source>
@@ -8245,6 +8245,18 @@ Close without saving?</source>
         <translation>Восстановить исходный порядок</translation>
     </message>
     <message>
+        <source>Restore default order</source>
+        <translation>Восстановить порядок по умолчанию</translation>
+    </message>
+    <message>
+        <source>Reorder columns</source>
+        <translation>Изменить порядок колонок</translation>
+    </message>
+    <message>
+        <source>Drag the columns into the order you want.</source>
+        <translation>Перетащите колонки в нужном порядке.</translation>
+    </message>
+    <message>
         <source>Show:</source>
         <translation>Показывать:</translation>
     </message>
@@ -9919,23 +9931,15 @@ Error: %2</source>
         <translation>Профиль тем временем был удалён.</translation>
     </message>
     <message>
-        <source>Network unavailable</source>
-        <translation>Сеть недоступна</translation>
-    </message>
-    <message>
-        <source>Retest</source>
-        <translation>Повторить тест</translation>
-    </message>
-    <message>
-        <source>Ignore</source>
-        <translation>Игнорировать</translation>
+        <source>Unknown</source>
+        <translation>Неизвестно</translation>
     </message>
     <message numerus="yes">
-        <source>%n profile(s) could not be tested because the network was unavailable. Their earlier results were kept.</source>
+        <source>%n profile(s) could not be tested because the network was unavailable.</source>
         <translation>
-            <numerusform>%n профиль не удалось протестировать: сеть была недоступна. Прежние результаты сохранены.</numerusform>
-            <numerusform>%n профиля не удалось протестировать: сеть была недоступна. Прежние результаты сохранены.</numerusform>
-            <numerusform>%n профилей не удалось протестировать: сеть была недоступна. Прежние результаты сохранены.</numerusform>
+            <numerusform>%n профиль не удалось протестировать: сеть была недоступна.</numerusform>
+            <numerusform>%n профиля не удалось протестировать: сеть была недоступна.</numerusform>
+            <numerusform>%n профилей не удалось протестировать: сеть была недоступна.</numerusform>
         </translation>
     </message>
 </context>
@@ -10022,6 +10026,10 @@ Error: %2</source>
     <message>
         <source>Traffic</source>
         <translation>Трафик</translation>
+    </message>
+    <message>
+        <source>The network was down during the test, so it says nothing about this profile.</source>
+        <translation>Во время теста сеть была недоступна, поэтому о профиле ничего не известно.</translation>
     </message>
 </context>
 <context>
@@ -12147,6 +12155,10 @@ Throne продолжает попытки в фоне; перезапуск Thr
         <translation>Правила</translation>
     </message>
     <message>
+        <source>Quick lists</source>
+        <translation>Быстрые списки</translation>
+    </message>
+    <message>
         <source>Preview</source>
         <translation>Предпросмотр</translation>
     </message>
@@ -12298,6 +12310,10 @@ Remove that endpoint from this routing profile as well?</source>
 <context>
     <name>RuntimeStatsWidget</name>
     <message>
+        <source>Routing</source>
+        <translation>Маршруты</translation>
+    </message>
+    <message>
         <source>%1 active   ·   %2 TCP   ·   %3 UDP</source>
         <translation>Активных: %1   ·   TCP: %2   ·   UDP: %3</translation>
     </message>
@@ -12336,6 +12352,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Unavailable</source>
         <translation>Недоступен</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Неизвестно</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -12883,6 +12903,10 @@ Remove that endpoint from this routing profile as well?</source>
         </translation>
     </message>
     <message>
+        <source>Nothing confirmed yet; searching again with longer timeouts</source>
+        <translation>Пока ничего не подтверждено; повторный поиск с увеличенным временем ожидания</translation>
+    </message>
+    <message>
         <source>Trying AmneziaWG junk</source>
         <translation>Проверка с мусорными пакетами AmneziaWG</translation>
     </message>
@@ -13187,6 +13211,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Для kill switch ядро должно работать от имени администратора.</translation>
     </message>
     <message>
+        <source>Throne was updated: grant the core administrator rights again to turn the kill switch back on.</source>
+        <translation>Throne обновлён: выдайте ядру права администратора ещё раз, чтобы снова включить kill switch.</translation>
+    </message>
+    <message>
         <source>The kill switch needs the core to have root privileges.</source>
         <translation>Для kill switch ядру нужны права root.</translation>
     </message>
@@ -13353,6 +13381,10 @@ Remove that endpoint from this routing profile as well?</source>
 </context>
 <context>
     <name>Validation</name>
+    <message>
+        <source>An Xray full config used in a routing rule cannot have a group front or landing proxy.</source>
+        <translation>Полную конфигурацию Xray можно использовать в правиле только без входного и выходного прокси группы.</translation>
+    </message>
     <message>
         <source>Add at least one profile to the chain.</source>
         <translation>Добавьте в цепочку хотя бы один профиль.</translation>
@@ -14898,8 +14930,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Укажите полный путь, например C:\Program Files\App\app.exe или /usr/bin/app.</translation>
     </message>
     <message>
-        <source>Unknown rule-set. Use a built-in name such as geosite-google, or an http(s) URL of a binary .srs file.</source>
-        <translation>Неизвестный набор правил. Используйте встроенное имя, например geosite-google, или http(s) URL бинарного файла .srs.</translation>
+        <source>Unknown rule-set. Use a built-in name such as geosite-google, or an http(s) URL of a .srs or .json rule-set file.</source>
+        <translation>Неизвестный набор правил. Используйте встроенное имя, например geosite-google, или http(s) URL файла набора правил .srs или .json.</translation>
     </message>
     <message>
         <source>A route-options rule cannot turn on both tls_fragment and tls_record_fragment; keep one, or use a route rule, which accepts both.</source>
@@ -15976,6 +16008,87 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
 </context>
 <context>
+    <name>QKeySequenceEdit</name>
+    <message>
+        <source>Press shortcut</source>
+        <translation>Нажмите сочетание клавиш</translation>
+    </message>
+    <message>
+        <source>%1, ...</source>
+        <translation>%1, ...</translation>
+    </message>
+</context>
+<context>
+    <name>QAbstractSpinBox</name>
+    <message>
+        <source>&amp;Select All</source>
+        <translation>&amp;Выделить всё</translation>
+    </message>
+    <message>
+        <source>&amp;Step up</source>
+        <translation>Увеличить &amp;на шаг</translation>
+    </message>
+    <message>
+        <source>Step &amp;down</source>
+        <translation>Уменьшить на &amp;шаг</translation>
+    </message>
+</context>
+<context>
+    <name>QScrollBar</name>
+    <message>
+        <source>Scroll here</source>
+        <translation>Прокрутить сюда</translation>
+    </message>
+    <message>
+        <source>Left edge</source>
+        <translation>К левому краю</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>В начало</translation>
+    </message>
+    <message>
+        <source>Right edge</source>
+        <translation>К правому краю</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>В конец</translation>
+    </message>
+    <message>
+        <source>Page left</source>
+        <translation>Страница влево</translation>
+    </message>
+    <message>
+        <source>Page up</source>
+        <translation>Страница вверх</translation>
+    </message>
+    <message>
+        <source>Page right</source>
+        <translation>Страница вправо</translation>
+    </message>
+    <message>
+        <source>Page down</source>
+        <translation>Страница вниз</translation>
+    </message>
+    <message>
+        <source>Scroll left</source>
+        <translation>Прокрутить влево</translation>
+    </message>
+    <message>
+        <source>Scroll up</source>
+        <translation>Прокрутить вверх</translation>
+    </message>
+    <message>
+        <source>Scroll right</source>
+        <translation>Прокрутить вправо</translation>
+    </message>
+    <message>
+        <source>Scroll down</source>
+        <translation>Прокрутить вниз</translation>
+    </message>
+</context>
+<context>
     <name>DialogRuleTester</name>
     <message numerus="yes">
         <source>%n endpoint rule(s) were skipped: they need a running profile.</source>
@@ -16911,6 +17024,30 @@ Remove that endpoint from this routing profile as well?</source>
         <source>The %1 list also has rows at %2.</source>
         <translation>У списка «%1» есть и другие строки: %2.</translation>
     </message>
+    <message>
+        <source>Edit as text</source>
+        <translation>Редактировать как текст</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Готово</translation>
+    </message>
+    <message>
+        <source>One entry per line</source>
+        <translation>По одной записи в строке</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Копировать</translation>
+    </message>
+    <message>
+        <source>Copy all</source>
+        <translation>Копировать все</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
 </context>
 <context>
     <name>EndpointRulePanel</name>
@@ -17138,6 +17275,42 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Records</source>
         <translation>Записи</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Готово</translation>
+    </message>
+    <message>
+        <source>%1 applies, Esc reverts</source>
+        <translation>%1 — применить, Esc — отменить</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n more</source>
+        <translation>
+            <numerusform>ещё %n</numerusform>
+            <numerusform>ещё %n</numerusform>
+            <numerusform>ещё %n</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Show all values</source>
+        <translation>Показать все значения</translation>
+    </message>
+    <message>
+        <source>Edit as text</source>
+        <translation>Редактировать как текст</translation>
+    </message>
+    <message>
+        <source>Type or paste values</source>
+        <translation>Введите или вставьте значения</translation>
+    </message>
+    <message>
+        <source>Copy &quot;%1&quot;</source>
+        <translation>Копировать «%1»</translation>
+    </message>
+    <message>
+        <source>Copy all values</source>
+        <translation>Копировать все значения</translation>
     </message>
 </context>
 <context>

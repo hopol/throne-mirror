@@ -454,6 +454,8 @@ private:
 
     void refresh_proxy_list_column_size();
 
+    void editProfileColumnOrder();
+
     void refresh_sort_indicator();
 
     // Keeps the current group sorted by `action` from now on.
@@ -625,7 +627,7 @@ private:
 
     Engine::SlowOperation slowOperation(Engine::SlowOperationKind kind, int delayMs) override;
 
-    bool requestCorePrivileges() override;
+    bool requestCorePrivileges(bool confirmed) override;
 
     void systemProxyNeedsMixedInbound() override;
 
@@ -646,8 +648,6 @@ private:
     bool confirmRestartProgram() override;
 
     void testSessionBusy(const QString &text) override;
-
-    void testsInconclusive(const QList<int> &profileIds) override;
 
     void exitProgram(ExitReason reason, bool unattended) override;
 

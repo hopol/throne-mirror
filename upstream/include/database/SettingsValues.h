@@ -32,7 +32,7 @@ namespace Configs {
         QString exit_lookup_provider = "auto";
         // Service Check ids turned off; checks that a newer definitions revision adds stay on.
         QStringList service_check_disabled = {};
-        int url_test_timeout_ms = 3000;
+        int url_test_timeout_ms = 5000;
         bool disable_tray = false;
         int test_concurrent = 10;
         int current_group = 0;
@@ -114,6 +114,8 @@ namespace Configs {
         bool show_config_security = false;
         // -1 until a filter column has been used.
         int last_filter_column = -1;
+        // ProfilesTableModel::Column values in display order; empty keeps the model order.
+        QStringList profile_column_order = {};
 
         // Mirrors of the registrations we last wrote to the OS; startup re-registers only when they differ.
         QString url_scheme_mirror = "";
