@@ -788,6 +788,9 @@ QToolButton::menu-indicator {
     <addaction name="separator"/>
     <addaction name="menu_reset_traffic"/>
     <addaction name="menu_delete"/>
+    <addaction name="separator"/>
+    <addaction name="menu_add_from_clipboard"/>
+    <addaction name="menu_select_all"/>
    </widget>
    <widget class="QMenu" name="menu_profiles_space">
     <property name="title">
@@ -1005,6 +1008,9 @@ QToolButton::menu-indicator {
    <property name="text">
     <string>Remove duplicates</string>
    </property>
+   <property name="shortcut">
+    <string notr="true">Ctrl+Shift+D</string>
+   </property>
   </action>
   <action name="actionStart_with_system">
    <property name="checkable">
@@ -1033,6 +1039,9 @@ QToolButton::menu-indicator {
   <action name="menu_remove_unavailable">
    <property name="text">
     <string>Remove unavailable</string>
+   </property>
+   <property name="shortcut">
+    <string notr="true">Ctrl+Shift+R</string>
    </property>
   </action>
   <action name="menu_integration_settings">
@@ -1183,6 +1192,9 @@ QToolButton::menu-indicator {
   <action name="menu_remove_invalid">
    <property name="text">
     <string>Remove invalid</string>
+   </property>
+   <property name="shortcut">
+    <string notr="true">Ctrl+Alt+I</string>
    </property>
    <property name="menuRole">
     <enum>QAction::MenuRole::TextHeuristicRole</enum>

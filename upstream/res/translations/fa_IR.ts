@@ -474,6 +474,26 @@
         <source>Search again</source>
         <translation>جستجوی دوباره</translation>
     </message>
+    <message>
+        <source>Nodes, e.g. FRA or !DME</source>
+        <translation>گره‌ها، مثلاً FRA یا !DME</translation>
+    </message>
+    <message>
+        <source>Endpoints outside the filter turn gray and the search goes on.</source>
+        <translation>نقاط پایانی بیرون از فیلتر خاکستری می‌شوند و جستجو ادامه می‌یابد.</translation>
+    </message>
+    <message>
+        <source>Node</source>
+        <translation>گره</translation>
+    </message>
+    <message>
+        <source>Every endpoint found is outside the node filter</source>
+        <translation>همهٔ نقاط پایانی پیداشده بیرون از فیلتر گره‌ها هستند</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>فیلتر</translation>
+    </message>
 </context>
 <context>
     <name>DnsServerListEdit</name>
@@ -890,10 +910,6 @@ How to update?</source>
         <translation>%1 (پروکسی مقصد)</translation>
     </message>
     <message>
-        <source>This group is a subscription: its next update removes profiles imported into it. Select another group, then import again.</source>
-        <translation>این گروه یک اشتراک است: به‌روزرسانی بعدی، نمایه‌هایی را که در آن وارد شده‌اند حذف می‌کند. گروه دیگری را انتخاب کنید و سپس دوباره وارد کنید.</translation>
-    </message>
-    <message>
         <source>This group is archived. Select another group, then import again.</source>
         <translation>این گروه آرشیو شده است. گروه دیگری را انتخاب کنید و سپس دوباره وارد کنید.</translation>
     </message>
@@ -1024,6 +1040,10 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
     <message>
         <source>Settings</source>
         <translation>تنظیمات</translation>
+    </message>
+    <message>
+        <source>Download failed: the file arrived incomplete.</source>
+        <translation>دانلود ناموفق بود: فایل به‌طور کامل دریافت نشد.</translation>
     </message>
 </context>
 <context>
@@ -1580,6 +1600,14 @@ Included: %2</source>
     <message>
         <source>Advanced</source>
         <translation>پیشرفته</translation>
+    </message>
+    <message>
+        <source>Hide subscription card</source>
+        <translation>پنهان کردن کارت اشتراک</translation>
+    </message>
+    <message>
+        <source>The band above the profile list with traffic, expiry and provider links.</source>
+        <translation>نوار بالای فهرست نمایه‌ها با ترافیک، تاریخ انقضا و پیوندهای ارائه‌دهنده.</translation>
     </message>
 </context>
 <context>
@@ -3559,6 +3587,18 @@ Close without saving?</source>
         <source>Username</source>
         <translation type="unfinished">نام کاربری</translation>
     </message>
+    <message>
+        <source>Connect to the current network&apos;s gateway instead of the server address</source>
+        <translation>اتصال به درگاه شبکهٔ کنونی به‌جای نشانی سرور</translation>
+    </message>
+    <message>
+        <source>Use network gateway</source>
+        <translation>استفاده از درگاه شبکه</translation>
+    </message>
+    <message>
+        <source>Network gateway</source>
+        <translation>درگاه شبکه</translation>
+    </message>
 </context>
 <context>
     <name>EditTailScale</name>
@@ -4769,10 +4809,6 @@ Error: %1</source>
         <translation>یکی از نمایه‌های انتخاب‌شده در ویرایشگر باز است. ابتدا آن را ببندید.</translation>
     </message>
     <message>
-        <source>A subscription group&apos;s next update removes profiles moved into it. Choose another group.</source>
-        <translation>به‌روزرسانی بعدی گروه اشتراک، نمایه‌های منتقل‌شده به آن را حذف می‌کند. گروه دیگری انتخاب کنید.</translation>
-    </message>
-    <message>
         <source>Select profile</source>
         <translation>انتخاب نمایه</translation>
     </message>
@@ -4781,8 +4817,8 @@ Error: %1</source>
         <translation>هیچ سرویسی برای بررسی سرویس‌ها انتخاب نشده است. آن‌ها را در تنظیمات پایه انتخاب کنید.</translation>
     </message>
     <message>
-        <source>Proxy without exit</source>
-        <translation>پروکسی بدون خروجی</translation>
+        <source>Bypass WARP</source>
+        <translation>دور زدن WARP</translation>
     </message>
     <message>
         <source>[VPN] %1 rejected its sign-in; it stays down until the profile restarts.</source>
@@ -5089,6 +5125,14 @@ Error: %2</source>
         <source>After the country test of %1:</source>
         <translation>پس از آزمایش کشور %1:</translation>
     </message>
+    <message>
+        <source>SOCKS profiles that use the network gateway have no fixed server to scan</source>
+        <translation>نمایه‌های SOCKS که از درگاه شبکه استفاده می‌کنند سرور ثابتی برای اسکن ندارند</translation>
+    </message>
+    <message>
+        <source>SOCKS profiles that use the network gateway have no fixed server address to replace</source>
+        <translation>نمایه‌های SOCKS که از درگاه شبکه استفاده می‌کنند نشانی سرور ثابتی برای جایگزینی ندارند</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -5217,6 +5261,14 @@ Error: %2</source>
     <message>
         <source>This IP list no longer exists, so it adds no resolvers.</source>
         <translation>این فهرست IP دیگر وجود ندارد، بنابراین ریزالوری اضافه نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>Only the first %1 resolvers are used.</source>
+        <translation>فقط %1 ریزالور نخست به کار می‌روند.</translation>
+    </message>
+    <message>
+        <source>Only the first %1 resolvers are used: MasterDNS takes at most %2 pairs of domain and resolver.</source>
+        <translation>فقط %1 ریزالور نخست به کار می‌روند: MasterDNS حداکثر %2 جفت دامنه و ریزالور را به کار می‌گیرد.</translation>
     </message>
 </context>
 <context>
@@ -6116,6 +6168,14 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Website</source>
         <translation>وب‌سایت</translation>
     </message>
+    <message>
+        <source>Hide card</source>
+        <translation>پنهان کردن کارت</translation>
+    </message>
+    <message>
+        <source>Hide this card; the group&apos;s settings can show it again</source>
+        <translation>پنهان کردن این کارت؛ در تنظیمات گروه می‌توان دوباره نمایشش داد</translation>
+    </message>
 </context>
 <context>
     <name>Validation</name>
@@ -6382,6 +6442,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Routing rules cannot use the chain &quot;%1&quot;: it holds an auto selector, so it can only be started. Pick another outbound.</source>
         <translation>قوانین مسیریابی نمی‌توانند از زنجیرهٔ «%1» استفاده کنند: این زنجیره یک انتخابگر خودکار دارد، پس فقط قابل اجراست. خروجی دیگری انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Autoselector profiles cannot be used as route rule outbound. They are inherently too heavy to be used as auxiliary outbounds.</source>
+        <translation>پروفایل‌های انتخابگر خودکار را نمی‌توان به‌عنوان خروجی قانون مسیریابی استفاده کرد. این پروفایل‌ها ذاتاً سنگین‌تر از آن هستند که به‌عنوان خروجی کمکی استفاده شوند.</translation>
     </message>
     <message>
         <source>Not a valid regular expression: %1 (at character %2).</source>
@@ -7705,8 +7769,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>مستقیم</translation>
     </message>
     <message>
-        <source>Proxy without exit</source>
-        <translation>پروکسی بدون خروجی</translation>
+        <source>Bypass WARP</source>
+        <translation>دور زدن WARP</translation>
     </message>
     <message>
         <source>Block</source>
@@ -8007,8 +8071,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>%1 خطا</translation>
     </message>
     <message>
-        <source>Only differs from Proxy while an exit is on (Routing Settings &gt; Exit): these sites skip it and leave through the selected profile.</source>
-        <translation>فقط وقتی یک خروجی روشن است با «پروکسی» فرق دارد (تنظیمات مسیریابی &gt; خروجی): این سایت‌ها آن را دور می‌زنند و از طریق نمایهٔ انتخاب‌شده خارج می‌شوند.</translation>
+        <source>Like Proxy, but skips WARP while it is on.</source>
+        <translation>مانند «پروکسی»، اما وقتی WARP روشن است آن را دور می‌زند.</translation>
     </message>
 </context>
 <context>
@@ -8016,10 +8080,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Off: kept in the profile but left out of the config.</source>
         <translation>خاموش: در نمایه می‌ماند اما در پیکربندی نمی‌آید.</translation>
-    </message>
-    <message>
-        <source>No entries. An empty list is left out of the config.</source>
-        <translation>موردی نیست. فهرست خالی در پیکربندی نمی‌آید.</translation>
     </message>
     <message>
         <source>example.com, 10.0.0.0/8, app.exe or ruleset:name</source>

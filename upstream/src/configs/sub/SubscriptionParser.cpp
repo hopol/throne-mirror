@@ -532,6 +532,18 @@ namespace Subscription {
             return normalized.toStdString();
         }
 
+        // Text the sanitize would return unchanged is read in place.
+        fkyaml::node parseClashYaml(std::string_view text) {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 3, 0)
+            if (!text.starts_with("\xEF\xBB\xBF") && QByteArrayView(text.data(), static_cast<qsizetype>(text.size())).isValidUtf8()
+                && text.find('\0') == npos) {
+                return fkyaml::node::deserialize(text.data(), text.data() + text.size());
+            }
+#endif
+            const std::string sanitized = sanitizeClashYaml(text);
+            return fkyaml::node::deserialize(sanitized.data(), sanitized.data() + sanitized.size());
+        }
+
         // Diagnostics only: a hostile entry can make even the name lookup throw.
         QString clashEntryName(const fkyaml::node &node) {
             try {
@@ -960,11 +972,46 @@ namespace Subscription {
             } else {
                 return;
             }
-            int index = 0;
-            for (const auto &o : outbounds) {
-                ++index;
-                if (!o.isObject()) continue;
-                xrayOutbound(o.toObject(), index);
+            // An outbound another one dials through is a link of that chain, not a server of its own.
+            QHash<QString, qsizetype> byTag;
+            QList<QStringList> dialers;
+            QSet<QString> linked;
+            for (qsizetype i = 0; i < outbounds.size(); ++i) {
+                const auto out = outbounds[i].toObject();
+                const auto tag = out["tag"].toString();
+                dialers << Configs::XrayDialerProxyTags(out);
+                for (const auto &next : std::as_const(dialers.last())) {
+                    if (next != tag) linked.insert(next);
+                }
+                if (!tag.isEmpty() && !byTag.contains(tag)) byTag.insert(tag, i);
+            }
+            for (qsizetype i = 0; i < outbounds.size(); ++i) {
+                const int index = static_cast<int>(i) + 1;
+                const auto out = outbounds[i].toObject();
+                const auto tag = out["tag"].toString();
+                if (out.isEmpty() || isXrayInfraProtocol(out["protocol"].toString())) continue;
+                if (!tag.isEmpty() && linked.contains(tag)) continue;
+                QJsonArray chain{out};
+                QSet<QString> seen{tag};
+                auto pending = dialers[i];
+                while (!pending.isEmpty()) {
+                    const auto next = pending.takeFirst();
+                    if (seen.contains(next) || !byTag.contains(next)) continue;
+                    seen.insert(next);
+                    const auto at = byTag.value(next);
+                    chain.append(outbounds[at]);
+                    pending << dialers[at];
+                }
+                if (chain.size() == 1) {
+                    xrayOutbound(out, index);
+                    continue;
+                }
+                // Only the outbounds go: with no routing Xray sends everything to the first one, the head of the chain.
+                auto ent = Configs::ProfilesRepo::NewProfile("custom");
+                ent->Custom()->type = Configs::Custom::CustomXrayFullConfig;
+                ent->Custom()->config = QJsonObject2QString(QJsonObject{{"outbounds", chain}}, false);
+                if (!tag.isEmpty()) ent->Custom()->name = tag;
+                accept(ent, true, {}, [&] { return xraySource(tag, index); });
             }
         }
 
@@ -1021,7 +1068,7 @@ namespace Subscription {
 
         void Parser::clash(std::string_view text) {
             try {
-                const fkyaml::node root = fkyaml::node::deserialize(sanitizeClashYaml(text));
+                const fkyaml::node root = parseClashYaml(text);
                 ClashMerges merges(text);
                 const bool mapping = root.is_mapping();
                 const fkyaml::node *proxies = mapping ? merges.rootValue(root, "proxies") : nullptr;

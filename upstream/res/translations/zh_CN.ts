@@ -1608,6 +1608,14 @@ Included: %2</source>
         <source>Missing profile (#%1)</source>
         <translation>缺少配置档 (#%1)</translation>
     </message>
+    <message>
+        <source>Hide subscription card</source>
+        <translation>隐藏订阅卡片</translation>
+    </message>
+    <message>
+        <source>The band above the profile list with traffic, expiry and provider links.</source>
+        <translation>配置档列表上方显示流量、到期时间和提供商链接的横栏。</translation>
+    </message>
 </context>
 <context>
     <name>DialogEditGroupAdvanced</name>
@@ -1638,14 +1646,6 @@ Included: %2</source>
     <message>
         <source>Advanced Group Settings</source>
         <translation>高级分组设置</translation>
-    </message>
-    <message>
-        <source>Server Address</source>
-        <translation>服务器地址</translation>
-    </message>
-    <message>
-        <source>Host or IP address</source>
-        <translation>主机或 IP 地址</translation>
     </message>
     <message>
         <source>TLS versions offered when fetching; TLS 1.2 often gets past blocks.</source>
@@ -1796,36 +1796,8 @@ Included: %2</source>
         <translation>使用订阅服务器发送的更新时间间隔（现为 %1 小时）。</translation>
     </message>
     <message>
-        <source>Enter a host name or an IP address, without a port.</source>
-        <translation>输入一个主机名或 IP 地址，不带端口。</translation>
-    </message>
-    <message>
-        <source>Fixed address</source>
-        <translation>固定地址</translation>
-    </message>
-    <message>
         <source>Must be at least 30 minutes, or 0 to keep the default.</source>
         <translation>必须至少 30 分钟，或者 0 表示保持默认值。</translation>
-    </message>
-    <message>
-        <source>Profiles&apos; own addresses</source>
-        <translation>配置档的自身地址</translation>
-    </message>
-    <message>
-        <source>IP list</source>
-        <translation>IP 列表</translation>
-    </message>
-    <message>
-        <source>Missing list</source>
-        <translation>缺少的列表</translation>
-    </message>
-    <message>
-        <source>Profiles connect to %1 (%2).</source>
-        <translation>连接到 %1 的配置档 (%2)。</translation>
-    </message>
-    <message>
-        <source>%1, so profiles use their own addresses.</source>
-        <translation>%1，所以配置档使用它们自身的地址。</translation>
     </message>
     <message>
         <source>Filter</source>
@@ -4892,6 +4864,26 @@ Close without saving?</source>
         <source>Search again</source>
         <translation>再次搜索</translation>
     </message>
+    <message>
+        <source>Nodes, e.g. FRA or !DME</source>
+        <translation>节点，例如 FRA 或 !DME</translation>
+    </message>
+    <message>
+        <source>Endpoints outside the filter turn gray and the search goes on.</source>
+        <translation>不符合筛选条件的端点显示为灰色，搜索继续进行。</translation>
+    </message>
+    <message>
+        <source>Node</source>
+        <translation>节点</translation>
+    </message>
+    <message>
+        <source>Every endpoint found is outside the node filter</source>
+        <translation>找到的端点都不符合节点筛选条件</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>筛选</translation>
+    </message>
 </context>
 <context>
     <name>DnsServerListEdit</name>
@@ -5181,10 +5173,6 @@ Close without saving?</source>
     <message>
         <source>A dhcp:// resolver cannot fetch the ECH config. Use a udp://, tls:// or https:// address.</source>
         <translation>dhcp:// 解析器无法获取 ECH 配置。请使用 udp://、tls:// 或 https:// 地址。</translation>
-    </message>
-    <message>
-        <source>Inherit from group</source>
-        <translation>从分组中继承</translation>
     </message>
     <message>
         <source>Own address</source>
@@ -7415,6 +7403,18 @@ Close without saving?</source>
     <message>
         <source>Username</source>
         <translation>用户名</translation>
+    </message>
+    <message>
+        <source>Connect to the current network&apos;s gateway instead of the server address</source>
+        <translation>连接到当前网络的网关，而不是服务器地址</translation>
+    </message>
+    <message>
+        <source>Use network gateway</source>
+        <translation>使用网络网关</translation>
+    </message>
+    <message>
+        <source>Network gateway</source>
+        <translation>网络网关</translation>
     </message>
 </context>
 <context>
@@ -9761,10 +9761,6 @@ Error: %1</source>
         <translation>有一个选定的配置档正在编辑器中打开。先关闭它。</translation>
     </message>
     <message>
-        <source>A subscription group&apos;s next update removes profiles moved into it. Choose another group.</source>
-        <translation>订阅组的下次更新会移除移入该组的配置档。选择另一个组。</translation>
-    </message>
-    <message>
         <source>Select profile</source>
         <translation>选择配置档</translation>
     </message>
@@ -9773,8 +9769,8 @@ Error: %1</source>
         <translation>未为服务检查选择任何服务。在“基本设置”中选择它们。</translation>
     </message>
     <message>
-        <source>Proxy without exit</source>
-        <translation>无出口代理</translation>
+        <source>Bypass WARP</source>
+        <translation>绕过 WARP</translation>
     </message>
     <message>
         <source>[VPN] %1 rejected its sign-in; it stays down until the profile restarts.</source>
@@ -10188,6 +10184,10 @@ Error: %2</source>
         <translation>Hysteria2 realm (领域)配置的那个没有要扫描的固定服务器</translation>
     </message>
     <message>
+        <source>SOCKS profiles that use the network gateway have no fixed server to scan</source>
+        <translation>使用网络网关的 SOCKS 配置档没有要扫描的固定服务器</translation>
+    </message>
+    <message>
         <source>The chain has no hops</source>
         <translation>该（代理）链没有跳（点）</translation>
     </message>
@@ -10202,10 +10202,6 @@ Error: %2</source>
     <message>
         <source>Skipped testing %1: %2</source>
         <translation>跳过了正在测试的 %1: %2</translation>
-    </message>
-    <message>
-        <source>the group&apos;s fixed address</source>
-        <translation>该分组的固定地址</translation>
     </message>
     <message>
         <source>The IP list no longer exists</source>
@@ -10226,6 +10222,10 @@ Error: %2</source>
     <message>
         <source>Hysteria2 realm profiles have no fixed server address to replace</source>
         <translation>Hysteria2 realm 配置档没有要替换的固定服务器地址</translation>
+    </message>
+    <message>
+        <source>SOCKS profiles that use the network gateway have no fixed server address to replace</source>
+        <translation>使用网络网关的 SOCKS 配置档没有要替换的固定服务器地址</translation>
     </message>
     <message>
         <source>The profile could not be copied for the scan</source>
@@ -10732,6 +10732,10 @@ Deleted %5 Profiles:
     <message>
         <source>Download failed: the server returned an empty response.</source>
         <translation>下载失败： 服务器返回一个空响应。</translation>
+    </message>
+    <message>
+        <source>Download failed: the file arrived incomplete.</source>
+        <translation>下载失败： 文件接收不完整。</translation>
     </message>
     <message>
         <source>Could not open file.</source>
@@ -11630,10 +11634,6 @@ How to update?</source>
         <translation>%1 (落地代理)</translation>
     </message>
     <message>
-        <source>This group is a subscription: its next update removes profiles imported into it. Select another group, then import again.</source>
-        <translation>这个分组是一个订阅：它的下次更新将删除导入到其中的配置档。选择另一个组，然后再次导入。</translation>
-    </message>
-    <message>
         <source>This group is archived. Select another group, then import again.</source>
         <translation>这个分组被归档。选择另一个分组，然后再次导入。</translation>
     </message>
@@ -11973,6 +11973,14 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
     <message>
         <source>This IP list no longer exists, so it adds no resolvers.</source>
         <translation>这个 IP 列表不再存在，因此未添加解析器。</translation>
+    </message>
+    <message>
+        <source>Only the first %1 resolvers are used.</source>
+        <translation>仅使用前 %1 个解析器。</translation>
+    </message>
+    <message>
+        <source>Only the first %1 resolvers are used: MasterDNS takes at most %2 pairs of domain and resolver.</source>
+        <translation>仅使用前 %1 个解析器：MasterDNS 最多使用 %2 个域名与解析器的组合。</translation>
     </message>
 </context>
 <context>
@@ -13059,6 +13067,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Website</source>
         <translation>网站</translation>
+    </message>
+    <message>
+        <source>Hide card</source>
+        <translation>隐藏卡片</translation>
+    </message>
+    <message>
+        <source>Hide this card; the group&apos;s settings can show it again</source>
+        <translation>隐藏此卡片；可在分组设置中重新显示</translation>
     </message>
 </context>
 <context>
@@ -15482,6 +15498,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>路由规则不能使用链“%1”：它包含自动选择器，所以只能被启动。选择其它出站（配置档）。</translation>
     </message>
     <message>
+        <source>Autoselector profiles cannot be used as route rule outbound. They are inherently too heavy to be used as auxiliary outbounds.</source>
+        <translation>自动选择器配置档不能用作路由规则出站。它们本身太重，无法用作辅助出站。</translation>
+    </message>
+    <message>
         <source>Not a valid regular expression: %1 (at character %2).</source>
         <translation>不是有效的正则表达式： %1 (位于字符 %2)。</translation>
     </message>
@@ -16434,8 +16454,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>直连</translation>
     </message>
     <message>
-        <source>Proxy without exit</source>
-        <translation>无出口代理</translation>
+        <source>Bypass WARP</source>
+        <translation>绕过 WARP</translation>
     </message>
     <message>
         <source>Block</source>
@@ -16736,8 +16756,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>%1 个错误</translation>
     </message>
     <message>
-        <source>Only differs from Proxy while an exit is on (Routing Settings &gt; Exit): these sites skip it and leave through the selected profile.</source>
-        <translation>仅当启用了出口时，才与“代理”模式有所不同（“路由设置 &gt; 出口”）：这些站点会绕过该出口，改由选定的配置档离开。</translation>
+        <source>Like Proxy, but skips WARP while it is on.</source>
+        <translation>与“代理”相同，但在 WARP 开启时绕过 WARP。</translation>
     </message>
 </context>
 <context>
@@ -16745,10 +16765,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Off: kept in the profile but left out of the config.</source>
         <translation>关闭: 保留在配置档中，但排除在配置外。</translation>
-    </message>
-    <message>
-        <source>No entries. An empty list is left out of the config.</source>
-        <translation>无条目。空列表会排除在配置之外。</translation>
     </message>
     <message>
         <source>example.com, 10.0.0.0/8, app.exe or ruleset:name</source>

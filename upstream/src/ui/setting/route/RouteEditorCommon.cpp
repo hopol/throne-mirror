@@ -18,6 +18,7 @@
 #include <QRegularExpression>
 #include <QSet>
 #include <QSize>
+#include <QTimer>
 #include <QUrl>
 
 #include <algorithm>
@@ -67,6 +68,19 @@ namespace RouteEditor {
             bool built = false;
         };
 
+        ProfileCache cachedProfiles;
+        int openEditors = 0;
+        QTimer* staleCacheTimer = nullptr;
+
+        void releaseStaleCache() {
+            if (openEditors == 0 && cachedProfiles.built) {
+                if (cachedProfiles.profilesRevision == Configs::dataManager->profilesRepo->Revision() &&
+                    cachedProfiles.groupsRevision == Configs::dataManager->groupsRepo->Revision()) return;
+                cachedProfiles = ProfileCache();
+            }
+            staleCacheTimer->stop();
+        }
+
         QString displayName(int profileId, const QString& stored) {
             if (!stored.trimmed().isEmpty()) return stored;
             const auto profile = Configs::dataManager->profilesRepo->GetProfile(profileId);
@@ -75,13 +89,16 @@ namespace RouteEditor {
 
         // Rebuilt only after profiles or group membership or order changed.
         const ProfileCache& profileCache() {
-            static ProfileCache cache;
+            auto& cache = cachedProfiles;
             const quint64 profilesRevision = Configs::dataManager->profilesRepo->Revision();
             const quint64 groupsRevision = Configs::dataManager->groupsRepo->Revision();
             if (cache.built && cache.profilesRevision == profilesRevision && cache.groupsRevision == groupsRevision) return cache;
 
             ProfileCache next;
             for (const auto& [id, name] : Configs::dataManager->profilesRepo->GetAllProfileIDNameMapped()) next.names.insert(id, displayName(id, name));
+            // A selector moves between servers on its own, so a rule cannot pin traffic to it; existing rules still show its name.
+            const auto selectorIDs = Configs::dataManager->profilesRepo->GetProfileIdsByType(QStringLiteral("autoselector"));
+            const QSet<int> selectors(selectorIDs.cbegin(), selectorIDs.cend());
             for (const int groupId : Configs::dataManager->groupsRepo->GetGroupsTabOrder()) {
                 const auto group = Configs::dataManager->groupsRepo->GetGroup(groupId);
                 if (group == nullptr) continue;
@@ -89,7 +106,7 @@ namespace RouteEditor {
                     const auto it = next.names.constFind(profileId);
                     if (it == next.names.cend()) continue;
                     const QString label = QStringLiteral("[%1] %2").arg(group->name, it.value());
-                    next.choices.append({label, profileId});
+                    if (!selectors.contains(profileId)) next.choices.append({label, profileId});
                     if (!next.labels.contains(profileId)) next.labels.insert(profileId, label);
                 }
             }
@@ -336,7 +353,7 @@ namespace RouteEditor {
         switch (then) {
             case Then::Proxy: return tr("Proxy");
             case Then::Direct: return tr("Direct");
-            case Then::NoWarp: return tr("Proxy without exit");
+            case Then::NoWarp: return tr("Bypass WARP");
             case Then::Block: return tr("Block");
             case Then::HijackDns: return tr("Hijack DNS");
             case Then::Sniff: return tr("Sniff");
@@ -382,6 +399,20 @@ namespace RouteEditor {
         const auto& names = profileCache().names;
         if (const auto it = names.constFind(profileId); it != names.cend()) return it.value();
         return tr("Missing profile (id %1)").arg(profileId);
+    }
+
+    void EditorOpened() {
+        ++openEditors;
+    }
+
+    void EditorClosed() {
+        if (--openEditors > 0 || !cachedProfiles.built) return;
+        if (staleCacheTimer == nullptr) {
+            staleCacheTimer = new QTimer(QCoreApplication::instance());
+            staleCacheTimer->setInterval(60 * 1000);
+            QObject::connect(staleCacheTimer, &QTimer::timeout, staleCacheTimer, releaseStaleCache);
+        }
+        staleCacheTimer->start();
     }
 
     Tone ToneOf(Then then) {

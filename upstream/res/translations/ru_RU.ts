@@ -1644,20 +1644,20 @@ Throne will restart to complete the restore.</source>
         <source>Missing profile (#%1)</source>
         <translation>Отсутствующий профиль (#%1)</translation>
     </message>
+    <message>
+        <source>Hide subscription card</source>
+        <translation>Скрыть карточку подписки</translation>
+    </message>
+    <message>
+        <source>The band above the profile list with traffic, expiry and provider links.</source>
+        <translation>Полоса над списком профилей с трафиком, сроком действия и ссылками провайдера.</translation>
+    </message>
 </context>
 <context>
     <name>DialogEditGroupAdvanced</name>
     <message>
         <source>Advanced Group Settings</source>
         <translation>Доп. настройки группы</translation>
-    </message>
-    <message>
-        <source>Server Address</source>
-        <translation>Адрес сервера</translation>
-    </message>
-    <message>
-        <source>Host or IP address</source>
-        <translation>Хост или IP-адрес</translation>
     </message>
     <message>
         <source>Request</source>
@@ -1828,40 +1828,12 @@ Throne will restart to complete the restore.</source>
         <translation>Использовать интервал обновления, присылаемый сервером подписки (сейчас %1 ч).</translation>
     </message>
     <message>
-        <source>Profiles&apos; own addresses</source>
-        <translation>Собственные адреса профилей</translation>
-    </message>
-    <message>
-        <source>Fixed address</source>
-        <translation>Фиксированный адрес</translation>
-    </message>
-    <message>
         <source>Must be shorter than 1000 characters, on a single line.</source>
         <translation>Должно быть короче 1000 символов и в одну строку.</translation>
     </message>
     <message>
         <source>Must be at least 30 minutes, or 0 to keep the default.</source>
         <translation>Должно быть не меньше 30 минут или 0, чтобы оставить значение по умолчанию.</translation>
-    </message>
-    <message>
-        <source>IP list</source>
-        <translation>Список IP</translation>
-    </message>
-    <message>
-        <source>Missing list</source>
-        <translation>Список не найден</translation>
-    </message>
-    <message>
-        <source>Profiles connect to %1 (%2).</source>
-        <translation>Профили подключаются к %1 (%2).</translation>
-    </message>
-    <message>
-        <source>%1, so profiles use their own addresses.</source>
-        <translation>%1, поэтому профили используют собственные адреса.</translation>
-    </message>
-    <message>
-        <source>Enter a host name or an IP address, without a port.</source>
-        <translation>Введите имя хоста или IP-адрес без порта.</translation>
     </message>
     <message>
         <source>Filter</source>
@@ -4942,6 +4914,26 @@ Close without saving?</source>
         <source>Search again</source>
         <translation>Искать снова</translation>
     </message>
+    <message>
+        <source>Nodes, e.g. FRA or !DME</source>
+        <translation>Узлы, например FRA или !DME</translation>
+    </message>
+    <message>
+        <source>Endpoints outside the filter turn gray and the search goes on.</source>
+        <translation>Конечные точки вне фильтра становятся серыми, а поиск продолжается.</translation>
+    </message>
+    <message>
+        <source>Node</source>
+        <translation>Узел</translation>
+    </message>
+    <message>
+        <source>Every endpoint found is outside the node filter</source>
+        <translation>Все найденные конечные точки вне фильтра узлов</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Фильтр</translation>
+    </message>
 </context>
 <context>
     <name>DnsServerListEdit</name>
@@ -5231,10 +5223,6 @@ Close without saving?</source>
     <message>
         <source>A dhcp:// resolver cannot fetch the ECH config. Use a udp://, tls:// or https:// address.</source>
         <translation>Резолвер dhcp:// не может получить конфигурацию ECH. Используйте адрес udp://, tls:// или https://.</translation>
-    </message>
-    <message>
-        <source>Inherit from group</source>
-        <translation>Наследовать от группы</translation>
     </message>
     <message>
         <source>Own address</source>
@@ -7469,6 +7457,18 @@ Close without saving?</source>
     <message>
         <source>Username</source>
         <translation>Имя пользователя</translation>
+    </message>
+    <message>
+        <source>Connect to the current network&apos;s gateway instead of the server address</source>
+        <translation>Подключаться к шлюзу текущей сети вместо адреса сервера</translation>
+    </message>
+    <message>
+        <source>Use network gateway</source>
+        <translation>Использовать шлюз сети</translation>
+    </message>
+    <message>
+        <source>Network gateway</source>
+        <translation>Шлюз сети</translation>
     </message>
 </context>
 <context>
@@ -9847,10 +9847,6 @@ Restart Throne as administrator to use Tun mode and the kill switch.</source>
         <translation>Выбранный профиль открыт в редакторе. Сначала закройте его.</translation>
     </message>
     <message>
-        <source>A subscription group&apos;s next update removes profiles moved into it. Choose another group.</source>
-        <translation>Следующее обновление группы-подписки удалит перемещенные в нее профили. Выберите другую группу.</translation>
-    </message>
-    <message>
         <source>Select profile</source>
         <translation>Выбрать профиль</translation>
     </message>
@@ -9859,8 +9855,8 @@ Restart Throne as administrator to use Tun mode and the kill switch.</source>
         <translation>Для проверки сервисов не выбрано ни одного сервиса. Выберите их в «Основных настройках».</translation>
     </message>
     <message>
-        <source>Proxy without exit</source>
-        <translation>Прокси без выхода</translation>
+        <source>Bypass WARP</source>
+        <translation>В обход WARP</translation>
     </message>
     <message>
         <source>[VPN] %1 rejected its sign-in; it stays down until the profile restarts.</source>
@@ -10071,6 +10067,10 @@ Error: %2</source>
     <message>
         <source>Download failed: the server returned an empty response.</source>
         <translation>Загрузка не удалась: сервер вернул пустой ответ.</translation>
+    </message>
+    <message>
+        <source>Download failed: the file arrived incomplete.</source>
+        <translation>Загрузка не удалась: файл получен не полностью.</translation>
     </message>
     <message>
         <source>Could not open file.</source>
@@ -10375,6 +10375,10 @@ Throne продолжает попытки в фоне; перезапуск Thr
         <translation>У профилей Hysteria2 с realm нет фиксированного сервера для сканирования</translation>
     </message>
     <message>
+        <source>SOCKS profiles that use the network gateway have no fixed server to scan</source>
+        <translation>У профилей SOCKS, использующих шлюз сети, нет фиксированного сервера для сканирования</translation>
+    </message>
+    <message>
         <source>The chain has no hops</source>
         <translation>В цепочке нет звеньев</translation>
     </message>
@@ -10389,10 +10393,6 @@ Throne продолжает попытки в фоне; перезапуск Thr
     <message>
         <source>Skipped testing %1: %2</source>
         <translation>Тестирование %1 пропущено: %2</translation>
-    </message>
-    <message>
-        <source>the group&apos;s fixed address</source>
-        <translation>фиксированный адрес группы</translation>
     </message>
     <message>
         <source>The IP list no longer exists</source>
@@ -10413,6 +10413,10 @@ Throne продолжает попытки в фоне; перезапуск Thr
     <message>
         <source>Hysteria2 realm profiles have no fixed server address to replace</source>
         <translation>У профилей Hysteria2 с realm нет фиксированного адреса сервера, который можно заменить</translation>
+    </message>
+    <message>
+        <source>SOCKS profiles that use the network gateway have no fixed server address to replace</source>
+        <translation>У профилей SOCKS, использующих шлюз сети, нет фиксированного адреса сервера, который можно заменить</translation>
     </message>
     <message>
         <source>The profile could not be copied for the scan</source>
@@ -11695,10 +11699,6 @@ Throne продолжает попытки в фоне; перезапуск Thr
         <translation>%1 (выходной прокси)</translation>
     </message>
     <message>
-        <source>This group is a subscription: its next update removes profiles imported into it. Select another group, then import again.</source>
-        <translation>Эта группа — подписка: при следующем обновлении импортированные в неё профили будут удалены. Выберите другую группу и импортируйте снова.</translation>
-    </message>
-    <message>
         <source>This group is archived. Select another group, then import again.</source>
         <translation>Эта группа в архиве. Выберите другую группу и импортируйте снова.</translation>
     </message>
@@ -12106,6 +12106,14 @@ Throne продолжает попытки в фоне; перезапуск Thr
     <message>
         <source>This IP list no longer exists, so it adds no resolvers.</source>
         <translation>Этот список IP больше не существует, поэтому резолверы из него не добавляются.</translation>
+    </message>
+    <message>
+        <source>Only the first %1 resolvers are used.</source>
+        <translation>Используются только первые %1 резолверов.</translation>
+    </message>
+    <message>
+        <source>Only the first %1 resolvers are used: MasterDNS takes at most %2 pairs of domain and resolver.</source>
+        <translation>Используются только первые %1 резолверов: MasterDNS берёт не более %2 пар из домена и резолвера.</translation>
     </message>
 </context>
 <context>
@@ -13159,6 +13167,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Website</source>
         <translation>Веб-сайт</translation>
+    </message>
+    <message>
+        <source>Hide card</source>
+        <translation>Скрыть карточку</translation>
+    </message>
+    <message>
+        <source>Hide this card; the group&apos;s settings can show it again</source>
+        <translation>Скрыть эту карточку; вернуть её можно в настройках группы</translation>
     </message>
 </context>
 <context>
@@ -15598,6 +15614,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>В правилах маршрутизации нельзя использовать цепочку &quot;%1&quot;: в ней есть автовыбор, поэтому ее можно только запустить. Выберите другой outbound.</translation>
     </message>
     <message>
+        <source>Autoselector profiles cannot be used as route rule outbound. They are inherently too heavy to be used as auxiliary outbounds.</source>
+        <translation>Профили автовыбора нельзя использовать как outbound правила маршрутизации. Они по своей природе слишком тяжелые для вспомогательных outbound.</translation>
+    </message>
+    <message>
         <source>Not a valid regular expression: %1 (at character %2).</source>
         <translation>Некорректное регулярное выражение: %1 (символ %2).</translation>
     </message>
@@ -16692,8 +16712,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Напрямую</translation>
     </message>
     <message>
-        <source>Proxy without exit</source>
-        <translation>Прокси без выхода</translation>
+        <source>Bypass WARP</source>
+        <translation>В обход WARP</translation>
     </message>
     <message>
         <source>Block</source>
@@ -16994,8 +17014,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Ошибок: %1</translation>
     </message>
     <message>
-        <source>Only differs from Proxy while an exit is on (Routing Settings &gt; Exit): these sites skip it and leave through the selected profile.</source>
-        <translation>Отличается от «Прокси» только при включенном выходе (Настройки маршрутизации &gt; Выход): эти сайты идут в обход него и выходят через выбранный профиль.</translation>
+        <source>Like Proxy, but skips WARP while it is on.</source>
+        <translation>Как «Прокси», но в обход WARP, пока он включен.</translation>
     </message>
 </context>
 <context>
@@ -17003,10 +17023,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Off: kept in the profile but left out of the config.</source>
         <translation>Выключено: остается в профиле, но не попадает в конфигурацию.</translation>
-    </message>
-    <message>
-        <source>No entries. An empty list is left out of the config.</source>
-        <translation>Записей нет. Пустой список не попадает в конфигурацию.</translation>
     </message>
     <message>
         <source>example.com, 10.0.0.0/8, app.exe or ruleset:name</source>

@@ -41,7 +41,7 @@ namespace RouteEditor {
     // Moves rows[from] whole so that it becomes row to of the new order.
     void MoveRow(Configs::RouteProfile& profile, const QList<Row>& rows, int from, int to);
 
-    // Direct, Proxy, Block, Proxy without exit.
+    // Direct, Proxy, Block, Bypass WARP.
     const QList<Configs::simpleAction>& QuickListOrder();
     QString ListName(Configs::simpleAction list);
 
@@ -77,6 +77,9 @@ namespace RouteEditor {
     QString ProfileLabel(int profileId);
     // The name alone, for pills.
     QString ProfileName(int profileId);
+    // Each routing profile editor calls both on the GUI thread; with none open, a stale profile cache is freed within a minute.
+    void EditorOpened();
+    void EditorClosed();
     // The listed endpoint whose inner hops include endpointId, or -1.
     int InnerHopOwner(const Configs::RouteProfile& profile, int endpointId);
 

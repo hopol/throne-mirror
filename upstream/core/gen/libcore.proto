@@ -11,7 +11,7 @@ service LibcoreService {
   rpc StopTest(EmptyReq) returns (EmptyResp);
   rpc QueryURLTest(EmptyReq) returns (QueryURLTestResponse);
   rpc QueryStats(EmptyReq) returns (QueryStatsResp);
-  rpc QueryConnections(EmptyReq) returns (QueryConnectionsResp);
+  rpc QueryConnections(QueryConnectionsReq) returns (QueryConnectionsResp);
   rpc QueryConnectionCount(EmptyReq) returns (QueryConnectionCountResp);
   rpc CloseConnections(CloseConnectionsRequest) returns (CloseConnectionsResponse);
   rpc ListProcesses(EmptyReq) returns (ListProcessesResponse);
@@ -100,6 +100,8 @@ message URLTestResp {
   optional string error = 3 [default = ""];
   // Failed because the local network did, so the error says nothing about the server.
   optional bool inconclusive = 4 [default = false];
+  // ScanURLTest only: the Cloudflare data center that served the request, e.g. "FRA"; empty when unknown.
+  optional string colo = 5 [default = ""];
 }
 
 message TestReq {
@@ -217,13 +219,21 @@ message QueryStatsResp{
   map<string, int64> downs = 2;
 }
 
+message QueryConnectionsReq {
+  // The closed_seq of the previous reply; 0 asks for every connection the core still keeps as closed.
+  optional uint64 closed_after = 1 [default = 0];
+}
+
 // active = currently live connections (drives the connection table).
-// closed = the core's recently-closed ring (non-draining); consumers dedup by
-// id. Together they let the client diff per-connection byte counters without
-// losing the tail of a connection that closed between polls.
+// closed = the connections that closed after closed_after, kept by the core for
+// about 10 s (non-draining); consumers dedup by id. Together they let the client
+// diff per-connection byte counters without losing the tail of a connection that
+// closed between polls. A connection that closed while the core answered is in
+// neither list and comes as closed in the next reply.
 message QueryConnectionsResp {
   repeated ConnectionMetaData active = 1;
   repeated ConnectionMetaData closed = 2;
+  optional uint64 closed_seq = 3 [default = 0];
 }
 
 // Live connections only.
@@ -684,6 +694,8 @@ message ScanURLTestRequest {
   optional bool warm_latency = 4 [default = true];
   reserved 5;
   reserved "body_bytes";
+  // When the test URL's answer carries no CF-RAY, one more request asks Cloudflare's trace for the colo.
+  optional bool trace_colo = 6 [default = false];
 }
 
 message ScanCheckNetworkRequest {

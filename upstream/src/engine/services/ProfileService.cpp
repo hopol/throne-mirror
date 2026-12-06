@@ -199,9 +199,11 @@ namespace Engine::ProfileService {
 
         if (profileIds.isEmpty()) profileIds = group->Profiles();
 
+        const auto latencies = Configs::dataManager->profilesRepo->GetLatencies(profileIds);
+        if (!latencies) return 0;
         QList<int> del_ids;
-        for (const auto &profile : Configs::dataManager->profilesRepo->GetProfileBatch(profileIds)) {
-            if (profile->IsUnavailable()) del_ids += profile->id;
+        for (const int id : std::as_const(profileIds)) {
+            if (const auto it = latencies->constFind(id); it != latencies->cend() && Configs::Profile::IsUnavailable(*it)) del_ids += id;
         }
         if (del_ids.isEmpty()) return 0;
 
@@ -234,7 +236,7 @@ namespace Engine::ProfileService {
         }
         if (moving.isEmpty()) return std::nullopt;
         // A refresh rewrites its group's listing from a snapshot, which would bring a moved profile back or delete it.
-        for (const int gid : std::as_const(sources)) {
+        for (const int gid : QList<int>(sources) << targetGid) {
             if (Subscription::updater()->IsBusy(gid)) return ServiceError{409, QStringLiteral("busy"), QStringLiteral("The group's subscription is updating")};
         }
 
@@ -264,7 +266,7 @@ namespace Engine::ProfileService {
         if (moved != nullptr) *moved = static_cast<int>(movedIds.size());
 
         Configs::ResortLater(targetGid);
-        // The running config was built with the old group's proxies, routing and endpoint.
+        // The running config was built with the old group's proxies and routing.
         if (auto *engine = host(); engine != nullptr && usedByRunning) engine->noteRestartNeeded(RestartReason::Group);
         for (const int gid : std::as_const(sources)) EngineEvents::SubscriptionGroupChanged(gid, leaving.value(gid));
         EngineEvents::ProfilesChanged(movedIds);
