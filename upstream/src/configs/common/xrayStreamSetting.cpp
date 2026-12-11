@@ -1284,42 +1284,56 @@ namespace Configs {
         });
     }
 
-    void RouteXrayListenerRulesViaBridge(QJsonObject& config)
+    int XrayClientListenerIndex(const QJsonArray& inbounds)
     {
-        // A dokodemo with a fixed target (api, dns-in) is not the client's traffic; mapping it would pull everything into its rule.
-        QSet<QString> listenerTags;
-        for (const auto& value : config.value("inbounds").toArray()) {
-            const auto inbound = value.toObject();
-            const auto tag = inbound.value("tag").toString();
-            if (tag.isEmpty()) continue;
+        // Other clients feed one listener, the SOCKS port 10808 they expect; rules of the others (a direct-only SOCKS,
+        // an HTTP for browsers) must not catch bridged traffic.
+        int firstSocks = -1, firstListener = -1;
+        for (int i = 0; i < inbounds.size(); ++i) {
+            if (!inbounds[i].isObject()) continue;
+            const auto inbound = inbounds[i].toObject();
             const auto protocol = XrayLower(inbound.value("protocol").toString());
+            const bool socks = protocol == "socks" || protocol == "mixed";
+            // A dokodemo with a fixed target (api, dns-in) is not the client's traffic; taking it over would pull everything into its rule.
             const bool transparent = (protocol == "dokodemo-door" || protocol == "tunnel")
                                      && inbound.value("settings").toObject().value("followRedirect").toBool();
-            if (transparent || protocol == "socks" || protocol == "mixed" || protocol == "http" || protocol == "tun")
-                listenerTags.insert(tag);
+            if (!socks && !transparent && protocol != "http" && protocol != "tun") continue;
+            if (socks && inbound.value("port").toVariant().toString().trimmed() == "10808") return i;
+            if (socks && firstSocks < 0) firstSocks = i;
+            if (firstListener < 0) firstListener = i;
         }
-        if (listenerTags.isEmpty()) return;
+        return firstSocks >= 0 ? firstSocks : firstListener;
+    }
 
-        auto routing = config.value("routing").toObject();
-        auto rules = routing.value("rules").toArray();
-        bool changed = false;
-        for (qsizetype i = 0; i < rules.size(); ++i) {
-            auto rule = rules[i].toObject();
-            const auto inboundTag = rule.value("inboundTag");
-            // Xray's StringList also takes one comma-joined string, split without trimming.
-            QStringList ruleTags;
-            if (inboundTag.isString()) ruleTags = inboundTag.toString().split(',');
-            else for (const auto& tag : inboundTag.toArray()) ruleTags << tag.toString();
-            if (ruleTags.contains(XrayFullConfigBridgeTag)) continue;
-            if (std::none_of(ruleTags.cbegin(), ruleTags.cend(), [&](const QString& tag) { return listenerTags.contains(tag); })) continue;
-            ruleTags << XrayFullConfigBridgeTag;
-            rule["inboundTag"] = QJsonArray::fromStringList(ruleTags);
-            rules[i] = rule;
-            changed = true;
+    bool KeepXrayClientListener(QJsonObject& config)
+    {
+        const auto inbounds = config.value("inbounds").toArray();
+        const auto at = XrayClientListenerIndex(inbounds);
+        bool dropped = false;
+        for (const auto& key : config.keys()) {
+            if (key.compare("inbounds", Qt::CaseInsensitive) != 0) continue;
+            const auto value = config.take(key);
+            const bool blank = value.isNull() || value.isUndefined() || (value.isString() && value.toString().isEmpty())
+                               || (value.isArray() && value.toArray().isEmpty()) || (value.isObject() && value.toObject().isEmpty());
+            const bool onlyListener = key == "inbounds" && value.isArray() && value.toArray().size() == 1 && at >= 0;
+            if (!blank && !onlyListener) dropped = true;
         }
-        if (!changed) return;
-        routing["rules"] = rules;
-        config["routing"] = routing;
+        if (at >= 0) config["inbounds"] = QJsonArray{inbounds[at]};
+        return dropped;
+    }
+
+    void TakeOverXrayListener(QJsonObject& bridgeInbound, const QJsonObject& listener)
+    {
+        const auto tag = listener.value("tag").toString();
+        if (!tag.isEmpty()) bridgeInbound["tag"] = tag;
+        // An absent block is usually a template omission; Throne's own sniffing stays then.
+        if (listener.contains("sniffing")) bridgeInbound["sniffing"] = listener.value("sniffing");
+        const auto listenerSettings = listener.value("settings").toObject();
+        if (listenerSettings.contains("userLevel")) {
+            auto settings = bridgeInbound.value("settings").toObject();
+            settings["userLevel"] = listenerSettings.value("userLevel");
+            bridgeInbound["settings"] = settings;
+        }
     }
 
     bool xrayTLS::ParseFromLink(const QString &link) {
@@ -1327,14 +1341,14 @@ namespace Configs {
         if (!url.isValid()) return false;
         auto query = QUrlQuery(url.query());
 
-        if (query.hasQueryItem("sni")) serverName = query.queryItemValue("sni");
-        if (query.hasQueryItem("peer")) serverName = query.queryItemValue("peer");
-        if (query.hasQueryItem("server_name")) serverName = query.queryItemValue("server_name");
+        if (query.hasQueryItem("sni")) serverName = query.queryItemValue("sni", QUrl::FullyDecoded).trimmed();
+        if (query.hasQueryItem("peer")) serverName = query.queryItemValue("peer", QUrl::FullyDecoded).trimmed();
+        if (query.hasQueryItem("server_name")) serverName = query.queryItemValue("server_name", QUrl::FullyDecoded).trimmed();
         if (query.hasQueryItem("pcs")) pinnedPeerCertSha256 = query.queryItemValue("pcs", QUrl::FullyDecoded);
         else if (query.hasQueryItem("pinSHA256")) pinnedPeerCertSha256 = query.queryItemValue("pinSHA256", QUrl::FullyDecoded);
         if (query.hasQueryItem("vcn")) verifyPeerCertByName = query.queryItemValue("vcn", QUrl::FullyDecoded);
         if (query.hasQueryItem("alpn")) alpn = SplitAndTrim(query.queryItemValue("alpn", QUrl::FullyDecoded), ",", false);
-        if (query.hasQueryItem("fp")) fingerprint = xrayStreamKnownFingerprint(query.queryItemValue("fp"), false, "fp");
+        if (query.hasQueryItem("fp")) fingerprint = xrayStreamKnownFingerprint(query.queryItemValue("fp", QUrl::FullyDecoded), false, "fp");
         if (query.hasQueryItem("cs")) cipherSuites = splitCipherSuites(query.queryItemValue("cs", QUrl::FullyDecoded)).join(':');
         if (query.hasQueryItem("ech")) echConfigList = query.queryItemValue("ech", QUrl::FullyDecoded).trimmed();
         return true;
@@ -1386,13 +1400,13 @@ namespace Configs {
 
     QString xrayTLS::ExportToLink() {
         QUrlQuery query;
-        query.addQueryItem("sni", serverName);
-        if (!pinnedPeerCertSha256.isEmpty()) query.addQueryItem("pcs", pinnedPeerCertSha256);
-        if (!verifyPeerCertByName.isEmpty()) query.addQueryItem("vcn", verifyPeerCertByName);
-        if (!alpn.isEmpty()) query.addQueryItem("alpn", alpn.join(","));
-        if (!fingerprint.isEmpty()) query.addQueryItem("fp", fingerprint);
-        if (!cipherSuites.isEmpty()) query.addQueryItem("cs", cipherSuites);
-        if (!echConfigList.isEmpty()) query.addQueryItem("ech", echConfigList);
+        query.addQueryItem("sni", queryText(serverName));
+        if (!pinnedPeerCertSha256.isEmpty()) query.addQueryItem("pcs", queryText(pinnedPeerCertSha256));
+        if (!verifyPeerCertByName.isEmpty()) query.addQueryItem("vcn", queryText(verifyPeerCertByName));
+        if (!alpn.isEmpty()) query.addQueryItem("alpn", queryText(alpn.join(",")));
+        if (!fingerprint.isEmpty()) query.addQueryItem("fp", queryText(fingerprint));
+        if (!cipherSuites.isEmpty()) query.addQueryItem("cs", queryText(cipherSuites));
+        if (!echConfigList.isEmpty()) query.addQueryItem("ech", queryText(echConfigList));
         return query.toString(QUrl::FullyEncoded);
     }
 
@@ -1422,11 +1436,11 @@ namespace Configs {
         if (!url.isValid()) return false;
         auto query = QUrlQuery(url.query());
 
-        if (query.hasQueryItem("sni")) serverName = query.queryItemValue("sni");
-        if (query.hasQueryItem("peer")) serverName = query.queryItemValue("peer");
-        if (query.hasQueryItem("pbk")) password = ImportRealityPublicKey(query.queryItemValue("pbk"), "pbk");
-        if (query.hasQueryItem("fp")) fingerprint = xrayStreamKnownFingerprint(query.queryItemValue("fp"), true, "fp");
-        if (query.hasQueryItem("sid")) shortId = query.queryItemValue("sid").trimmed();
+        if (query.hasQueryItem("sni")) serverName = query.queryItemValue("sni", QUrl::FullyDecoded).trimmed();
+        if (query.hasQueryItem("peer")) serverName = query.queryItemValue("peer", QUrl::FullyDecoded).trimmed();
+        if (query.hasQueryItem("pbk")) password = ImportRealityPublicKey(query.queryItemValue("pbk", QUrl::FullyDecoded), "pbk");
+        if (query.hasQueryItem("fp")) fingerprint = xrayStreamKnownFingerprint(query.queryItemValue("fp", QUrl::FullyDecoded), true, "fp");
+        if (query.hasQueryItem("sid")) shortId = query.queryItemValue("sid", QUrl::FullyDecoded).trimmed();
         if (query.hasQueryItem("spx")) {
             const auto value = query.queryItemValue("spx", QUrl::FullyDecoded);
             if (AcceptOptional("spx", Checks::XraySpiderX(value), value)) spiderX = value;
@@ -1479,12 +1493,12 @@ namespace Configs {
 
     QString xrayReality::ExportToLink() {
         QUrlQuery query;
-        query.addQueryItem("sni", serverName);
-        if (!fingerprint.isEmpty()) query.addQueryItem("fp", fingerprint);
-        if (!password.isEmpty()) query.addQueryItem("pbk", password);
-        if (!shortId.isEmpty()) query.addQueryItem("sid", shortId);
-        if (!spiderX.isEmpty()) query.addQueryItem("spx", spiderX);
-        if (!mldsa65Verify.isEmpty()) query.addQueryItem("pqv", mldsa65Verify);
+        query.addQueryItem("sni", queryText(serverName));
+        if (!fingerprint.isEmpty()) query.addQueryItem("fp", queryText(fingerprint));
+        if (!password.isEmpty()) query.addQueryItem("pbk", queryText(password));
+        if (!shortId.isEmpty()) query.addQueryItem("sid", queryText(shortId));
+        if (!spiderX.isEmpty()) query.addQueryItem("spx", queryText(spiderX));
+        if (!mldsa65Verify.isEmpty()) query.addQueryItem("pqv", queryText(mldsa65Verify));
         return query.toString(QUrl::FullyEncoded);
     }
 
@@ -1521,30 +1535,30 @@ namespace Configs {
         if (!url.isValid()) return false;
         auto query = QUrlQuery(url.query());
 
-        if (query.hasQueryItem("host")) host = query.queryItemValue("host");
+        if (query.hasQueryItem("host")) host = query.queryItemValue("host", QUrl::FullyDecoded);
         if (query.hasQueryItem("path")) path = query.queryItemValue("path", QUrl::FullyDecoded);
-        if (query.hasQueryItem("mode")) mode = query.queryItemValue("mode");
+        if (query.hasQueryItem("mode")) mode = query.queryItemValue("mode", QUrl::FullyDecoded);
         if (query.hasQueryItem("extra")) {
             // Header values such as a User-Agent make a space likelier than a literal '+'.
             const auto readings = queryValueDecodings(query, "extra", true);
             if (std::none_of(readings.cbegin(), readings.cend(), [this](const QString& text) { return ParseExtraJson(text); })) warnUnparsableExtra(readings.first());
         }
         if (query.hasQueryItem("headers")) headers = linkHeaders(query);
-        if (query.hasQueryItem("x_padding_bytes")) xPaddingBytes = query.queryItemValue("x_padding_bytes");
-        if (query.hasQueryItem("no_grpc_header")) noGRPCHeader = query.queryItemValue("no_grpc_header").replace("1", "true") == "true";
+        if (query.hasQueryItem("x_padding_bytes")) xPaddingBytes = query.queryItemValue("x_padding_bytes", QUrl::FullyDecoded);
+        if (query.hasQueryItem("no_grpc_header")) noGRPCHeader = query.queryItemValue("no_grpc_header", QUrl::FullyDecoded).replace("1", "true") == "true";
 
-        if (query.hasQueryItem("sc_max_each_post_bytes")) scMaxEachPostBytes = query.queryItemValue("sc_max_each_post_bytes");
-        if (query.hasQueryItem("sc_min_posts_interval_ms")) scMinPostsIntervalMs = query.queryItemValue("sc_min_posts_interval_ms");
+        if (query.hasQueryItem("sc_max_each_post_bytes")) scMaxEachPostBytes = query.queryItemValue("sc_max_each_post_bytes", QUrl::FullyDecoded);
+        if (query.hasQueryItem("sc_min_posts_interval_ms")) scMinPostsIntervalMs = query.queryItemValue("sc_min_posts_interval_ms", QUrl::FullyDecoded);
 
-        if (query.hasQueryItem("max_concurrency")) maxConcurrency = query.queryItemValue("max_concurrency");
-        if (query.hasQueryItem("max_connections")) maxConnections = query.queryItemValue("max_connections");
+        if (query.hasQueryItem("max_concurrency")) maxConcurrency = query.queryItemValue("max_concurrency", QUrl::FullyDecoded);
+        if (query.hasQueryItem("max_connections")) maxConnections = query.queryItemValue("max_connections", QUrl::FullyDecoded);
 
-        if (query.hasQueryItem("max_reuse_times")) cMaxReuseTimes = query.queryItemValue("max_reuse_times");
+        if (query.hasQueryItem("max_reuse_times")) cMaxReuseTimes = query.queryItemValue("max_reuse_times", QUrl::FullyDecoded);
 
-        if (query.hasQueryItem("max_request_times")) hMaxRequestTimes = query.queryItemValue("max_request_times");
-        if (query.hasQueryItem("max_reusable_secs")) hMaxReusableSecs = query.queryItemValue("max_reusable_secs");
+        if (query.hasQueryItem("max_request_times")) hMaxRequestTimes = query.queryItemValue("max_request_times", QUrl::FullyDecoded);
+        if (query.hasQueryItem("max_reusable_secs")) hMaxReusableSecs = query.queryItemValue("max_reusable_secs", QUrl::FullyDecoded);
         if (query.hasQueryItem("keep_alive_period")) {
-            const auto value = query.queryItemValue("keep_alive_period").trimmed();
+            const auto value = query.queryItemValue("keep_alive_period", QUrl::FullyDecoded).trimmed();
             if (AcceptOptional("keep_alive_period", Validation::Int(value, LLONG_MIN, LLONG_MAX), value)) hKeepAlivePeriod = value.toLongLong();
         }
         dropUnusableXHTTPValues(*this);
@@ -1561,13 +1575,19 @@ namespace Configs {
             if (key == "host" || key == "path" || key == "mode" || key == "extra") continue;
             topLevelExtra[key] = object[key];
         }
-        if (!topLevelExtra.isEmpty()) {
-            parseXHTTPExtraObject(this, topLevelExtra);
-        }
-        if (auto exObj = object["extra"].toObject(); !exObj.isEmpty()) {
-            parseXHTTPExtraObject(this, exObj);
-        } else if (object["extra"].isString() && !ParseExtraJson(object["extra"].toString())) {
-            warnUnparsableExtra(object["extra"].toString());
+        if (!object.contains("extra")) {
+            if (!topLevelExtra.isEmpty()) parseXHTTPExtraObject(this, topLevelExtra);
+        } else {
+            // Xray then takes every other setting from extra, even an empty or null one.
+            if (!topLevelExtra.isEmpty()) {
+                ParseDiag::Warn("extra", QCoreApplication::translate("Validation", "Xray reads only host, path and mode next to extra, so these keys were ignored."),
+                                topLevelExtra.keys().join(", "));
+            }
+            if (auto exObj = object["extra"].toObject(); !exObj.isEmpty()) {
+                parseXHTTPExtraObject(this, exObj);
+            } else if (object["extra"].isString() && !ParseExtraJson(object["extra"].toString())) {
+                warnUnparsableExtra(object["extra"].toString());
+            }
         }
         if (ParseDiag::Active()) dropUnusableXHTTPValues(*this);
         return true;
@@ -1621,9 +1641,9 @@ namespace Configs {
 
     QString xrayXHTTP::ExportToLink() {
         QUrlQuery query;
-        if (!host.isEmpty()) query.addQueryItem("host", host);
-        if (!path.isEmpty()) query.addQueryItem("path", path);
-        if (!mode.isEmpty()) query.addQueryItem("mode", mode);
+        if (!host.isEmpty()) query.addQueryItem("host", queryText(host));
+        if (!path.isEmpty()) query.addQueryItem("path", queryText(path));
+        if (!mode.isEmpty()) query.addQueryItem("mode", queryText(mode));
         auto jsonExport = ExportToJson();
         if (jsonExport.contains("extra") && jsonExport["extra"].isObject()) {
             auto exObj = jsonExport["extra"].toObject();
@@ -1718,7 +1738,7 @@ namespace Configs {
         auto url = QUrl(link);
         if (!url.isValid()) return false;
         auto query = QUrlQuery(url.query());
-        if (query.hasQueryItem("host")) host = query.queryItemValue("host");
+        if (query.hasQueryItem("host")) host = query.queryItemValue("host", QUrl::FullyDecoded);
         if (query.hasQueryItem("path")) path = query.queryItemValue("path", QUrl::FullyDecoded);
         ReadQueryInt(query, "ed", ed);
         if (query.hasQueryItem("headers")) headers = linkHeaders(query);
@@ -1763,10 +1783,10 @@ namespace Configs {
 
     QString xrayWS::ExportToLink() {
         QUrlQuery query;
-        if (!host.isEmpty()) query.addQueryItem("host", host);
-        if (!path.isEmpty() && path != "/") query.addQueryItem("path", path);
+        if (!host.isEmpty()) query.addQueryItem("host", queryText(host));
+        if (!path.isEmpty() && path != "/") query.addQueryItem("path", queryText(path));
         if (ed > 0) query.addQueryItem("ed", QString::number(ed));
-        if (!headers.isEmpty()) query.addQueryItem("headers", headers.join("|"));
+        if (!headers.isEmpty()) query.addQueryItem("headers", queryText(headers.join("|")));
         if (heartbeatPeriod > 0) query.addQueryItem("heartbeat_period", QString::number(heartbeatPeriod));
         return query.toString(QUrl::FullyEncoded);
     }
@@ -1792,7 +1812,7 @@ namespace Configs {
         auto url = QUrl(link);
         if (!url.isValid()) return false;
         auto query = QUrlQuery(url.query());
-        if (query.hasQueryItem("host")) host = query.queryItemValue("host");
+        if (query.hasQueryItem("host")) host = query.queryItemValue("host", QUrl::FullyDecoded);
         if (query.hasQueryItem("path")) path = query.queryItemValue("path", QUrl::FullyDecoded);
         ReadQueryInt(query, "ed", ed);
         if (query.hasQueryItem("headers")) headers = linkHeaders(query);
@@ -1835,10 +1855,10 @@ namespace Configs {
 
     QString xrayHttpUpgrade::ExportToLink() {
         QUrlQuery query;
-        if (!host.isEmpty()) query.addQueryItem("host", host);
-        if (!path.isEmpty() && path != "/") query.addQueryItem("path", path);
+        if (!host.isEmpty()) query.addQueryItem("host", queryText(host));
+        if (!path.isEmpty() && path != "/") query.addQueryItem("path", queryText(path));
         if (ed > 0) query.addQueryItem("ed", QString::number(ed));
-        if (!headers.isEmpty()) query.addQueryItem("headers", headers.join("|"));
+        if (!headers.isEmpty()) query.addQueryItem("headers", queryText(headers.join("|")));
         return query.toString(QUrl::FullyEncoded);
     }
 
@@ -1864,7 +1884,7 @@ namespace Configs {
         auto query = QUrlQuery(url.query());
         if (query.hasQueryItem("authority")) authority = query.queryItemValue("authority", QUrl::FullyDecoded);
         if (query.hasQueryItem("serviceName")) serviceName = query.queryItemValue("serviceName", QUrl::FullyDecoded);
-        if (query.hasQueryItem("mode") && query.queryItemValue("mode") == "multi") multiMode = true;
+        if (query.hasQueryItem("mode") && query.queryItemValue("mode", QUrl::FullyDecoded) == "multi") multiMode = true;
         return true;
     }
 
@@ -1883,8 +1903,8 @@ namespace Configs {
 
     QString xrayGRPC::ExportToLink() {
         QUrlQuery query;
-        if (!authority.isEmpty()) query.addQueryItem("authority", authority);
-        if (!serviceName.isEmpty()) query.addQueryItem("serviceName", serviceName);
+        if (!authority.isEmpty()) query.addQueryItem("authority", queryText(authority));
+        if (!serviceName.isEmpty()) query.addQueryItem("serviceName", queryText(serviceName));
         if (multiMode) query.addQueryItem("mode", "multi");
         return query.toString(QUrl::FullyEncoded);
     }
@@ -1966,7 +1986,7 @@ namespace Configs {
         const QUrlQuery query(QUrl(link).query());
         for (const auto& [key, field] : {std::pair{QStringLiteral("mtu"), &xrayKCP::mtu}, std::pair{QStringLiteral("tti"), &xrayKCP::tti}}) {
             if (!query.hasQueryItem(key)) continue;
-            const auto text = query.queryItemValue(key).trimmed();
+            const auto text = query.queryItemValue(key, QUrl::FullyDecoded).trimmed();
             if (!AcceptOptional(key, xrayKCPCheck(key, text, mtu), text)) continue;
             if (const auto value = Validation::ToInt(text)) this->*field = *value;
         }
@@ -2026,7 +2046,7 @@ namespace Configs {
         }
         UpgradeXrayFinalmask(finalmask);
 
-        if (const auto type = query.queryItemValue("type"); !type.isEmpty()) network = NormalizeXrayNetwork(type);
+        if (const auto type = query.queryItemValue("type", QUrl::FullyDecoded).trimmed(); !type.isEmpty()) network = NormalizeXrayNetwork(type);
         if (!Configs::XrayNetworks.contains(network)) {
             // A share link has no lossless fallback, unlike an Xray JSON outbound, which is then kept verbatim.
             ParseDiag::Error("type", Checks::XrayNetwork(network), network);
@@ -2036,7 +2056,7 @@ namespace Configs {
             ParseDiag::Error("type", QCoreApplication::translate("Validation", "XDRIVE has no share-link format. Import the server's JSON configuration instead."), network);
             return false;
         }
-        if (network == "raw" && query.queryItemValue("headerType") == "http") {
+        if (network == "raw" && query.queryItemValue("headerType", QUrl::FullyDecoded) == "http") {
             QJsonObject request;
             if (const auto paths = splitList(query.queryItemValue("path", QUrl::FullyDecoded)); !paths.isEmpty()) {
                 request["path"] = QListStr2QJsonArray(paths);
@@ -2050,7 +2070,7 @@ namespace Configs {
             rawSettings = QJsonObject{{"header", header}};
         }
         // Xray matches security case-insensitively.
-        if (query.hasQueryItem("security")) security = query.queryItemValue("security").trimmed().toLower();
+        if (query.hasQueryItem("security")) security = query.queryItemValue("security", QUrl::FullyDecoded).trimmed().toLower();
         if (security == "tls") TLS->ParseFromLink(link);
         else if (security == "reality") reality->ParseFromLink(link);
         if (network == "xhttp") xhttp->ParseFromLink(link);
@@ -2156,7 +2176,7 @@ namespace Configs {
 
     QString xrayStreamSetting::ExportToLink() {
         QUrlQuery query;
-        if (!network.isEmpty()) query.addQueryItem("type", network == "raw" ? "tcp" : network);
+        if (!network.isEmpty()) query.addQueryItem("type", network == "raw" ? QStringLiteral("tcp") : queryText(network));
         if (const auto shared = xrayShareFinalmask(finalmask); !shared.isEmpty()) query.addQueryItem("fm", queryLiteral(QJsonObject2QString(shared, true)));
         // value(), never operator[]: the mutable operator[] inserts a null entry for a missing key.
         if (const auto header = rawSettings.value("header").toObject();
@@ -2164,13 +2184,13 @@ namespace Configs {
             query.addQueryItem("headerType", "http");
             const auto request = header.value("request").toObject();
             if (const auto paths = request.value("path").toArray(); !paths.isEmpty()) {
-                query.addQueryItem("path", QJsonArray2QListString(paths).join(','));
+                query.addQueryItem("path", queryText(QJsonArray2QListString(paths).join(',')));
             }
             if (const auto hosts = request.value("headers").toObject().value("Host").toArray(); !hosts.isEmpty()) {
-                query.addQueryItem("host", QJsonArray2QListString(hosts).join(','));
+                query.addQueryItem("host", queryText(QJsonArray2QListString(hosts).join(',')));
             }
         }
-        if (!security.isEmpty()) query.addQueryItem("security", security);
+        if (!security.isEmpty()) query.addQueryItem("security", queryText(security));
         if (security == "tls") mergeUrlQuery(query, TLS->ExportToLink());
         if (security == "reality") mergeUrlQuery(query, reality->ExportToLink());
         if (network == "xhttp") mergeUrlQuery(query, xhttp->ExportToLink());

@@ -303,6 +303,7 @@ set(PROJECT_SOURCES
         include/ui/utils/ScreenQrScanner.h
         src/ui/utils/ScreenQrScanner.cpp
         include/ui/utils/NoWheelComboBox.h
+        include/ui/utils/MenuStayOpen.h
         include/ui/utils/MyPlainTextEdit.h
         include/ui/utils/GuiUtils.hpp
         src/ui/utils/GuiUtils.cpp
@@ -552,6 +553,8 @@ set(PROJECT_SOURCES
         include/ui/setting/ProcessPicker.h
         src/ui/setting/dialog_rule_tester.cpp
         include/ui/setting/dialog_rule_tester.h
+        src/ui/setting/dialog_compound_test.cpp
+        include/ui/setting/dialog_compound_test.h
 
         res/Throne.qrc
         ${QV2RAY_RC}
@@ -948,6 +951,7 @@ set(TS_FILES
         res/translations/zh_CN.ts
         res/translations/fa_IR.ts
         res/translations/ru_RU.ts
+        res/translations/ar_SA.ts
 )
 set(LUPDATE_OPTIONS
         -locations none -no-obsolete

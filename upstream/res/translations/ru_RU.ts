@@ -9938,6 +9938,34 @@ Error: %2</source>
             <numerusform>%n профилей не удалось протестировать: сеть была недоступна.</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Compound test</source>
+        <translation>Комплексный тест</translation>
+    </message>
+    <message>
+        <source>Choose at least one service for the compound test&apos;s service check.</source>
+        <translation>Выберите хотя бы один сервис для проверки сервисов в комплексном тесте.</translation>
+    </message>
+    <message>
+        <source>Compound test: %1 of %2 profiles passed the URL test.</source>
+        <translation>Комплексный тест: тест задержки прошли %1 из %2 профилей.</translation>
+    </message>
+    <message>
+        <source>Compound test: only the %1 fastest of %2 profiles go on to the service check.</source>
+        <translation>Комплексный тест: к проверке сервисов переходят только %1 самых быстрых из %2 профилей.</translation>
+    </message>
+    <message>
+        <source>None of the compound test&apos;s services are in the current service list.</source>
+        <translation>Ни одного из сервисов комплексного теста нет в текущем списке сервисов.</translation>
+    </message>
+    <message>
+        <source>Compound test: %1 of %2 profiles reach the chosen services.</source>
+        <translation>Комплексный тест: выбранные сервисы доступны для %1 из %2 профилей.</translation>
+    </message>
+    <message>
+        <source>Compound test finished!</source>
+        <translation>Комплексный тест завершён!</translation>
+    </message>
 </context>
 <context>
     <name>OtpItem</name>
@@ -11465,6 +11493,10 @@ Throne продолжает попытки в фоне; перезапуск Thr
     <message>
         <source>Extra Core profiles and custom configs cannot share a chain with an auto selector</source>
         <translation>Профили с доп. ядром и пользовательские конфигурации не могут находиться в одной цепочке с автовыбором</translation>
+    </message>
+    <message>
+        <source>An auto selector&apos;s group cannot use an Extra Core profile or a custom config as its front or landing proxy</source>
+        <translation>Группа автовыбора не может использовать профиль с доп. ядром или пользовательскую конфигурацию как фронт-прокси или выходной прокси</translation>
     </message>
     <message>
         <source>The group&apos;s front or landing proxy no longer exists</source>
@@ -14334,10 +14366,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Узел, объявляющий себя выходным, не может использовать другой выходной узел; очистите «Выходной узел» или отключите «Объявлять выходной узел».</translation>
     </message>
     <message>
-        <source>The link sets neither security nor sni, so the profile connects without TLS, which most Trojan servers refuse.</source>
-        <translation>В ссылке не заданы ни security, ни sni, поэтому профиль подключается без TLS, а большинство серверов Trojan такие подключения отклоняют.</translation>
-    </message>
-    <message>
         <source>Use 1 to 32 bytes in hex, optionally followed by /mask of the same length, for example a0b0/f0f0.</source>
         <translation>Укажите от 1 до 32 байт в hex, при необходимости с /маской той же длины, например a0b0/f0f0.</translation>
     </message>
@@ -15709,6 +15737,34 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Must be a string.</source>
         <translation>Должно быть строкой.</translation>
     </message>
+    <message>
+        <source>Expected text; ignored.</source>
+        <translation>Ожидался текст; игнорируется.</translation>
+    </message>
+    <message>
+        <source>Must not contain line breaks.</source>
+        <translation>Не должно содержать переносов строк.</translation>
+    </message>
+    <message>
+        <source>Not a sing-box, Xray, SIP008 or Clash config.</source>
+        <translation>Это не конфигурация sing-box, Xray, SIP008 или Clash.</translation>
+    </message>
+    <message>
+        <source>Unknown network, so no transport is used. Use tcp, ws, http, h2 or grpc.</source>
+        <translation>Неизвестная сеть, поэтому транспорт не используется. Используйте tcp, ws, http, h2 или grpc.</translation>
+    </message>
+    <message>
+        <source>Xray reads only host, path and mode next to extra, so these keys were ignored.</source>
+        <translation>Рядом с extra Xray читает только host, path и mode, поэтому эти ключи игнорируются.</translation>
+    </message>
+    <message>
+        <source>sing-box cannot send the raw TCP HTTP header over TLS</source>
+        <translation>sing-box не может отправлять необработанный HTTP-заголовок TCP поверх TLS</translation>
+    </message>
+    <message>
+        <source>sing-box&apos;s SOCKS outbound cannot run over TLS.</source>
+        <translation>SOCKS outbound в sing-box не может работать поверх TLS.</translation>
+    </message>
 </context>
 <context>
     <name>Sys::CoreElevation</name>
@@ -16452,6 +16508,45 @@ Remove that endpoint from this routing profile as well?</source>
     </message>
 </context>
 <context>
+    <name>DialogCompoundTest</name>
+    <message>
+        <source>Compound test</source>
+        <translation>Комплексный тест</translation>
+    </message>
+    <message>
+        <source>Each step tests only the profiles that passed the one before.</source>
+        <translation>Каждый шаг проверяет только профили, прошедшие предыдущий.</translation>
+    </message>
+    <message>
+        <source>URL test</source>
+        <translation>Тест задержки</translation>
+    </message>
+    <message>
+        <source>Remove unavailable</source>
+        <translation>Удалить недоступные</translation>
+    </message>
+    <message>
+        <source>Deletes the profiles that fail the URL test.</source>
+        <translation>Удаляет профили, не прошедшие тест задержки.</translation>
+    </message>
+    <message>
+        <source>Service check</source>
+        <translation>Проверка сервисов</translation>
+    </message>
+    <message>
+        <source>A profile passes only if it reaches every chosen service.</source>
+        <translation>Профиль проходит, только если ему доступны все выбранные сервисы.</translation>
+    </message>
+    <message>
+        <source>Speed test</source>
+        <translation>Тест скорости</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Запустить</translation>
+    </message>
+</context>
+<context>
     <name>ProcessPicker</name>
     <message>
         <source>%1 holds many other programs, and the rule catches all of them.</source>
@@ -16675,6 +16770,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>No services available</source>
         <translation>Нет доступных сервисов</translation>
+    </message>
+    <message>
+        <source>Choose services</source>
+        <translation>Выберите сервисы</translation>
     </message>
     <message>
         <source>AI</source>
@@ -17063,6 +17162,18 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Remove</source>
         <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>%1 (text)</source>
+        <translation>%1 (текст)</translation>
+    </message>
+    <message>
+        <source>Add to %1</source>
+        <translation>Добавить: %1</translation>
+    </message>
+    <message>
+        <source>Edit %1 as text</source>
+        <translation>Редактировать как текст: %1</translation>
     </message>
 </context>
 <context>
