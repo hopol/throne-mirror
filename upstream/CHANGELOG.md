@@ -1,3 +1,29 @@
+#### 1.4.7
+
+* Add IKEv2 profiles
+* Add Generic MASQUE support
+* Add Compound test **1**
+* Add Arabic translation
+* Add a group list to the tab strip and Go to running profile
+* Add animations and a Refined table style
+* Rework test progress and add test summaries
+* Split per-app traffic statistics into Proxy and Direct
+* Improve protocol support, share link and Clash import
+* Improve AdBlock
+* Improve screen reader accessibility
+* Bundle the rule-sets of the route presets
+* Use a monochrome menu bar icon on macOS by default **2**
+* Fix Tun mode DNS and a kill switch freeze on macOS
+* Fix DNS servers given by IP on Windows 7 and 8.1
+* Update sing-box, Xray, Mieru and Go to 1.27.5
+* Fixes and Improvements
+
+**1**:
+Compound test, in the profile context menu, runs the URL test, then Service Check and the speed test on the profiles that pass.
+
+**2**:
+Turn off Basic Settings > Appearance > Monochrome tray icon to bring back the colored icon.
+
 #### 1.4.6
 
 * Allow custom Xray configs as routing rule outbounds

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-TAGS="with_clash_api,with_quic,with_wireguard,with_utls,with_dhcp,with_tailscale,with_openvpn,with_openconnect,badlinkname,tfogo_checklinkname0"
+TAGS="with_clash_api,with_quic,with_wireguard,with_utls,with_dhcp,with_tailscale,with_openvpn,with_openconnect,with_ikev2,badlinkname,tfogo_checklinkname0"
 
 rm -rf $DEST
 mkdir -p $DEST
@@ -10,6 +10,10 @@ mkdir -p $DEST
 # never auto-fetch an unpatched official Go: legacy_modfile lowers the go lines the patched toolchain is older than
 if $IS_LEGACY; then
   export GOTOOLCHAIN=local
+  if [[ "$GOOS" == "windows" ]]; then
+    patch -s -f -R --dry-run -p1 -d golang.org/go < script/legacy_go_windows_ip_san.patch > /dev/null 2>&1 ||
+      patch -s -f -p1 -d golang.org/go < script/legacy_go_windows_ip_san.patch
+  fi
 fi
 
 # The patched toolchain refuses every module whose go line is newer than itself, so it builds against a temporary

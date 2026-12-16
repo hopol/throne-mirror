@@ -52,12 +52,14 @@ brew install --cask throneproj/tap/throne
 - ShadowTLS
 - WireGuard
 - AmneziaWG
-- MASQUE
+- MASQUE (Cloudflare WARP)
+- MASQUE IP (RFC 9484 CONNECT-IP, e.g. 3x-ui)
 - SSH
 - DNSTT / VayDNS
 - MasterDNS
 - Xray VLESS (XHTTP/XDRIVE)
 - OpenVPN/OpenConnect
+- IKEv2
 - Custom Outbound (Both sing-box and Xray)
 - Custom Config (Both sing-box and Xray)
 - Chaining outbounds
