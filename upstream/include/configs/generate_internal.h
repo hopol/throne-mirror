@@ -50,6 +50,8 @@ namespace Configs {
             constexpr auto adblockRuleSet = adblockRuleSetTag;
             constexpr auto privateRangesRuleSet = "throne-private-ranges";
 
+            constexpr auto httpDefault = "http-default";
+
             constexpr auto mainChainPrefix = "config";
             constexpr auto routeChainPrefix = "route";
             constexpr auto auxEndpointPrefix = "aux";
@@ -178,7 +180,7 @@ namespace Configs {
             QMap<QString, QString> echResolvers;     // insert; a tag always names one resolver
             // DNS tunnel domains; a loopback stub resolver forwarding them back through the Tun must not reach dns-remote.
             QStringList dnsTunnelDomains;            // append-unique
-            // tag -> "openvpn" | "openconnect" | "ikev2", which is also its DNS server type.
+            // tag -> "openvpn" | "openconnect" | "ikev2" | "sstp", which is also its DNS server type.
             QMap<QString, QString> vpnEndpointTags;  // insert, last wins
             // The main-profile tunnel set to Strict tunnel DNS; its resolvers take every remote query.
             QString vpnStrictTag;                    // last non-empty writer wins

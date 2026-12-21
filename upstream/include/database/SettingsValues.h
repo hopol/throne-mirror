@@ -49,7 +49,7 @@ namespace Configs {
         bool mux_default_on = false;
         // "built-in" = sing-box tls.fragment, "custom" = hiddify dialer-level tls_fragment.
         QString fragment_implementation = "built-in";
-        bool fragment_default_on = false;
+        QString fragment_default_method = ""; // what Keep default resolves to: "" (off), segment, disorder or record
         // "min-max" ranges, custom implementation only: bytes per ClientHello fragment, and ms to sleep between bursts.
         QString fragment_size = "10-100";
         QString fragment_sleep = "2-5";
@@ -86,6 +86,8 @@ namespace Configs {
         QString splitter_state = "";
         bool enable_stats = true;
         int stats_tab = 0; // either connection or log
+        // Object names of the stats tab pages, in the order the user dragged them into.
+        QStringList stats_tab_order = {};
         // LiveChartState of the traffic graph; keys are Stats::TrafficLine keys.
         QStringList traffic_graph_hidden = {};
         // Route, aux and "other" lines start hidden; these are the ones turned on.
@@ -99,6 +101,8 @@ namespace Configs {
         // Stats::ConnectionSort; 0 == Stats::Default, the core's own ordering.
         int connection_sort = 0;
         bool connection_sort_asc = false;
+        // The Expand all / Collapse all choice of the connections tree; single processes toggled by hand are not kept.
+        bool connection_groups_expanded = false;
         // "column=width" for the connection columns the user resized; the rest size themselves.
         QStringList connection_column_widths = {};
         // Days of hour-resolution history to retain (the 48h minute-resolution window is fixed); clamped to >= 1 in use.
@@ -124,7 +128,6 @@ namespace Configs {
         bool skip_delete_confirmation = false;
         bool show_config_security = false;
         bool ui_animations = true;
-        int profile_table_style = 0; // 0 = Classic, 1 = Refined
         // -1 until a filter column has been used.
         int last_filter_column = -1;
         // ProfilesTableModel::Column values in display order; empty keeps the model order.
@@ -253,6 +256,7 @@ namespace Configs {
 #endif
         // Linux only; while on, the host cannot act as a network gateway.
         bool vpn_auto_redirect = true;
+        bool vpn_force_auto_detect_interface = false;
         // Only UDP and ICMP reach the bridge: pre-match aborts at the sniff rule for TCP.
         bool vpn_l3_bridge = false;
         int vpn_mtu = 1500;
@@ -290,9 +294,8 @@ namespace Configs {
         int warp_masque_http_mode = 0; // 0 = HTTP/3 with fallback, 1 = HTTP/3 only, 2 = HTTP/2
         QStringList warp_api_hosts = {}; // registration API domains, tried in order; empty = api.cloudflareclient.com
         // Registration ClientHello shaping; the core skips it when registration goes through the mixed inbound.
-        bool warp_api_tls_fragment = false;
-        bool warp_api_tls_record_fragment = false;
-        QString warp_api_tls_fragment_fallback_delay = ""; // Go duration; empty = 500ms
+        QString warp_api_tls_fragment_method = ""; // "" (off), segment, disorder or record
+        QString warp_api_tls_fragment_fallback_delay = ""; // Go duration, segment only; empty = 500ms
         // Find WARP endpoint: the node filter's text, e.g. "!DME"; see Scanner::ParseNodeFilter.
         QString warp_finder_node_filter = "";
 

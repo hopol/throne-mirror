@@ -5,11 +5,13 @@
 
 #include "include/engine/services/ServiceTypes.h"
 
+class QComboBox;
+
 inline QString GroupDeleteRefusalText(const Engine::ServiceError &error) {
     if (error.code == QLatin1String("last_group")) return QObject::tr("Throne needs at least one group.");
     if (error.code == QLatin1String("busy")) return QObject::tr("This group's subscription is being updated. Try again when it finishes.");
     if (error.code == QLatin1String("editing")) return QObject::tr("Close the editor of this group or of one of its profiles first.");
-    if (error.code == QLatin1String("routes_editing")) return QObject::tr("Close Routing Settings or the editor of this group's routing profile first.");
+    if (error.code == QLatin1String("routes_editing")) return QObject::tr("Close Network Settings or the editor of this group's routing profile first.");
     if (error.code == QLatin1String("not_found")) return QObject::tr("This group no longer exists.");
     return error.message;
 }
@@ -21,6 +23,9 @@ QString SettingsApplyErrorText(const Engine::ServiceError &error);
 
 // Appended to a delete confirmation; empty unless a group uses one of the profiles as its front or landing proxy.
 QString HopReferenceWarning(const QList<int> &profileIds, int deletedGroup = -1);
+
+// Off, then the sing-box tls.fragment methods; each item's data is its method, empty for Off.
+void AddTlsFragmentItems(QComboBox *combo);
 
 #define QRegExpValidator_Number new QRegularExpressionValidator(QRegularExpression("^[0-9]+$"), this)
 

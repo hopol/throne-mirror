@@ -54,6 +54,18 @@
         <source>Click to sort by speed; right-click to choose total/down/up</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Closed</source>
+        <translation>بسته شده</translation>
+    </message>
+    <message>
+        <source>Recently closed: %1</source>
+        <translation>اخیراً بسته شده: %1</translation>
+    </message>
+    <message>
+        <source>Closed %1 s ago</source>
+        <translation>%1 ثانیه پیش بسته شد</translation>
+    </message>
 </context>
 <context>
     <name>DialogEditIpList</name>
@@ -546,6 +558,17 @@
     </message>
 </context>
 <context>
+    <name>EditMasqueClient</name>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>بازهٔ چرخش اتصال</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>پس از این مدت، برای جریان‌های تازه اتصال تازه‌ای باز می‌شود؛ مثلاً 10m.</translation>
+    </message>
+</context>
+<context>
     <name>EditNaive</name>
     <message>
         <source>Advanced</source>
@@ -554,6 +577,30 @@
     <message>
         <source>Default</source>
         <translation>پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>Stream Receive Window</source>
+        <translation>پنجرهٔ دریافت جریان</translation>
+    </message>
+    <message>
+        <source>Connection Receive Window</source>
+        <translation>پنجرهٔ دریافت اتصال</translation>
+    </message>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>بازهٔ چرخش اتصال</translation>
+    </message>
+    <message>
+        <source>Flow-control window per stream, such as 8m. Empty: default.</source>
+        <translation>پنجرهٔ کنترل جریان برای هر جریان، مثلاً 8m. خالی: پیش‌فرض.</translation>
+    </message>
+    <message>
+        <source>Flow-control window per connection, such as 16m. Empty: default.</source>
+        <translation>پنجرهٔ کنترل جریان برای هر اتصال، مثلاً 16m. خالی: پیش‌فرض.</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>پس از این مدت، برای جریان‌های تازه اتصال تازه‌ای باز می‌شود؛ مثلاً 10m.</translation>
     </message>
 </context>
 <context>
@@ -762,8 +809,8 @@ How to update?</source>
         <translation>ابتدا ویرایشگر این گروه یا یکی از نمایه‌های آن را ببندید.</translation>
     </message>
     <message>
-        <source>Close Routing Settings or the editor of this group&apos;s routing profile first.</source>
-        <translation>ابتدا تنظیمات مسیریابی یا ویرایشگر نمایه مسیریابی این گروه را ببندید.</translation>
+        <source>Close Network Settings or the editor of this group&apos;s routing profile first.</source>
+        <translation>ابتدا تنظیمات شبکه یا ویرایشگر نمایه مسیریابی این گروه را ببندید.</translation>
     </message>
     <message>
         <source>This group no longer exists.</source>
@@ -1073,6 +1120,22 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
         <source>%1 scans in progress</source>
         <translation>%1 اسکن در حال انجام</translation>
     </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>Segment</source>
+        <translation>قطعه</translation>
+    </message>
+    <message>
+        <source>Disorder</source>
+        <translation>خارج از ترتیب</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation>رکورد</translation>
+    </message>
 </context>
 <context>
     <name>DialogAbout</name>
@@ -1175,6 +1238,10 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
     <message>
         <source>Hide main window at startup</source>
         <translation>مخفی کردن پنجرهٔ اصلی هنگام راه‌اندازی</translation>
+    </message>
+    <message>
+        <source>Start minimized to the tray.</source>
+        <translation>اجرا به حالت کوچک‌شده در سینی سیستم.</translation>
     </message>
     <message>
         <source>Clear profiles before updating subscription</source>
@@ -1557,22 +1624,6 @@ Included: %2</source>
     <message>
         <source>Animations</source>
         <translation>پویانمایی‌ها</translation>
-    </message>
-    <message>
-        <source>Table style</source>
-        <translation>سبک جدول</translation>
-    </message>
-    <message>
-        <source>Refined marks the running row with a band and aligns numbers right.</source>
-        <translation>«پیراسته» ردیف در حال اجرا را با یک نوار مشخص می‌کند و اعداد را در انتهای خانه‌ها تراز می‌کند.</translation>
-    </message>
-    <message>
-        <source>Classic</source>
-        <translation>کلاسیک</translation>
-    </message>
-    <message>
-        <source>Refined</source>
-        <translation>پیراسته</translation>
     </message>
 </context>
 <context>
@@ -2282,24 +2333,8 @@ Included: %2</source>
         <translation>تنظیمات اضافی (Extra)</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>دست‌دهی</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>دست‌دهی + رکوردها</translation>
-    </message>
-    <message>
-        <source>Handshake splits the ClientHello into TCP segments, Records into TLS records. Keep default: Preset Settings.</source>
-        <translation>«دست‌دهی» پیام ClientHello را به قطعه‌های TCP و «رکوردها» آن را به رکوردهای TLS تقسیم می‌کند. «نگه داری مقدار پیشفرض»: مطابق تنظیمات از پیش‌تعیین‌شده.</translation>
-    </message>
-    <message>
         <source>No extra settings are set. Available keys:</source>
         <translation>هیچ تنظیم اضافه‌ای مشخص نشده است. کلیدهای موجود:</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>رکوردها</translation>
     </message>
     <message>
         <source>XHTTP extra settings as JSON: padding, upload tuning, session keys, xmux and downloadSettings.</source>
@@ -2317,6 +2352,10 @@ Included: %2</source>
         <source>allowInsecure: skip the certificate check; a pinned certificate or name still applies.</source>
         <translation>allowInsecure: از بررسی گواهی صرف‌نظر می‌کند؛ گواهی پین‌شده یا نام همچنان اعمال می‌شود.</translation>
     </message>
+    <message>
+        <source>How to split the ClientHello; Disorder needs a direct connection.</source>
+        <translation>نحوهٔ تقسیم ClientHello؛ «خارج از ترتیب» به اتصال مستقیم نیاز دارد.</translation>
+    </message>
 </context>
 <context>
     <name>DialogIntegration</name>
@@ -2325,8 +2364,8 @@ Included: %2</source>
         <translation>کلید میانبر</translation>
     </message>
     <message>
-        <source>Open Routing Settings</source>
-        <translation>باز کردن تنظیمات مسیریابی</translation>
+        <source>Open Network Settings</source>
+        <translation>باز کردن تنظیمات شبکه</translation>
     </message>
     <message>
         <source>Manage groups</source>
@@ -2587,12 +2626,8 @@ Included: %2</source>
         <translation>استراتژی دامنه</translation>
     </message>
     <message>
-        <source>Exit</source>
-        <translation>خروجی</translation>
-    </message>
-    <message>
-        <source>Exit through</source>
-        <translation>خروج از طریق</translation>
+        <source>Config</source>
+        <translation>پیکربندی</translation>
     </message>
     <message>
         <source>Interval (minute, invalid if less than 30)</source>
@@ -2607,24 +2642,16 @@ Included: %2</source>
         <translation>مسیریابی</translation>
     </message>
     <message>
-        <source>Routing Settings</source>
-        <translation>تنظیمات مسیریابی</translation>
+        <source>Network Settings</source>
+        <translation>تنظیمات شبکه</translation>
     </message>
     <message>
         <source>Routing profiles auto update</source>
         <translation>به‌روزرسانی خودکار نمایه‌های مسیریابی</translation>
     </message>
     <message>
-        <source>Selected profile</source>
-        <translation>نمایهٔ انتخاب‌شده</translation>
-    </message>
-    <message>
         <source>Servers</source>
         <translation>سرورها</translation>
-    </message>
-    <message>
-        <source>Traffic leaves through the profile you started.</source>
-        <translation>ترافیک از نمایه‌ای که اجرا کرده‌اید خارج می‌شود.</translation>
     </message>
     <message>
         <source>Updates</source>
@@ -2669,28 +2696,16 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>فعال کردن مسیریابی DNS</translation>
     </message>
     <message>
-        <source>Exit Through</source>
-        <translation>خروج از طریق</translation>
+        <source>Enable WARP</source>
+        <translation>فعال‌سازی WARP</translation>
     </message>
     <message>
         <source>%1 in Advanced</source>
         <translation>%1 در «پیشرفته»</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>دست‌دهی</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>دست‌دهی + رکوردها</translation>
-    </message>
-    <message>
         <source>Keys, MASQUE options, registration domains and TLS fragmentation</source>
         <translation>کلیدها، گزینه‌های MASQUE، دامنه‌های ثبت‌نام و قطعه‌بندی TLS</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>رکوردها</translation>
     </message>
     <message>
         <source>IP Lists</source>
@@ -2987,6 +3002,14 @@ Close without saving?</source>
         <source>Stop the running profile and restart the core, e.g. when Tun fails to start.</source>
         <translation>توقف نمایه در حال اجرا و راه‌اندازی مجدد هسته، مثلاً وقتی Tun راه‌اندازی نمی‌شود.</translation>
     </message>
+    <message>
+        <source>Bind core traffic to the default interface, ignoring other VPNs&apos; routes.</source>
+        <translation>ترافیک هسته را به رابط پیش‌فرض متصل می‌کند و مسیرهای VPNهای دیگر را نادیده می‌گیرد.</translation>
+    </message>
+    <message>
+        <source>Force auto detect interface</source>
+        <translation>اجبار تشخیص خودکار رابط</translation>
+    </message>
 </context>
 <context>
     <name>EditAdvanced</name>
@@ -3075,8 +3098,8 @@ Close without saving?</source>
         <translation>ترفندهای TLS</translation>
     </message>
     <message>
-        <source>Wait between handshake fragments when the round trip cannot be measured, e.g. on Windows without administrator rights.</source>
-        <translation>فاصلهٔ زمانی بین قطعه‌های دست‌دهی وقتی زمان رفت‌وبرگشت قابل اندازه‌گیری نیست، مثلاً در ویندوز بدون دسترسی مدیر.</translation>
+        <source>Wait between segments when the round trip cannot be measured.</source>
+        <translation>فاصلهٔ زمانی بین قطعه‌ها وقتی زمان رفت‌وبرگشت قابل اندازه‌گیری نیست.</translation>
     </message>
 </context>
 <context>
@@ -3463,6 +3486,14 @@ Close without saving?</source>
     <message>
         <source>Password</source>
         <translation type="unfinished">کلمه عبور</translation>
+    </message>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>بازهٔ چرخش اتصال</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>پس از این مدت، برای جریان‌های تازه اتصال تازه‌ای باز می‌شود؛ مثلاً 10m.</translation>
     </message>
 </context>
 <context>
@@ -4117,8 +4148,8 @@ Close without saving?</source>
         <translation>متوقف کردن</translation>
     </message>
     <message>
-        <source>Routing Settings</source>
-        <translation>تنظیمات مسیریابی</translation>
+        <source>Network Settings</source>
+        <translation>تنظیمات شبکه</translation>
     </message>
     <message>
         <source>Paste from clipboard</source>
@@ -4353,8 +4384,8 @@ Error: %1</source>
         <translation>رفتن به نمایهٔ در حال اجرا</translation>
     </message>
     <message>
-        <source>All groups</source>
-        <translation>همه گروه‌ها</translation>
+        <source>Right-click for all groups</source>
+        <translation>برای همه گروه‌ها کلیک راست کنید</translation>
     </message>
     <message>
         <source>Filter groups</source>
@@ -4663,10 +4694,10 @@ Grant them once with a Windows confirmation; Throne itself keeps running as a st
     <message>
         <source>The core did not get administrator rights, although they were granted. The log shows why.
 
-Restart Throne as administrator to use Tun mode and the kill switch.</source>
+Start the core again, or restart Throne as administrator to use Tun mode and the kill switch.</source>
         <translation>هسته با وجود اعطای دسترسی، با دسترسی مدیر اجرا نشد. علت در گزارش آمده است.
 
-برای استفاده از حالت Tun و کیل سوییچ، Throne را با دسترسی مدیر دوباره اجرا کنید.</translation>
+هسته را دوباره اجرا کنید، یا برای استفاده از حالت Tun و کیل سوییچ، Throne را با دسترسی مدیر دوباره اجرا کنید.</translation>
     </message>
     <message>
         <source>Throne can restart as administrator instead.</source>
@@ -4675,6 +4706,10 @@ Restart Throne as administrator to use Tun mode and the kill switch.</source>
     <message>
         <source>Restart as administrator</source>
         <translation>اجرای دوباره با دسترسی مدیر</translation>
+    </message>
+    <message>
+        <source>Start core again</source>
+        <translation>اجرای دوباره هسته</translation>
     </message>
     <message>
         <source>Grant privileges</source>
@@ -4707,16 +4742,16 @@ Restart Throne as administrator to use Tun mode and the kill switch.</source>
         <translation>یک پنجرهٔ تنظیمات باز است؛ آن را ببندید و دوباره تلاش کنید.</translation>
     </message>
     <message>
-        <source>Routing Settings is open; close it and try again.</source>
-        <translation>تنظیمات مسیریابی باز است؛ آن را ببندید و دوباره تلاش کنید.</translation>
+        <source>Network Settings is open; close it and try again.</source>
+        <translation>تنظیمات شبکه باز است؛ آن را ببندید و دوباره تلاش کنید.</translation>
     </message>
     <message>
         <source>One of the profiles to delete is open in an editor. Close it first.</source>
         <translation>یکی از نمایه‌هایی که حذف می‌شوند در ویرایشگر باز است. ابتدا آن را ببندید.</translation>
     </message>
     <message>
-        <source>WARP has no config yet: click Generate WARP config in Routing Settings &gt; Exit.</source>
-        <translation>WARP هنوز پیکربندی ندارد: در «تنظیمات مسیریابی &gt; خروجی» روی «Generate WARP config» کلیک کنید.</translation>
+        <source>WARP has no config yet: click Generate WARP config in Network Settings &gt; WARP.</source>
+        <translation>WARP هنوز پیکربندی ندارد: در «تنظیمات شبکه &gt; WARP» روی «Generate WARP config» کلیک کنید.</translation>
     </message>
     <message>
         <source>Add this routing profile?
@@ -4745,8 +4780,8 @@ URL: %2</translation>
         <translation>چین</translation>
     </message>
     <message>
-        <source>Close Routing Settings before switching the routing profile.</source>
-        <translation>پیش از تغییر نمایهٔ مسیریابی، «تنظیمات مسیریابی» را ببندید.</translation>
+        <source>Close Network Settings before switching the routing profile.</source>
+        <translation>پیش از تغییر نمایهٔ مسیریابی، «تنظیمات شبکه» را ببندید.</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -4957,12 +4992,8 @@ Error: %1</source>
         <translation>افزودن اشتراک</translation>
     </message>
     <message>
-        <source>Selected profile</source>
-        <translation>نمایهٔ انتخاب‌شده</translation>
-    </message>
-    <message>
-        <source>Block ads</source>
-        <translation>مسدودسازی تبلیغات</translation>
+        <source>Enable ad blocker</source>
+        <translation>فعال‌سازی مسدودکنندهٔ تبلیغات</translation>
     </message>
     <message>
         <source>Edit current profile</source>
@@ -5021,8 +5052,8 @@ Error: %1</source>
         <translation>راه‌اندازی مجدد</translation>
     </message>
     <message>
-        <source>Toggle WARP</source>
-        <translation>روشن/خاموش کردن WARP</translation>
+        <source>Enable WARP</source>
+        <translation>فعال‌سازی WARP</translation>
     </message>
     <message>
         <source>A selected profile is open in an editor. Close it first.</source>
@@ -5077,8 +5108,8 @@ Error: %2</source>
         <translation>استخراج پیکربندی</translation>
     </message>
     <message>
-        <source>Open Routing Settings</source>
-        <translation>باز کردن تنظیمات مسیریابی</translation>
+        <source>Open Network Settings</source>
+        <translation>باز کردن تنظیمات شبکه</translation>
     </message>
     <message>
         <source>Proxy mode</source>
@@ -5594,8 +5625,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>ادامهٔ ویرایش</translation>
     </message>
     <message>
-        <source>Final Exit</source>
-        <translation>خروجی نهایی</translation>
+        <source>Default outbound</source>
+        <translation>خروجی پیش‌فرض</translation>
     </message>
     <message>
         <source>Remote profile</source>
@@ -5612,10 +5643,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Each update replaces the rules that came from the URL, so edits to them last until the next one. Rules added here are kept.</source>
         <translation>هر به‌روزرسانی قوانینی را که از URL آمده‌اند جایگزین می‌کند، پس تغییرات شما در آن‌ها تا به‌روزرسانی بعدی می‌مانند. قوانینی که اینجا اضافه می‌کنید حفظ می‌شوند.</translation>
-    </message>
-    <message>
-        <source>OpenVPN, OpenConnect and IKEv2 profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
-        <translation>نمایه‌های OpenVPN، OpenConnect و IKEv2 که همراه این نمایهٔ مسیریابی اجرا می‌شوند. هر کدام یک قانون نقطهٔ پایانی به فهرست اضافه می‌کند که می‌توانید جابه‌جایش کنید اما نمی‌توانید ویرایشش کنید.</translation>
     </message>
     <message>
         <source>Choose a profile</source>
@@ -5678,10 +5705,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>اجازهٔ مسیریابی به هاپ‌های داخلی</translation>
     </message>
     <message>
-        <source>Add a rule for each OpenVPN, OpenConnect or IKEv2 hop behind this exit.</source>
-        <translation>برای هر هاپ OpenVPN، OpenConnect یا IKEv2 پشت این خروجی یک قانون اضافه می‌کند.</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>حذف</translation>
     </message>
@@ -5728,6 +5751,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Endpoint rule</source>
         <translation>قانون نقطهٔ پایانی</translation>
+    </message>
+    <message>
+        <source>Add a rule for each OpenVPN, OpenConnect, IKEv2 or SSTP hop behind this exit.</source>
+        <translation>برای هر هاپ OpenVPN، OpenConnect، IKEv2 یا SSTP پشت این خروجی یک قانون اضافه می‌کند.</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2 and SSTP profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
+        <translation>نمایه‌های OpenVPN، OpenConnect، IKEv2 و SSTP که همراه این نمایهٔ مسیریابی اجرا می‌شوند. هر کدام یک قانون نقطهٔ پایانی به فهرست اضافه می‌کند که می‌توانید جابه‌جایش کنید اما نمی‌توانید ویرایشش کنید.</translation>
     </message>
 </context>
 <context>
@@ -7277,6 +7308,10 @@ Remove that endpoint from this routing profile as well?</source>
         <source>%1 inside %2 is not supported.</source>
         <translation>%1 درون %2 پشتیبانی نمی‌شود.</translation>
     </message>
+    <message>
+        <source>Connection rotation needs HTTP/2 or HTTP/3.</source>
+        <translation>چرخش اتصال به HTTP/2 یا HTTP/3 نیاز دارد.</translation>
+    </message>
 </context>
 <context>
     <name>GuiStartup</name>
@@ -8396,16 +8431,16 @@ Remove that endpoint from this routing profile as well?</source>
 <context>
     <name>RouteDnsEditor</name>
     <message>
-        <source>The resolver for DNS server names, the hosts file, predefined answers and the advanced DNS settings always come from Routing Settings &gt; DNS.</source>
-        <translation>ریزالور نام سرورهای DNS، فایل hosts، پاسخ‌های از پیش تعریف‌شده و تنظیمات پیشرفتهٔ DNS همیشه از «تنظیمات مسیریابی &gt; DNS» گرفته می‌شوند.</translation>
+        <source>The resolver for DNS server names, the hosts file, predefined answers and the advanced DNS settings always come from Network Settings &gt; DNS.</source>
+        <translation>ریزالور نام سرورهای DNS، فایل hosts، پاسخ‌های از پیش تعریف‌شده و تنظیمات پیشرفتهٔ DNS همیشه از «تنظیمات شبکه &gt; DNS» گرفته می‌شوند.</translation>
     </message>
     <message>
         <source>Use the global DNS settings</source>
         <translation>استفاده از تنظیمات سراسری DNS</translation>
     </message>
     <message>
-        <source>The servers set in Routing Settings &gt; DNS.</source>
-        <translation>سرورهایی که در تنظیمات مسیریابی &gt; DNS تعیین شده‌اند.</translation>
+        <source>The servers set in Network Settings &gt; DNS.</source>
+        <translation>سرورهایی که در تنظیمات شبکه &gt; DNS تعیین شده‌اند.</translation>
     </message>
     <message>
         <source>Use custom DNS settings</source>
@@ -8416,8 +8451,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>تا وقتی این نمایهٔ مسیریابی در حال استفاده است، این سرورها جای سرورهای سراسری را می‌گیرند.</translation>
     </message>
     <message>
-        <source>Routing Settings use a custom DNS object, so that object applies instead of the values below.</source>
-        <translation>تنظیمات مسیریابی از یک شیء DNS سفارشی استفاده می‌کند، پس همان شیء به‌جای مقادیر زیر اعمال می‌شود.</translation>
+        <source>Network Settings use a custom DNS object, so that object applies instead of the values below.</source>
+        <translation>تنظیمات شبکه از یک شیء DNS سفارشی استفاده می‌کند، پس همان شیء به‌جای مقادیر زیر اعمال می‌شود.</translation>
     </message>
     <message>
         <source>DNS servers, e.g. tls://8.8.8.8, https://domain/path or localhost.</source>
@@ -8722,10 +8757,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>اتصال</translation>
     </message>
     <message>
-        <source>Wi-Fi</source>
-        <translation>Wi-Fi</translation>
-    </message>
-    <message>
         <source>any private address</source>
         <translation>هر نشانی خصوصی</translation>
     </message>
@@ -8748,6 +8779,18 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Fragment TLS</source>
         <translation>قطعه‌بندی TLS</translation>
+    </message>
+    <message>
+        <source>Gateway MAC</source>
+        <translation>MAC دروازه</translation>
+    </message>
+    <message>
+        <source>Local network</source>
+        <translation>شبکهٔ محلی</translation>
+    </message>
+    <message>
+        <source>Only for rule matching</source>
+        <translation>فقط برای تطبیق قوانین</translation>
     </message>
 </context>
 <context>
@@ -9093,22 +9136,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>نمایهٔ این قانون دیگر وجود ندارد. برای دیدن JSON نمایهٔ دیگری انتخاب کنید.</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>دست‌دهی</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>دست‌دهی + رکوردها</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>خاموش</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>رکوردها</translation>
-    </message>
-    <message>
         <source>Done</source>
         <translation>انجام شد</translation>
     </message>
@@ -9141,6 +9168,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Copy all values</source>
         <translation>کپی همه مقادیر</translation>
+    </message>
+    <message>
+        <source>Outbounds that take domains still get the domain, not the resolved address.</source>
+        <translation>خروجی‌هایی که دامنه می‌پذیرند همچنان خود دامنه را می‌گیرند، نه نشانی حل‌شده را.</translation>
     </message>
 </context>
 <context>
@@ -9241,6 +9272,18 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Not applied to XHTTP, which pools connections itself.</source>
         <translation>برای XHTTP اعمال نمی‌شود، چون خودش اتصال‌ها را تجمیع می‌کند.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>How Segment splits: built-in (sing-box) or custom (Hiddify).</source>
+        <translation>نحوهٔ تقسیم «قطعه»: built-in (sing-box) یا custom (Hiddify).</translation>
+    </message>
+    <message>
+        <source>Method for profiles left on &quot;Keep default&quot;. Disorder needs a direct connection.</source>
+        <translation>روش برای پروفایل‌هایی که روی «نگه داری مقدار پیشفرض» مانده‌اند. «خارج از ترتیب» به اتصال مستقیم نیاز دارد.</translation>
     </message>
 </context>
 <context>

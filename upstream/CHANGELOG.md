@@ -16,6 +16,8 @@
 * Fix Tun mode DNS and a kill switch freeze on macOS
 * Fix DNS servers given by IP on Windows 7 and 8.1
 * Update sing-box, Xray, Mieru and Go to 1.27.5
+* Update Qt to 6.12.1 and Go to 1.27.5 in the legacy builds **3**
+* Replace the system-Qt Linux packages with a build from source **4**
 * Fixes and Improvements
 
 **1**:
@@ -23,6 +25,12 @@ Compound test, in the profile context menu, runs the URL test, then Service Chec
 
 **2**:
 Turn off Basic Settings > Appearance > Monochrome tray icon to bring back the colored icon.
+
+**3**:
+The `macoslegacy` build now requires macOS 11 or newer; 1.4.6 is the last version for macOS 10.15.
+
+**4**:
+The APT and RPM repositories now carry the packages that include Qt, which also run on Debian 10, Ubuntu 20.04 and RHEL 8. To use the Qt of your system, for example for fcitx, build Throne from source with `make`, as the [installation guide](https://throneproj.github.io/get_started/installation/#build-linux) describes.
 
 #### 1.4.6
 

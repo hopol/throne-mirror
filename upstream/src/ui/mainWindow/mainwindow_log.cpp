@@ -126,13 +126,11 @@ namespace {
         return pixmap;
     }
 
-    QIcon levelDotIcon(const QColor &color) {
-        QColor faded = color;
-        faded.setAlphaF(0.35f);
+    QIcon levelDotIcon(const QColor &color, const QColor &off) {
         QIcon icon;
         for (const qreal dpr : {1.0, 2.0}) {
             icon.addPixmap(levelDotPixmap(color, 10, dpr), QIcon::Normal, QIcon::On);
-            icon.addPixmap(levelDotPixmap(faded, 10, dpr), QIcon::Normal, QIcon::Off);
+            icon.addPixmap(levelDotPixmap(off, 10, dpr), QIcon::Normal, QIcon::Off);
         }
         return icon;
     }
@@ -188,9 +186,16 @@ void MainWindow::setLogHighlighter(bool darkMode) {
 }
 
 void MainWindow::refreshLogLevelChips() {
-    const auto dots = logLevelColors(themeManager()->tokens);
+    const auto &tokens = themeManager()->tokens;
+    const auto dots = logLevelColors(tokens);
+    QColor offDot = tokens.muted;
+    offDot.setAlphaF(0.45f);
+    // Only a colour: a fill, border or padding rule would replace the theme's own button chrome.
+    const QString sheet = QStringLiteral("QToolButton:!checked { color: %1; }").arg(tokens.muted.name());
     for (int i = 0; i < 4; ++i) {
-        if (logLevelChips[i] != nullptr) logLevelChips[i]->setIcon(levelDotIcon(dots[i]));
+        if (logLevelChips[i] == nullptr) continue;
+        logLevelChips[i]->setIcon(levelDotIcon(dots[i], offDot));
+        logLevelChips[i]->setStyleSheet(sheet);
     }
 }
 

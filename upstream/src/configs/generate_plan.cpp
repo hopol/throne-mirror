@@ -218,7 +218,7 @@ namespace Configs {
 
             auto routeChain = dataManager->routesRepo->GetRouteProfile(ctx.routeId);
             if (routeChain == nullptr) {
-                ctx.error = "Routing profile does not exist, try resetting the routing profile in Routing Settings";
+                ctx.error = "Routing profile does not exist, try resetting the routing profile in Network Settings";
                 return;
             }
             // A verbatim raw profile takes no twins, and an unreachable bridge still starts a tun.
@@ -337,7 +337,7 @@ namespace Configs {
                         return;
                     }
                     if (!Protocols::Is(exitEnt->type, Protocols::VpnEndpoint)) {
-                        ctx.error = QObject::tr("%1 is listed as a routing profile endpoint, so its last hop must be an OpenVPN, OpenConnect or IKEv2 profile").arg(endpointName);
+                        ctx.error = QObject::tr("%1 is listed as a routing profile endpoint, so its last hop must be an OpenVPN, OpenConnect, IKEv2 or SSTP profile").arg(endpointName);
                         return;
                     }
                     for (int hopID : hopIDs) {
@@ -433,7 +433,7 @@ namespace Configs {
                         [&range](const QString &cidr) { return prefixesOverlap(range, cidr); });
                     if (!hijacked) preReqs.tun.bypassedPrivateRanges << range;
                 }
-                // auto_redirect hijacks DNS after static excludes but before address-set ones (#1895); a verbatim raw route cannot host the set.
+                // A rule-set exclude is checked after auto_redirect's DNS hijack in every sing-tun order (#1895); a verbatim raw route cannot host the set.
                 preReqs.tun.privateRangesAsRuleSet = ctx.tunEnabled && ctx.os == Linux && settings.vpn_auto_redirect &&
                     !preReqs.tun.bypassedPrivateRanges.isEmpty() && !(routeChain->isRaw && routeChain->preventModifications);
             }

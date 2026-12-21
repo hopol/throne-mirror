@@ -145,6 +145,18 @@ Outbound: %4</source>
         <source>Click to sort by speed; right-click to choose total/down/up</source>
         <translation>انقر للفرز حسب السرعة؛ والنقر بالزر الأيمن للاختيار بين الإجمالي أو التنزيل أو الرفع.</translation>
     </message>
+    <message>
+        <source>Closed</source>
+        <translation>مغلق</translation>
+    </message>
+    <message>
+        <source>Recently closed: %1</source>
+        <translation>أُغلق مؤخرًا: %1</translation>
+    </message>
+    <message>
+        <source>Closed %1 s ago</source>
+        <translation>أُغلق قبل %1 ث</translation>
+    </message>
 </context>
 <context>
     <name>DiagnosticsTab</name>
@@ -635,22 +647,6 @@ Outbound: %4</source>
     <message>
         <source>Show profile security</source>
         <translation>إظهار أمان ملف التعريف</translation>
-    </message>
-    <message>
-        <source>Table style</source>
-        <translation>نمط الجدول</translation>
-    </message>
-    <message>
-        <source>Refined marks the running row with a band and aligns numbers right.</source>
-        <translation>النمط المحسّن يميّز الصف قيد التشغيل بشريط ويحاذي الأرقام إلى نهاية الخلية.</translation>
-    </message>
-    <message>
-        <source>Classic</source>
-        <translation>كلاسيكي</translation>
-    </message>
-    <message>
-        <source>Refined</source>
-        <translation>محسّن</translation>
     </message>
     <message>
         <source>Hide main window at startup</source>
@@ -2917,24 +2913,8 @@ Included: %2</source>
         <translation>إضافي</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>المصافحة</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>المصافحة + السجلات</translation>
-    </message>
-    <message>
-        <source>Handshake splits the ClientHello into TCP segments, Records into TLS records. Keep default: Preset Settings.</source>
-        <translation>المصافحة تقسّم ClientHello إلى مقاطع TCP، والسجلات تقسّمها إلى سجلات TLS. الإبقاء على الافتراضي: الإعدادات المعدّة مسبقًا.</translation>
-    </message>
-    <message>
         <source>No extra settings are set. Available keys:</source>
         <translation>لم تُضبط أي إعدادات إضافية. المفاتيح المتاحة:</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>السجلات</translation>
     </message>
     <message>
         <source>XHTTP extra settings as JSON: padding, upload tuning, session keys, xmux and downloadSettings.</source>
@@ -2951,6 +2931,10 @@ Included: %2</source>
     <message>
         <source>allowInsecure: skip the certificate check; a pinned certificate or name still applies.</source>
         <translation>allowInsecure: تخطّي فحص الشهادة؛ تظل الشهادة المثبّتة أو الاسم ساريين.</translation>
+    </message>
+    <message>
+        <source>How to split the ClientHello; Disorder needs a direct connection.</source>
+        <translation>كيفية تقسيم ClientHello؛ «خارج الترتيب» يتطلب اتصالًا مباشرًا.</translation>
     </message>
 </context>
 <context>
@@ -3043,8 +3027,8 @@ Included: %2</source>
         <translation>إدارة المجموعات</translation>
     </message>
     <message>
-        <source>Open Routing Settings</source>
-        <translation>فتح إعدادات التوجيه</translation>
+        <source>Open Network Settings</source>
+        <translation>فتح إعدادات الشبكة</translation>
     </message>
     <message>
         <source>Proxy mode</source>
@@ -4041,16 +4025,12 @@ Included: %2</source>
         <translation>استراتيجية النطاق</translation>
     </message>
     <message>
-        <source>Exit</source>
-        <translation>الخروج</translation>
+        <source>Config</source>
+        <translation>التكوين</translation>
     </message>
     <message>
         <source>Enable</source>
         <translation>تفعيل</translation>
-    </message>
-    <message>
-        <source>Exit through</source>
-        <translation>الخروج عبر</translation>
     </message>
     <message>
         <source>Interval (minute, invalid if less than 30)</source>
@@ -4065,24 +4045,16 @@ Included: %2</source>
         <translation>التوجيه</translation>
     </message>
     <message>
-        <source>Routing Settings</source>
-        <translation>إعدادات التوجيه</translation>
+        <source>Network Settings</source>
+        <translation>إعدادات الشبكة</translation>
     </message>
     <message>
         <source>Routing profiles auto update</source>
         <translation>التحديث التلقائي لملفات تعريف التوجيه</translation>
     </message>
     <message>
-        <source>Selected profile</source>
-        <translation>ملف التعريف المحدد</translation>
-    </message>
-    <message>
         <source>Servers</source>
         <translation>الخوادم</translation>
-    </message>
-    <message>
-        <source>Traffic leaves through the profile you started.</source>
-        <translation>تخرج حركة البيانات عبر ملف التعريف الذي بدأته.</translation>
     </message>
     <message>
         <source>Updates</source>
@@ -4120,8 +4092,8 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
 أي نطاق مُدرَج بعائلة عناوين واحدة فقط يُجاب بـ NXDOMAIN للعائلة الأخرى، حتى لا يمكن تجاوز هذا التخصيص.</translation>
     </message>
     <message>
-        <source>Exit Through</source>
-        <translation>الخروج عبر</translation>
+        <source>Enable WARP</source>
+        <translation>تفعيل WARP</translation>
     </message>
     <message>
         <source>Import Routing Profile</source>
@@ -4132,20 +4104,8 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>%1 في الإعدادات المتقدمة</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>المصافحة</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>المصافحة + السجلات</translation>
-    </message>
-    <message>
         <source>Keys, MASQUE options, registration domains and TLS fragmentation</source>
         <translation>المفاتيح، وخيارات MASQUE، ونطاقات التسجيل، وتجزئة TLS</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>السجلات</translation>
     </message>
     <message>
         <source>IP Lists</source>
@@ -4359,10 +4319,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         <translation>التنفيذ</translation>
     </message>
     <message>
-        <source>TLS fragmentation used by profiles: built-in (sing-box) or custom (Hiddify).</source>
-        <translation>تجزئة TLS المستخدمة في ملفات التعريف: مدمجة (sing-box) أو مخصصة (Hiddify).</translation>
-    </message>
-    <message>
         <source>Size</source>
         <translation>الحجم</translation>
     </message>
@@ -4377,10 +4333,6 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Custom only: milliseconds between fragment bursts, as min-max (e.g. 2-5).</source>
         <translation>للتجزئة المخصصة فقط: الفاصل بالمللي ثانية بين دفعات الأجزاء، بصيغة الأدنى-الأقصى (مثل 2-5).</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fragment profiles whose Fragment setting is left on &amp;quot;Keep default&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ملفات التعريف التي يُترك فيها إعداد التجزئة على &amp;quot;الإبقاء على الافتراضي&amp;quot;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>TLS Tricks</source>
@@ -4469,6 +4421,18 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
     <message>
         <source>Not applied to XHTTP, which pools connections itself.</source>
         <translation>لا يُطبَّق على XHTTP، فهو يدير تجمّع اتصالاته بنفسه.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>افتراضي</translation>
+    </message>
+    <message>
+        <source>How Segment splits: built-in (sing-box) or custom (Hiddify).</source>
+        <translation>طريقة تقسيم «مقطع»: مدمجة (sing-box) أو مخصصة (Hiddify).</translation>
+    </message>
+    <message>
+        <source>Method for profiles left on &quot;Keep default&quot;. Disorder needs a direct connection.</source>
+        <translation>الطريقة لملفات التعريف المتروكة على «الإبقاء على الافتراضي». «خارج الترتيب» يتطلب اتصالًا مباشرًا.</translation>
     </message>
 </context>
 <context>
@@ -4868,6 +4832,14 @@ Close without saving?</source>
     <message>
         <source>Auto redirect</source>
         <translation>إعادة التوجيه التلقائي</translation>
+    </message>
+    <message>
+        <source>Bind core traffic to the default interface, ignoring other VPNs&apos; routes.</source>
+        <translation>ربط حركة مرور النواة بالواجهة الافتراضية مع تجاهل مسارات شبكات VPN الأخرى.</translation>
+    </message>
+    <message>
+        <source>Force auto detect interface</source>
+        <translation>فرض الكشف التلقائي عن الواجهة</translation>
     </message>
     <message>
         <source>Forward bypassed UDP and ICMP straight out, keeping NAT intact for games.</source>
@@ -5416,8 +5388,8 @@ Close without saving?</source>
         <translation>حيل TLS</translation>
     </message>
     <message>
-        <source>Wait between handshake fragments when the round trip cannot be measured, e.g. on Windows without administrator rights.</source>
-        <translation>الانتظار بين أجزاء المصافحة عندما يتعذّر قياس زمن الذهاب والإياب، مثل Windows دون صلاحيات المسؤول.</translation>
+        <source>Wait between segments when the round trip cannot be measured.</source>
+        <translation>الانتظار بين المقاطع عندما يتعذّر قياس زمن الذهاب والإياب.</translation>
     </message>
 </context>
 <context>
@@ -6229,6 +6201,14 @@ Close without saving?</source>
         <source>Password</source>
         <translation>كلمة المرور</translation>
     </message>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>الفاصل الزمني لتدوير الاتصال</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>يفتح اتصالًا جديدًا للتدفقات الجديدة بعد هذه المدة، مثل 10m.</translation>
+    </message>
 </context>
 <context>
     <name>EditHysteria</name>
@@ -6638,6 +6618,17 @@ Close without saving?</source>
     </message>
 </context>
 <context>
+    <name>EditMasqueClient</name>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>الفاصل الزمني لتدوير الاتصال</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>يفتح اتصالًا جديدًا للتدفقات الجديدة بعد هذه المدة، مثل 10m.</translation>
+    </message>
+</context>
+<context>
     <name>EditNaive</name>
     <message>
         <source>Password</source>
@@ -6682,6 +6673,30 @@ Close without saving?</source>
     <message>
         <source>Default</source>
         <translation>افتراضي</translation>
+    </message>
+    <message>
+        <source>Stream Receive Window</source>
+        <translation>نافذة استقبال التدفق</translation>
+    </message>
+    <message>
+        <source>Connection Receive Window</source>
+        <translation>نافذة استقبال الاتصال</translation>
+    </message>
+    <message>
+        <source>Connection Rotation Interval</source>
+        <translation>الفاصل الزمني لتدوير الاتصال</translation>
+    </message>
+    <message>
+        <source>Flow-control window per stream, such as 8m. Empty: default.</source>
+        <translation>نافذة التحكم في التدفق لكل تدفق، مثل 8m. فارغ: الافتراضي.</translation>
+    </message>
+    <message>
+        <source>Flow-control window per connection, such as 16m. Empty: default.</source>
+        <translation>نافذة التحكم في التدفق لكل اتصال، مثل 16m. فارغ: الافتراضي.</translation>
+    </message>
+    <message>
+        <source>Open a fresh connection for new streams after this long, such as 10m.</source>
+        <translation>يفتح اتصالًا جديدًا للتدفقات الجديدة بعد هذه المدة، مثل 10m.</translation>
     </message>
 </context>
 <context>
@@ -8575,8 +8590,8 @@ Close without saving?</source>
         <translation>إيقاف</translation>
     </message>
     <message>
-        <source>Routing Settings</source>
-        <translation>إعدادات التوجيه</translation>
+        <source>Network Settings</source>
+        <translation>إعدادات الشبكة</translation>
     </message>
     <message>
         <source>Paste from clipboard</source>
@@ -8727,8 +8742,8 @@ Close without saving?</source>
         <translation>الانتقال إلى ملف التعريف قيد التشغيل</translation>
     </message>
     <message>
-        <source>All groups</source>
-        <translation>كل المجموعات</translation>
+        <source>Right-click for all groups</source>
+        <translation>انقر بالزر الأيمن لعرض كل المجموعات</translation>
     </message>
     <message>
         <source>Filter groups</source>
@@ -9251,6 +9266,10 @@ Close without saving?</source>
         <translation>إعادة التشغيل بصفة المسؤول</translation>
     </message>
     <message>
+        <source>Start core again</source>
+        <translation>تشغيل النواة مرة أخرى</translation>
+    </message>
+    <message>
         <source>Retry</source>
         <translation>إعادة المحاولة</translation>
     </message>
@@ -9490,12 +9509,12 @@ Close without saving?</source>
         <translation>هل تريد تحديث جميع الاشتراكات؟</translation>
     </message>
     <message>
-        <source>Block ads</source>
-        <translation>حظر الإعلانات</translation>
+        <source>Enable ad blocker</source>
+        <translation>تفعيل مانع الإعلانات</translation>
     </message>
     <message>
-        <source>Toggle WARP</source>
-        <translation>تفعيل WARP أو تعطيله</translation>
+        <source>Enable WARP</source>
+        <translation>تفعيل WARP</translation>
     </message>
     <message>
         <source> Test result(s) copied to clipboard!</source>
@@ -9746,8 +9765,8 @@ Close without saving?</source>
         <translation>تفعيل النافذة الرئيسية</translation>
     </message>
     <message>
-        <source>Open Routing Settings</source>
-        <translation>فتح إعدادات التوجيه</translation>
+        <source>Open Network Settings</source>
+        <translation>فتح إعدادات الشبكة</translation>
     </message>
     <message>
         <source>Proxy mode</source>
@@ -9828,10 +9847,10 @@ Grant them once with a Windows confirmation; Throne itself keeps running as a st
     <message>
         <source>The core did not get administrator rights, although they were granted. The log shows why.
 
-Restart Throne as administrator to use Tun mode and the kill switch.</source>
+Start the core again, or restart Throne as administrator to use Tun mode and the kill switch.</source>
         <translation>لم تحصل النواة على صلاحيات المسؤول، رغم منحها. يوضّح السجل السبب.
 
-أعد تشغيل Throne بصلاحيات المسؤول لاستخدام وضع Tun ومفتاح الإيقاف الطارئ.</translation>
+شغّل النواة مرة أخرى، أو أعد تشغيل Throne بصلاحيات المسؤول لاستخدام وضع Tun ومفتاح الإيقاف الطارئ.</translation>
     </message>
     <message>
         <source>Throne can restart as administrator instead.</source>
@@ -9865,16 +9884,16 @@ Restart Throne as administrator to use Tun mode and the kill switch.</source>
         <translation>نافذة الإعدادات مفتوحة؛ أغلقها وحاول مرة أخرى.</translation>
     </message>
     <message>
-        <source>Routing Settings is open; close it and try again.</source>
-        <translation>إعدادات التوجيه مفتوحة؛ أغلقها وحاول مرة أخرى.</translation>
+        <source>Network Settings is open; close it and try again.</source>
+        <translation>إعدادات الشبكة مفتوحة؛ أغلقها وحاول مرة أخرى.</translation>
     </message>
     <message>
         <source>One of the profiles to delete is open in an editor. Close it first.</source>
         <translation>أحد ملفات التعريف المراد حذفها مفتوح في المحرر. أغلقه أولًا.</translation>
     </message>
     <message>
-        <source>WARP has no config yet: click Generate WARP config in Routing Settings &gt; Exit.</source>
-        <translation>لا يوجد تكوين لـ WARP بعد: انقر «إنشاء تكوين WARP» في إعدادات التوجيه &gt; الخروج.</translation>
+        <source>WARP has no config yet: click Generate WARP config in Network Settings &gt; WARP.</source>
+        <translation>لا يوجد تكوين لـ WARP بعد: انقر «إنشاء تكوين WARP» في إعدادات الشبكة &gt; WARP.</translation>
     </message>
     <message>
         <source>Add this routing profile?
@@ -9903,8 +9922,8 @@ URL: %2</source>
         <translation>الصين</translation>
     </message>
     <message>
-        <source>Close Routing Settings before switching the routing profile.</source>
-        <translation>أغلق إعدادات التوجيه قبل تبديل ملف تعريف التوجيه.</translation>
+        <source>Close Network Settings before switching the routing profile.</source>
+        <translation>أغلق إعدادات الشبكة قبل تبديل ملف تعريف التوجيه.</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -10101,10 +10120,6 @@ Error: %1</source>
     <message>
         <source>Move to group</source>
         <translation>نقل إلى المجموعة</translation>
-    </message>
-    <message>
-        <source>Selected profile</source>
-        <translation>ملف التعريف المحدد</translation>
     </message>
     <message>
         <source>Edit current profile</source>
@@ -10467,10 +10482,6 @@ Error: %2</source>
         <translation>ملف تعريف Tailscale</translation>
     </message>
     <message>
-        <source>OpenVPN, OpenConnect or IKEv2 profile</source>
-        <translation>ملف تعريف OpenVPN أو OpenConnect أو IKEv2</translation>
-    </message>
-    <message>
         <source>filtered out by name</source>
         <translation>مستبعد حسب الاسم</translation>
     </message>
@@ -10529,10 +10540,6 @@ Error: %2</source>
     <message>
         <source>%1 is listed as a routing profile endpoint but a hop of it no longer exists</source>
         <translation>%1 مُدرَج كنقطة نهاية لملف تعريف التوجيه، لكن إحدى قفزاته لم تعد موجودة.</translation>
-    </message>
-    <message>
-        <source>%1 is listed as a routing profile endpoint, so its last hop must be an OpenVPN, OpenConnect or IKEv2 profile</source>
-        <translation>%1 مُدرَج كنقطة نهاية لملف تعريف التوجيه، لذلك يجب أن تكون آخر قفزة فيه ملف تعريف OpenVPN أو OpenConnect أو IKEv2.</translation>
     </message>
     <message>
         <source>Hops of the routing profile endpoint %1 cannot use an extra core, a full config, or be a chain</source>
@@ -11787,8 +11794,8 @@ How to update?</source>
         <translation>أغلق محرر هذه المجموعة أو محرر أحد ملفات تعريفها أولًا.</translation>
     </message>
     <message>
-        <source>Close Routing Settings or the editor of this group&apos;s routing profile first.</source>
-        <translation>أغلق إعدادات التوجيه أو محرر ملف تعريف التوجيه الخاص بهذه المجموعة أولًا.</translation>
+        <source>Close Network Settings or the editor of this group&apos;s routing profile first.</source>
+        <translation>أغلق إعدادات الشبكة أو محرر ملف تعريف التوجيه الخاص بهذه المجموعة أولًا.</translation>
     </message>
     <message>
         <source>This group no longer exists.</source>
@@ -12204,6 +12211,30 @@ Throne keeps retrying in the background, and restarting Throne retries as well.<
         <source>`scramble` is a patched OpenVPN obfuscation that the OpenVPN endpoint does not implement, so the server would refuse every connection.</source>
         <translation>`scramble` تمويه خاص بنسخة OpenVPN معدّلة لا تنفّذه نقطة نهاية OpenVPN، لذلك سيرفض الخادم كل اتصال.</translation>
     </message>
+    <message>
+        <source>%1 is listed as a routing profile endpoint, so its last hop must be an OpenVPN, OpenConnect, IKEv2 or SSTP profile</source>
+        <translation>%1 مُدرَج كنقطة نهاية لملف تعريف التوجيه، لذلك يجب أن تكون آخر قفزة فيه ملف تعريف OpenVPN أو OpenConnect أو IKEv2 أو SSTP.</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2 or SSTP profile</source>
+        <translation>ملف تعريف OpenVPN أو OpenConnect أو IKEv2 أو SSTP</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Segment</source>
+        <translation>مقطع</translation>
+    </message>
+    <message>
+        <source>Disorder</source>
+        <translation>خارج الترتيب</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation>سجل</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -12430,8 +12461,8 @@ Throne keeps retrying in the background, and restarting Throne retries as well.<
         <translation>استخدام إعدادات DNS العامة</translation>
     </message>
     <message>
-        <source>The servers set in Routing Settings &gt; DNS.</source>
-        <translation>الخوادم المحددة في إعدادات التوجيه &gt; DNS.</translation>
+        <source>The servers set in Network Settings &gt; DNS.</source>
+        <translation>الخوادم المحددة في إعدادات الشبكة &gt; DNS.</translation>
     </message>
     <message>
         <source>Use custom DNS settings</source>
@@ -12442,8 +12473,8 @@ Throne keeps retrying in the background, and restarting Throne retries as well.<
         <translation>تحلّ هذه الخوادم محل الخوادم العامة أثناء استخدام ملف تعريف التوجيه هذا.</translation>
     </message>
     <message>
-        <source>Routing Settings use a custom DNS object, so that object applies instead of the values below.</source>
-        <translation>تستخدم إعدادات التوجيه كائن DNS مخصّصًا، لذلك يُطبَّق هذا الكائن بدلًا من القيم الموجودة أدناه.</translation>
+        <source>Network Settings use a custom DNS object, so that object applies instead of the values below.</source>
+        <translation>تستخدم إعدادات الشبكة كائن DNS مخصّصًا، لذلك يُطبَّق هذا الكائن بدلًا من القيم الموجودة أدناه.</translation>
     </message>
     <message>
         <source>DNS servers, e.g. tls://8.8.8.8, https://domain/path or localhost.</source>
@@ -12490,8 +12521,8 @@ Throne keeps retrying in the background, and restarting Throne retries as well.<
         <translation>لا تُوزِّع أي عناوين IPv6 وهمية؛ ويُرد على استعلامات AAAA بنتيجة فارغة.</translation>
     </message>
     <message>
-        <source>The resolver for DNS server names, the hosts file, predefined answers and the advanced DNS settings always come from Routing Settings &gt; DNS.</source>
-        <translation>يأتي دائمًا من إعدادات التوجيه &gt; DNS: المحلِّل الخاص بأسماء خوادم DNS، وملف hosts، والردود المحددة مسبقًا، وإعدادات DNS المتقدمة.</translation>
+        <source>The resolver for DNS server names, the hosts file, predefined answers and the advanced DNS settings always come from Network Settings &gt; DNS.</source>
+        <translation>يأتي دائمًا من إعدادات الشبكة &gt; DNS: المحلِّل الخاص بأسماء خوادم DNS، وملف hosts، والردود المحددة مسبقًا، وإعدادات DNS المتقدمة.</translation>
     </message>
 </context>
 <context>
@@ -12609,10 +12640,6 @@ Throne keeps retrying in the background, and restarting Throne retries as well.<
         <translation>السماح بالتوجيه إلى القفزات الداخلية</translation>
     </message>
     <message>
-        <source>Add a rule for each OpenVPN, OpenConnect or IKEv2 hop behind this exit.</source>
-        <translation>أضف قاعدة لكل قفزة OpenVPN أو OpenConnect أو IKEv2 خلف هذا الخروج.</translation>
-    </message>
-    <message>
         <source>%1 route prefer</source>
         <translation>تفضيل المسار %1</translation>
     </message>
@@ -12665,8 +12692,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>متابعة التحرير</translation>
     </message>
     <message>
-        <source>Final Exit</source>
-        <translation>الخروج النهائي</translation>
+        <source>Default outbound</source>
+        <translation>الصادر الافتراضي</translation>
     </message>
     <message>
         <source>Remote profile</source>
@@ -12685,12 +12712,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>كل تحديث يستبدل القواعد المستمدة من الرابط، لذلك لا تبقى التعديلات عليها إلا حتى التحديث التالي. القواعد المضافة هنا تبقى محفوظة.</translation>
     </message>
     <message>
-        <source>OpenVPN, OpenConnect and IKEv2 profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
-        <translation>ملفات تعريف OpenVPN و OpenConnect و IKEv2 التي تُشغَّل مع ملف تعريف التوجيه هذا. يضيف كل منها قاعدة نقطة نهاية إلى القائمة، ويمكن نقلها ولكن لا يمكن تعديلها.</translation>
-    </message>
-    <message>
         <source>Choose a profile</source>
         <translation>اختر ملف تعريف</translation>
+    </message>
+    <message>
+        <source>Add a rule for each OpenVPN, OpenConnect, IKEv2 or SSTP hop behind this exit.</source>
+        <translation>أضف قاعدة لكل قفزة OpenVPN أو OpenConnect أو IKEv2 أو SSTP خلف هذا الخروج.</translation>
+    </message>
+    <message>
+        <source>OpenVPN, OpenConnect, IKEv2 and SSTP profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
+        <translation>ملفات تعريف OpenVPN و OpenConnect و IKEv2 و SSTP التي تُشغَّل مع ملف تعريف التوجيه هذا. يضيف كل منها قاعدة نقطة نهاية إلى القائمة، ويمكن نقلها ولكن لا يمكن تعديلها.</translation>
     </message>
 </context>
 <context>
@@ -14001,10 +14032,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>يجب أن يختلف SNI المموَّه عن SNI الحقيقي.</translation>
     </message>
     <message>
-        <source>TLS spoof is skipped while TLS fragment or record fragment is on with a uTLS fingerprint.</source>
-        <translation>يُتخطى تمويه TLS عندما تكون تجزئة TLS أو تجزئة السجلات مفعّلة مع بصمة uTLS.</translation>
-    </message>
-    <message>
         <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. Only VLESS profiles running on Xray support it.</source>
         <translation>لا يستطيع sing-box التحقق من مفتاح REALITY ML-DSA-65، وتجاهله سيُضعف فحص الخادم. ولا تدعمه إلا ملفات تعريف VLESS التي تعمل على Xray.</translation>
     </message>
@@ -14657,8 +14684,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>&quot;%1&quot; ليس مجموعة تشفير TLS 1.2 تدعمها النواة، مثل ECDHE-RSA-AES256-GCM-SHA384.</translation>
     </message>
     <message>
-        <source>&quot;%1&quot; is not a TLS group the core supports. Use X25519, P-256, P-384 or P-521, separated by colons.</source>
-        <translation>&quot;%1&quot; ليس مجموعة TLS تدعمها النواة. استخدم X25519 أو P-256 أو P-384 أو P-521، مفصولة بنقطتين رأسيتين.</translation>
+        <source>&quot;%1&quot; is not a TLS group the core supports. Use X25519, X25519MLKEM768, P-256, P-384 or P-521, separated by colons.</source>
+        <translation>&quot;%1&quot; ليس مجموعة TLS تدعمها النواة. استخدم X25519 أو X25519MLKEM768 أو P-256 أو P-384 أو P-521، مفصولة بنقطتين رأسيتين.</translation>
     </message>
     <message>
         <source>Must be 0 (off) or at least 68.</source>
@@ -15562,18 +15589,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Unknown rule-set. Use a built-in name such as geosite-google, or an http(s) URL of a .srs or .json rule-set file.</source>
         <translation>مجموعة قواعد غير معروفة. استخدم اسمًا مدمجًا مثل geosite-google، أو عنوان URL من نوع http(s) لملف مجموعة قواعد بامتداد .srs أو .json.</translation>
-    </message>
-    <message>
-        <source>A route-options rule cannot turn on both tls_fragment and tls_record_fragment; keep one, or use a route rule, which accepts both.</source>
-        <translation>لا يمكن لقاعدة خيارات المسار تفعيل tls_fragment و tls_record_fragment معًا؛ أبقِ واحدًا منهما، أو استخدم قاعدة مسار، فهي تقبل الاثنين.</translation>
-    </message>
-    <message>
-        <source>A route-options rule must set at least one option: override_address, override_port, tls_fragment, tls_record_fragment or tls_spoof.</source>
-        <translation>يجب أن تحدد قاعدة خيارات المسار خيارًا واحدًا على الأقل: override_address، أو override_port، أو tls_fragment، أو tls_record_fragment، أو tls_spoof.</translation>
-    </message>
-    <message>
-        <source>Has no effect unless tls_fragment is on.</source>
-        <translation>لا يُحدث أثرًا ما لم يكن tls_fragment مفعّلًا.</translation>
     </message>
     <message>
         <source>Has no effect without a tls_spoof host name.</source>
@@ -16587,6 +16602,18 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>%1 inside %2 is not supported.</source>
         <translation>%1 داخل %2 غير مدعوم.</translation>
+    </message>
+    <message>
+        <source>A route-options rule must set at least one option: override_address, override_port, tls_fragment or tls_spoof.</source>
+        <translation>يجب أن تحدد قاعدة خيارات المسار خيارًا واحدًا على الأقل: override_address، أو override_port، أو tls_fragment، أو tls_spoof.</translation>
+    </message>
+    <message>
+        <source>Has no effect unless tls_fragment is segment.</source>
+        <translation>لا يُحدث أثرًا ما لم يكن tls_fragment هو segment.</translation>
+    </message>
+    <message>
+        <source>Connection rotation needs HTTP/2 or HTTP/3.</source>
+        <translation>يتطلب تدوير الاتصال HTTP/2 أو HTTP/3.</translation>
     </message>
 </context>
 <context>
@@ -17680,10 +17707,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>الاتصال</translation>
     </message>
     <message>
-        <source>Wi-Fi</source>
-        <translation>Wi-Fi</translation>
-    </message>
-    <message>
         <source>any private address</source>
         <translation>أي عنوان خاص</translation>
     </message>
@@ -17706,6 +17729,18 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Fragment TLS</source>
         <translation>تقسيم TLS</translation>
+    </message>
+    <message>
+        <source>Gateway MAC</source>
+        <translation>MAC البوابة</translation>
+    </message>
+    <message>
+        <source>Local network</source>
+        <translation>الشبكة المحلية</translation>
+    </message>
+    <message>
+        <source>Only for rule matching</source>
+        <translation>لمطابقة القواعد فقط</translation>
     </message>
 </context>
 <context>
@@ -18044,22 +18079,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>ملف تعريف هذه القاعدة لم يعد موجودًا. اختر ملفًا آخر لعرض JSON.</translation>
     </message>
     <message>
-        <source>Handshake</source>
-        <translation>المصافحة</translation>
-    </message>
-    <message>
-        <source>Handshake + Records</source>
-        <translation>المصافحة + السجلات</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>إيقاف</translation>
-    </message>
-    <message>
-        <source>Records</source>
-        <translation>السجلات</translation>
-    </message>
-    <message>
         <source>Done</source>
         <translation>تم</translation>
     </message>
@@ -18097,6 +18116,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Copy all values</source>
         <translation>نسخ كل القيم</translation>
+    </message>
+    <message>
+        <source>Outbounds that take domains still get the domain, not the resolved address.</source>
+        <translation>تظل الصادرات التي تقبل النطاقات تتلقى النطاق، لا العنوان الذي تم تحليله.</translation>
     </message>
 </context>
 <context>
