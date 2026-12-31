@@ -526,10 +526,6 @@
 <context>
     <name>DnsServerListEdit</name>
     <message>
-        <source>Drag to reorder</source>
-        <translation>برای تغییر ترتیب بکشید</translation>
-    </message>
-    <message>
         <source>Remove</source>
         <translation>حذف</translation>
     </message>
@@ -561,6 +557,37 @@
         <source>Add at least one server.</source>
         <translation>دست‌کم یک سرور بیفزایید.</translation>
     </message>
+    <message>
+        <source>Edit as text</source>
+        <translation>ویرایش به‌صورت متن</translation>
+    </message>
+    <message>
+        <source>One server per line</source>
+        <translation>هر خط یک سرور</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>انجام شد</translation>
+    </message>
+</context>
+<context>
+    <name>HandshakePicker</name>
+    <message>
+        <source>Proxy handshake through</source>
+        <translation>دست‌دهی از طریق</translation>
+    </message>
+    <message>
+        <source>Select a profile</source>
+        <translation>یک پروفایل انتخاب کنید</translation>
+    </message>
+    <message>
+        <source>Select the profile that carries the handshake.</source>
+        <translation>پروفایلی را که دست‌دهی از آن عبور می‌کند انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Only the handshake goes through that profile; the traffic goes straight to the server.</source>
+        <translation>فقط دست‌دهی از آن پروفایل عبور می‌کند؛ ترافیک مستقیم به سرور می‌رود.</translation>
+    </message>
 </context>
 <context>
     <name>EditMasque</name>
@@ -571,6 +598,10 @@
     <message>
         <source>Search for a WARP endpoint that works on this network.</source>
         <translation>یک نقطهٔ پایانی WARP پیدا کنید که در این شبکه کار کند.</translation>
+    </message>
+    <message>
+        <source>Works only with HTTP/3.</source>
+        <translation>فقط با HTTP/3 کار می‌کند.</translation>
     </message>
 </context>
 <context>
@@ -617,6 +648,93 @@
     <message>
         <source>Open a fresh connection for new streams after this long, such as 10m.</source>
         <translation>پس از این مدت، برای جریان‌های تازه اتصال تازه‌ای باز می‌شود؛ مثلاً 10m.</translation>
+    </message>
+</context>
+<context>
+    <name>EditNetBird</name>
+    <message>
+        <source>Management URL</source>
+        <translation>نشانی سرور مدیریت</translation>
+    </message>
+    <message>
+        <source>Setup key</source>
+        <translation>کلید راه‌اندازی</translation>
+    </message>
+    <message>
+        <source>Empty: sign in through the browser.</source>
+        <translation>خالی: ورود از طریق مرورگر.</translation>
+    </message>
+    <message>
+        <source>Hostname</source>
+        <translation>نام میزبان</translation>
+    </message>
+    <message>
+        <source>Exit node</source>
+        <translation>گرهٔ خروجی</translation>
+    </message>
+    <message>
+        <source>Network ID, or a peer&apos;s name or address. Empty: the one the server applies.</source>
+        <translation>شناسهٔ شبکه، یا نام یا نشانی یک همتا. خالی: همانی که سرور تعیین می‌کند.</translation>
+    </message>
+    <message>
+        <source>Tunnel DNS</source>
+        <translation>DNS تونل</translation>
+    </message>
+    <message>
+        <source>How DNS uses the resolvers the management server pushes.</source>
+        <translation>نحوهٔ استفادهٔ DNS از ریزالورهایی که سرور مدیریت می‌فرستد.</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>پیشرفته</translation>
+    </message>
+    <message>
+        <source>Pre-shared key</source>
+        <translation>کلید ازپیش‌مشترک</translation>
+    </message>
+    <message>
+        <source>Must be the same on every peer.</source>
+        <translation>باید در همهٔ همتاها یکسان باشد.</translation>
+    </message>
+    <message>
+        <source>Post-quantum</source>
+        <translation>پساکوانتومی</translation>
+    </message>
+    <message>
+        <source>Preferred also connects to peers without it.</source>
+        <translation>«ترجیحی» به همتاهای بدون آن هم وصل می‌شود.</translation>
+    </message>
+    <message>
+        <source>Extra DNS labels</source>
+        <translation>برچسب‌های DNS اضافی</translation>
+    </message>
+    <message>
+        <source>More DNS names for this device, comma-separated.</source>
+        <translation>نام‌های DNS بیشتر برای این دستگاه، جداشده با ویرگول.</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>هیچ</translation>
+    </message>
+    <message>
+        <source>Prefer</source>
+        <translation>ترجیح</translation>
+    </message>
+    <message>
+        <source>Strict</source>
+        <translation>سخت‌گیرانه</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>Preferred</source>
+        <translation>ترجیحی</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>الزامی</translation>
     </message>
 </context>
 <context>
@@ -1239,6 +1357,14 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
     <message>
         <source>%1 is left out because a geo file or category it names is missing: %2</source>
         <translation>%1 کنار گذاشته شد، چون فایل جغرافیایی یا دسته‌ای که به آن ارجاع می‌دهد موجود نیست: %2</translation>
+    </message>
+    <message>
+        <source>%1 would run twice in this configuration, but a Tailscale or NetBird profile can only run once</source>
+        <translation>%1 در این پیکربندی دو بار اجرا می‌شود، اما هر نمایهٔ Tailscale یا NetBird فقط یک بار می‌تواند اجرا شود</translation>
+    </message>
+    <message>
+        <source>Tailscale and NetBird profiles cannot be tested</source>
+        <translation>نمایه‌های Tailscale و NetBird قابل آزمایش نیستند</translation>
     </message>
 </context>
 <context>
@@ -2054,6 +2180,10 @@ Included: %2</source>
         <translation>Snell</translation>
     </message>
     <message>
+        <source>Sudoku</source>
+        <translation>Sudoku</translation>
+    </message>
+    <message>
         <source>TUIC</source>
         <translation>TUIC</translation>
     </message>
@@ -2088,6 +2218,10 @@ Included: %2</source>
     <message>
         <source>Tailscale</source>
         <translation>Tailscale</translation>
+    </message>
+    <message>
+        <source>NetBird</source>
+        <translation>NetBird</translation>
     </message>
 </context>
 <context>
@@ -3191,8 +3325,8 @@ Close without saving?</source>
         <translation>راه‌اندازی مجدد هسته</translation>
     </message>
     <message>
-        <source>Stop the running profile and restart the core, e.g. when Tun fails to start.</source>
-        <translation>توقف نمایه در حال اجرا و راه‌اندازی مجدد هسته، مثلاً وقتی Tun راه‌اندازی نمی‌شود.</translation>
+        <source>Restart the core and the running profile, e.g. when Tun stops working.</source>
+        <translation>راه‌اندازی مجدد هسته و نمایه در حال اجرا، مثلاً وقتی Tun از کار می‌افتد.</translation>
     </message>
     <message>
         <source>Bind core traffic to the default interface, ignoring other VPNs&apos; routes.</source>
@@ -3961,6 +4095,81 @@ Close without saving?</source>
     <message>
         <source>Network gateway</source>
         <translation>درگاه شبکه</translation>
+    </message>
+</context>
+<context>
+    <name>EditSudoku</name>
+    <message>
+        <source>Private Key</source>
+        <translation>کلید خصوصی</translation>
+    </message>
+    <message>
+        <source>Server Public Key</source>
+        <translation>کلید عمومی سرور</translation>
+    </message>
+    <message>
+        <source>With the HTTP mask, UDP goes inside it and QUIC means HTTP/3.</source>
+        <translation>با پوشش HTTP، ترافیک UDP درون آن می‌رود و QUIC به معنی HTTP/3 است.</translation>
+    </message>
+    <message>
+        <source>UDP Mode</source>
+        <translation>حالت UDP</translation>
+    </message>
+    <message>
+        <source>UDP over QUIC</source>
+        <translation>UDP روی QUIC</translation>
+    </message>
+    <message>
+        <source>Everything over TCP</source>
+        <translation>همه چیز روی TCP</translation>
+    </message>
+    <message>
+        <source>Everything over QUIC</source>
+        <translation>همه چیز روی QUIC</translation>
+    </message>
+    <message>
+        <source>Carries the traffic in HTTP requests; the server must have it enabled.</source>
+        <translation>ترافیک را درون درخواست‌های HTTP می‌برد؛ باید در سرور هم فعال باشد.</translation>
+    </message>
+    <message>
+        <source>HTTP mask</source>
+        <translation>پوشش HTTP</translation>
+    </message>
+    <message>
+        <source>Host header, and the TLS name if SNI is unset. Empty: the server.</source>
+        <translation>سربرگ Host، و اگر SNI تنظیم نشده باشد نام TLS. خالی: خود سرور.</translation>
+    </message>
+    <message>
+        <source>HTTP Mask Host</source>
+        <translation>میزبان پوشش HTTP</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>پیشرفته</translation>
+    </message>
+    <message>
+        <source>TCP connections that share the traffic. Empty: 2.</source>
+        <translation>تعداد اتصال‌های TCP که ترافیک میانشان تقسیم می‌شود. خالی: 2.</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>Padding added to the traffic, from 0 to 1; at most 0.2 is recommended.</source>
+        <translation>مقدار پدینگ افزوده به ترافیک، از 0 تا 1؛ حداکثر 0.2 توصیه می‌شود.</translation>
+    </message>
+    <message>
+        <source>Padding Rate</source>
+        <translation>نرخ پدینگ</translation>
+    </message>
+    <message>
+        <source>How the encrypted bytes look on the wire; the server accepts both.</source>
+        <translation>شکل بایت‌های رمزشده در شبکه؛ سرور هر دو را می‌پذیرد.</translation>
+    </message>
+    <message>
+        <source>Table Type</source>
+        <translation>نوع جدول</translation>
     </message>
 </context>
 <context>
@@ -5348,6 +5557,10 @@ Error: %2</source>
         <translation>استخراج پیکربندی</translation>
     </message>
     <message>
+        <source>Cannot write to: %1</source>
+        <translation>نوشتن در این مسیر ممکن نیست: %1</translation>
+    </message>
+    <message>
         <source>Open Network Settings</source>
         <translation>باز کردن تنظیمات شبکه</translation>
     </message>
@@ -5468,6 +5681,12 @@ Error: %2</source>
     <message>
         <source>The %1 list is turned off in this routing profile; turn it on and try again.</source>
         <translation>فهرست «%1» در این نمایهٔ مسیریابی خاموش است؛ آن را فعال کنید و دوباره تلاش کنید.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Routing rules use %n auto selector(s), %1 with a working profile</source>
+        <translation>
+            <numerusform>قوانین مسیریابی از %n انتخابگر خودکار استفاده می‌کنند که %1 تای آن‌ها پروفایل سالم دارند</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -5679,6 +5898,32 @@ Error: %2</source>
     <message>
         <source>SOCKS profiles that use the network gateway have no fixed server address to replace</source>
         <translation>نمایه‌های SOCKS که از درگاه شبکه استفاده می‌کنند نشانی سرور ثابتی برای جایگزینی ندارند</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; has no usable profile, so the routing rules that use it block their traffic</source>
+        <translation>«%1» هیچ پروفایل قابل استفاده‌ای ندارد، پس قوانین مسیریابی که از آن استفاده می‌کنند ترافیک خود را مسدود می‌کنند</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is idle — checks resume with the next connection</source>
+        <translation>«%1» بیکار است — بررسی‌ها با اتصال بعدی از سر گرفته می‌شوند</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is looking for a working profile among %2</source>
+        <translation>«%1» بین %2 پروفایل دنبال یک پروفایل سالم می‌گردد</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is on %2 (%3 working)</source>
+        <translation>«%1» روی %2 است (%3 سالم)</translation>
+    </message>
+    <message numerus="yes">
+        <source>[Auto selector] Left out %n profile(s) of &quot;%1&quot;: routing rules run at most %2 tunnels and Xray profiles of one selector.</source>
+        <translation>
+            <numerusform>[انتخابگر خودکار] %n پروفایل از «%1» کنار گذاشته شد: قوانین مسیریابی حداکثر %2 تونل و پروفایل Xray از یک انتخابگر را اجرا می‌کنند.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>[Auto selector] The routing rules that use &quot;%1&quot; block their traffic: %2</source>
+        <translation>[انتخابگر خودکار] قوانین مسیریابی که از «%1» استفاده می‌کنند ترافیک خود را مسدود می‌کنند: %2</translation>
     </message>
 </context>
 <context>
@@ -6009,12 +6254,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>قانون نقطهٔ پایانی</translation>
     </message>
     <message>
-        <source>Add a rule for each OpenVPN, OpenConnect, IKEv2 or SSTP hop behind this exit.</source>
-        <translation>برای هر هاپ OpenVPN، OpenConnect، IKEv2 یا SSTP پشت این خروجی یک قانون اضافه می‌کند.</translation>
+        <source>Add a rule for each OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale or NetBird hop behind this exit.</source>
+        <translation>برای هر هاپ OpenVPN، OpenConnect، IKEv2، SSTP، Tailscale یا NetBird پشت این خروجی یک قانون اضافه می‌کند.</translation>
     </message>
     <message>
-        <source>OpenVPN, OpenConnect, IKEv2 and SSTP profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
-        <translation>نمایه‌های OpenVPN، OpenConnect، IKEv2 و SSTP که همراه این نمایهٔ مسیریابی اجرا می‌شوند. هر کدام یک قانون نقطهٔ پایانی به فهرست اضافه می‌کند که می‌توانید جابه‌جایش کنید اما نمی‌توانید ویرایشش کنید.</translation>
+        <source>OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale and NetBird profiles started together with this routing profile. Each one adds an endpoint rule to the list, which you can move but not edit.</source>
+        <translation>نمایه‌های OpenVPN، OpenConnect، IKEv2، SSTP، Tailscale و NetBird که همراه این نمایهٔ مسیریابی اجرا می‌شوند. هر کدام یک قانون نقطهٔ پایانی به فهرست اضافه می‌کند که می‌توانید جابه‌جایش کنید اما نمی‌توانید ویرایشش کنید.</translation>
     </message>
 </context>
 <context>
@@ -6999,10 +7244,6 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>قوانین مسیریابی نمی‌توانند از زنجیرهٔ «%1» استفاده کنند: این زنجیره یک انتخابگر خودکار دارد، پس فقط قابل اجراست. خروجی دیگری انتخاب کنید.</translation>
     </message>
     <message>
-        <source>Autoselector profiles cannot be used as route rule outbound. They are inherently too heavy to be used as auxiliary outbounds.</source>
-        <translation>پروفایل‌های انتخابگر خودکار را نمی‌توان به‌عنوان خروجی قانون مسیریابی استفاده کرد. این پروفایل‌ها ذاتاً سنگین‌تر از آن هستند که به‌عنوان خروجی کمکی استفاده شوند.</translation>
-    </message>
-    <message>
         <source>Not a valid regular expression: %1 (at character %2).</source>
         <translation>عبارت باقاعدهٔ معتبر نیست: %1 (در نویسهٔ %2).</translation>
     </message>
@@ -7393,6 +7634,10 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>Throne نمی‌تواند این تنظیمات را ذخیره کند، بنابراین نادیده گرفته شدند: %1.</translation>
     </message>
     <message>
+        <source>Only the https and quic protocols are supported, so this server cannot be reached.</source>
+        <translation>فقط پروتکل‌های https و quic پشتیبانی می‌شوند، بنابراین نمی‌توان به این سرور متصل شد.</translation>
+    </message>
+    <message>
         <source>Throne has no OpenSSL fingerprint, so the default one is used.</source>
         <translation>Throne اثر انگشت OpenSSL ندارد، بنابراین از اثر انگشت پیش‌فرض استفاده می‌شود.</translation>
     </message>
@@ -7595,6 +7840,46 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>XTLS Vision cannot be used with the raw TCP HTTP header; clear the flow.</source>
         <translation>XTLS Vision را نمی‌توان با سرآیند خام HTTP روی TCP به کار برد؛ مقدار flow را پاک کنید.</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; cannot carry the handshake of &quot;%2&quot;, because it runs through that profile itself.</source>
+        <translation>«%1» نمی‌تواند دست‌دهی «%2» را حمل کند، چون خودش از همان پروفایل عبور می‌کند.</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; cannot carry the handshake of &quot;%2&quot;, because it does not support UDP.</source>
+        <translation>«%1» نمی‌تواند دست‌دهی «%2» را حمل کند، چون از UDP پشتیبانی نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; cannot carry the handshake of &quot;%2&quot;; pick another profile.</source>
+        <translation>«%1» نمی‌تواند دست‌دهی «%2» را حمل کند؛ پروفایل دیگری انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>The profile that carries the handshake of &quot;%1&quot; has been deleted; pick another one.</source>
+        <translation>پروفایلی که دست‌دهی «%1» را حمل می‌کرد حذف شده است؛ پروفایل دیگری انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Must be a number from 0 to 1, for example 0.1.</source>
+        <translation>باید عددی از 0 تا 1 باشد، برای مثال 0.1.</translation>
+    </message>
+    <message>
+        <source>With the HTTP mask, everything over QUIC means HTTP/3, which needs TLS.</source>
+        <translation>با پوشش HTTP، «همه چیز روی QUIC» به معنی HTTP/3 است که به TLS نیاز دارد.</translation>
+    </message>
+    <message>
+        <source>Only Sudoku v2 is supported; this profile is for v1.</source>
+        <translation>فقط Sudoku v2 پشتیبانی می‌شود؛ این پروفایل برای v1 است.</translation>
+    </message>
+    <message>
+        <source>The path of the HTTP mask address is not supported, so it was ignored.</source>
+        <translation>مسیر در نشانی پوشش HTTP پشتیبانی نمی‌شود، بنابراین نادیده گرفته شد.</translation>
+    </message>
+    <message>
+        <source>TLS is used only with the HTTP mask, so it is ignored.</source>
+        <translation>TLS فقط با پوشش HTTP استفاده می‌شود، بنابراین نادیده گرفته می‌شود.</translation>
+    </message>
+    <message>
+        <source>Removed the NetBird state folder from the imported configuration: it could reuse the NetBird device of another profile. The default state folder is used instead.</source>
+        <translation>پوشهٔ وضعیت NetBird از پیکربندی واردشده حذف شد: ممکن بود دستگاه NetBird نمایهٔ دیگری را دوباره به کار ببرد. به‌جای آن از پوشهٔ وضعیت پیش‌فرض استفاده می‌شود.</translation>
     </message>
 </context>
 <context>
@@ -7929,6 +8214,14 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Using tier %1: %2.</source>
         <translation>استفاده از سطح %1: %2.</translation>
+    </message>
+    <message>
+        <source>%1 (routing rules)</source>
+        <translation>%1 (قوانین مسیریابی)</translation>
+    </message>
+    <message>
+        <source>Only routing rules use this selector, so it keeps up with %1 profiles at a time and moves on to the next ones when all of them fail.</source>
+        <translation>فقط قوانین مسیریابی از این انتخابگر استفاده می‌کنند، پس هر بار %1 پروفایل را زیر نظر دارد و وقتی همه از کار بیفتند سراغ بعدی‌ها می‌رود.</translation>
     </message>
 </context>
 <context>
@@ -8446,8 +8739,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>نمایش یا پنهان کردن تنظیمات پیشرفته.</translation>
     </message>
     <message>
-        <source>Advanced ▾</source>
-        <translation>پیشرفته ▾</translation>
+        <source>Advanced</source>
+        <translation>پیشرفته</translation>
     </message>
     <message>
         <source>Exit countries from the exit IP test, e.g. DE,NL or !RU; untested profiles are skipped.</source>
@@ -8488,10 +8781,6 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Each new connection may use a different profile and exit IP.</source>
         <translation>هر اتصال جدید ممکن است از نمایه و IP خروجی دیگری استفاده کند.</translation>
-    </message>
-    <message>
-        <source>Advanced ▴</source>
-        <translation>پیشرفته ▴</translation>
     </message>
     <message>
         <source>Only reaching</source>
@@ -9554,6 +9843,30 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Disable</source>
         <translation>غیرفعال کردن</translation>
     </message>
+    <message>
+        <source>Right-click to import from the clipboard</source>
+        <translation>برای وارد کردن از کلیپ‌بورد راست‌کلیک کنید</translation>
+    </message>
+    <message>
+        <source>Import from clipboard</source>
+        <translation>وارد کردن از کلیپ‌بورد</translation>
+    </message>
+    <message>
+        <source>The clipboard has no routing rule in JSON.</source>
+        <translation>در کلیپ‌بورد هیچ قانون مسیریابی به صورت JSON نیست.</translation>
+    </message>
+    <message>
+        <source>Imported with warnings</source>
+        <translation>با هشدار وارد شد</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>خروجی گرفتن</translation>
+    </message>
+    <message>
+        <source>Copied!</source>
+        <translation>کپی شد!</translation>
+    </message>
 </context>
 <context>
     <name>DialogPresetSettings</name>
@@ -9583,6 +9896,22 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Open in browser</source>
         <translation>باز کردن در مرورگر</translation>
+    </message>
+    <message>
+        <source>Get a new code</source>
+        <translation>دریافت کد جدید</translation>
+    </message>
+    <message>
+        <source>Sign in at the address below. This window closes once the server accepts it.</source>
+        <translation>در نشانی زیر وارد شوید. این پنجره پس از پذیرش سرور بسته می‌شود.</translation>
+    </message>
+    <message>
+        <source>The sign-in code expired.</source>
+        <translation>کد ورود منقضی شد.</translation>
+    </message>
+    <message>
+        <source>Code: %1</source>
+        <translation>کد: %1</translation>
     </message>
 </context>
 <context>

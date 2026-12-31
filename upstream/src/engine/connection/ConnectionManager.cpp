@@ -55,6 +55,10 @@ namespace Engine {
         m_coordinator->applyPendingRestart();
     }
 
+    void ConnectionManager::restartCore() {
+        m_coordinator->restartCore();
+    }
+
     void ConnectionManager::setBootStart(const StartRequest &request) {
         m_coordinator->setBootStart(request);
     }
@@ -83,8 +87,16 @@ namespace Engine {
                 setSystemProxy(true, ModeChange{.save = false});
             }
             if ((settings->remember_enable && settings->remember_tun) || settings->flag_restart_tun_on) {
-                setTun(true, ModeChange{.save = settings->flag_restart_tun_on});
+                const ModeChange change{.save = settings->flag_restart_tun_on};
                 settings->flag_restart_tun_on = false;
+                if (settings->kill_switch && !tunPrivileged()) {
+                    // A kill switch refused for the same missing rights asks for them itself, and the core restarts once it has them.
+                    Sys::KillSwitch::instance()->whenSettled(this, [this, change](bool) {
+                        if (!Sys::KillSwitch::instance()->failedForPrivileges()) setTun(true, change);
+                    });
+                } else {
+                    setTun(true, change);
+                }
             }
         }
         m_coordinator->takeCoreStart(profileId, m_tunRestoreHeld, tunHoldWhy);

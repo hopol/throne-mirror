@@ -45,6 +45,9 @@ namespace Engine::Bootstrap {
     // Sets the application name first, since AppConfigLocation depends on it. Creates wd and wd/config; a relative -appdata resolves against relativeBase.
     DataDir ResolveDataDir(const QStringList &arguments, const QDir &relativeBase);
 
+    // The data dir in use is the fallback of an unwritable install dir, so a launch without -appdata comes back to it.
+    bool PinnedToUserDataDir();
+
     QString InstanceServerName(const QDir &wd);
 
     // An explicit -appdata dir used to keep its Xray geo assets in AppConfigLocation; copies the ones it lacks.
@@ -99,7 +102,7 @@ namespace Engine::Bootstrap {
     // A no-op elsewhere.
     void AttachParentConsole();
 
-    // CWD to <config>, temp wipe, legacy geo assets, start epoch, initDB, Tailscale state folders, log level and limits, stats DB, launch
+    // CWD to <config>, temp wipe, legacy geo assets, start epoch, initDB, Tailscale and NetBird state folders, log level and limits, stats DB, launch
     // flags.
     // Throws when a database cannot be opened; DescribeDatabaseFailure puts that into words.
     void OpenDataDir(const DataDir &dataDir, const QStringList &arguments);

@@ -100,7 +100,7 @@ namespace Engine {
             const auto ent = m_state->running();
             if (ent == nullptr || !ent->runningCountryInfo.isEmpty()) return;
             // A VPN that holds the "proxy" tag is the exit itself, and "Only route advertised network" rejects this probe.
-            if (Stats::VpnEndpointProfileID(QStringLiteral("proxy")) < 0) lookupExitCountry(ent);
+            if (!Stats::VpnStateHidesCountry(QStringLiteral("proxy"))) lookupExitCountry(ent);
         });
     }
 
@@ -312,6 +312,11 @@ namespace Engine {
                 if (error.contains("configure tun interface")) {
                     finish(StartOutcome::TunFailed, error);
                     if (!resolved.interactive) return false;
+                    // Missing beside the core, or not the build it wants: resetting the core cannot mend that.
+                    if (error.contains("wintun.dll")) {
+                        runOnUiThread([=, this] { policy()->startFailed(resolved, StartOutcome::TunFailed, "LoadConfig return error", error); });
+                        return false;
+                    }
                     if (error.contains("open existing adapter")) {
                         runOnUiThread([=, this] {
                             policy()->offerLeftoverTunAdapterRetry(error, [=, this, self = QPointer<StartCoordinator>(this)](bool retry) {
@@ -336,7 +341,7 @@ namespace Engine {
                 return false;
             }
             m_stats->beginRun(result->chainGroups);
-            m_autoSelector->noteBuilt(ent, result->autoSelectors);
+            m_autoSelector->noteBuilt(ent, *result);
 
             m_state->setResumeTarget(ent->id, true);
             // Must land after the stop this start may have run first: that stop clears the map.
@@ -635,6 +640,15 @@ namespace Engine {
         if (startInFlight()) return;
         // A requested restart leaves the hint to the start: it stays unless that start covers it.
         if (!restart(m_state->resumeTarget(), true, 0)) clearRestartNeeded();
+    }
+
+    void StartCoordinator::restartCore() {
+        ENGINE_CHECK_MAIN_THREAD();
+        const int waiting = m_core->startWhenUp();
+        const int id = waiting >= 0 ? waiting : m_state->resumeTarget();
+        if (!m_core->resetCore(true) || id < 0 || m_pending.core.profileId == id) return;
+        // Parked as interactive: coreStarted alone would start it silently, as after a crash.
+        supersedePending(m_pending.core, StartRequest{id, true});
     }
 
     void StartCoordinator::failStart(const StartRequest &request, StartOutcome outcome, const QString &title, const QString &error) {

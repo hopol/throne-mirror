@@ -319,6 +319,7 @@ private:
         QList<int> profileIds;
         int total = 0;
         qint64 sinceSecs = 0;
+        QString groupName;
     };
     QMutex m_testPanelMu;
     TestPanelSeed m_testPanel;
@@ -440,6 +441,9 @@ private:
 
     void focusProfilesTable(bool selectFirst);
 
+    // With nothing selected, selects the profile Start would use, or the first row when it is not listed.
+    void selectProfileToStart();
+
     void show_running_profile();
 
     // Switches to the profile's group, selects it, scrolls to it if needed and pulses its row.
@@ -504,6 +508,8 @@ private:
 
     void keyPressEvent(QKeyEvent *event) override;
 
+    bool focusNextPrevChild(bool next) override;
+
     void closeEvent(QCloseEvent *event) override;
 
     void changeEvent(QEvent *event) override;
@@ -519,6 +525,12 @@ private:
     void dropEvent(QDropEvent* event) override;
 
     void applyLogBrowserFont();
+
+    // The Throne theme spaces the window's rows itself; every other theme keeps the form's layout.
+    void applyThemeLayout();
+    bool m_lookLayout = false;
+    QString m_toolButtonSheet;
+    [[nodiscard]] QList<QToolButton *> topBarButtons() const;
 
     void applyTopBarMetrics();
     bool usesTightLabels() const;

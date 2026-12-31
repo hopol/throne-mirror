@@ -217,6 +217,10 @@ set(PROJECT_SOURCES
 
         include/ui/setting/ThemeManager.hpp
         src/ui/setting/ThemeManager.cpp
+        include/ui/setting/ThroneLook.hpp
+        src/ui/setting/ThroneLook.cpp
+        include/ui/setting/ThroneStyle.hpp
+        src/ui/setting/ThroneStyle.cpp
         src/ui/setting/Icon.cpp
 
         src/ui/mainWindow/mainwindow_setup.cpp
@@ -259,12 +263,16 @@ set(PROJECT_SOURCES
         src/ui/widget/MuxSettingsWidget.cpp
         include/ui/widget/ResolverSourceWidget.h
         src/ui/widget/ResolverSourceWidget.cpp
+        include/ui/widget/DisclosureButton.hpp
+        src/ui/widget/DisclosureButton.cpp
         include/ui/widget/ElidingLabel.hpp
         src/ui/widget/ElidingLabel.cpp
         include/ui/widget/DataView.hpp
         src/ui/widget/DataView.cpp
         include/ui/widget/BusySpinner.hpp
         src/ui/widget/BusySpinner.cpp
+        include/ui/widget/DnsAddressCompleter.h
+        src/ui/widget/DnsAddressCompleter.cpp
         include/ui/widget/DnsServerListEdit.h
         src/ui/widget/DnsServerListEdit.cpp
         include/ui/widget/json/JsonTree.h
@@ -321,6 +329,8 @@ set(PROJECT_SOURCES
         include/ui/utils/MyPlainTextEdit.h
         include/ui/utils/GuiUtils.hpp
         src/ui/utils/GuiUtils.cpp
+        include/ui/utils/SearchListPopup.h
+        src/ui/utils/SearchListPopup.cpp
         include/ui/utils/PemDialog.h
         src/ui/utils/PemDialog.cpp
         include/ui/utils/Disclosure.hpp
@@ -372,6 +382,12 @@ set(PROJECT_SOURCES
         include/ui/profile/edit_snell.h
         src/ui/profile/edit_snell.cpp
         include/ui/profile/edit_snell.ui
+        include/ui/profile/edit_sudoku.h
+        src/ui/profile/edit_sudoku.cpp
+        include/ui/profile/edit_sudoku.ui
+        include/ui/profile/edit_netbird.h
+        src/ui/profile/edit_netbird.cpp
+        include/ui/profile/edit_netbird.ui
         include/ui/profile/edit_tailscale.h
         src/ui/profile/edit_tailscale.cpp
         include/ui/profile/edit_tailscale.ui
@@ -418,6 +434,9 @@ set(PROJECT_SOURCES
         include/ui/profile/edit_wireguard_amnezia.h
         src/ui/profile/edit_wireguard_amnezia.cpp
         include/ui/profile/edit_wireguard_amnezia.ui
+
+        include/ui/profile/HandshakePicker.h
+        src/ui/profile/HandshakePicker.cpp
 
         include/ui/profile/edit_masque.h
         src/ui/profile/edit_masque.cpp
@@ -644,12 +663,14 @@ set(PROJECT_SOURCES
         include/configs/outbounds/anyTLS.h
         include/configs/outbounds/mieru.h
         include/configs/outbounds/snell.h
+        include/configs/outbounds/sudoku.h
         include/configs/outbounds/ssh.h
         
         # outbounds impl
         src/configs/outbounds/anyTLS.cpp
         src/configs/outbounds/mieru.cpp
         src/configs/outbounds/snell.cpp
+        src/configs/outbounds/sudoku.cpp
         src/configs/outbounds/http.cpp
         src/configs/outbounds/hysteria.cpp
         src/configs/outbounds/shadowsocks.cpp
@@ -676,6 +697,10 @@ set(PROJECT_SOURCES
         src/configs/outbounds/ikev2.cpp
         include/configs/outbounds/sstp.h
         src/configs/outbounds/sstp.cpp
+        include/configs/outbounds/netbird.h
+        src/configs/outbounds/netbird.cpp
+        include/configs/common/NodeState.h
+        src/configs/common/NodeState.cpp
         include/configs/outbounds/dnstt.h
         src/configs/outbounds/dnstt.cpp
         include/configs/outbounds/masterdns.h
@@ -969,8 +994,12 @@ set_property(SOURCE "3rdparty/SQLiteCpp/src/sqlite3.c" PROPERTY SKIP_UNITY_BUILD
 set_property(SOURCE "3rdparty/monocypher/monocypher.c" PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
 # Listed mid-way, they would regroup every MSVC unity batch after them.
 set_property(SOURCE src/ui/utils/ProfilesTableMotion.cpp src/ui/utils/MotionPrefs.cpp src/ui/widget/DataView.cpp src/ui/widget/BusySpinner.cpp
+             src/ui/widget/DisclosureButton.cpp src/ui/widget/DnsAddressCompleter.cpp
              src/api/DataStream.cpp src/ui/utils/PemDialog.cpp src/configs/common/Pem.cpp
-             src/configs/HopPath.cpp PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
+             src/configs/HopPath.cpp src/ui/utils/SearchListPopup.cpp src/ui/profile/HandshakePicker.cpp
+             src/configs/outbounds/sudoku.cpp src/ui/profile/edit_sudoku.cpp
+             src/configs/common/NodeState.cpp src/configs/outbounds/netbird.cpp src/ui/profile/edit_netbird.cpp
+             src/ui/setting/ThroneLook.cpp src/ui/setting/ThroneStyle.cpp PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
 
 # Verified to link. OMIT_VIRTUALTABLE/VIEW/ANALYZE/CTE/WINDOWFUNC/DECLTYPE all break this build.
 target_compile_definitions(Throne PRIVATE
@@ -1001,6 +1030,7 @@ set(TS_FILES
         res/translations/fa_IR.ts
         res/translations/ru_RU.ts
         res/translations/ar_SA.ts
+        res/translations/pt_BR.ts
 )
 set(LUPDATE_OPTIONS
         -locations none -no-obsolete

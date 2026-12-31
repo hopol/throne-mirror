@@ -170,6 +170,10 @@ RouteItem::RouteItem(QWidget *parent, const std::shared_ptr<Configs::RouteProfil
         recordStep();
     });
     connect(rulesPage, &RouteRulesPage::openEndpointsRequested, this, [this] { ui->tabWidget->setCurrentWidget(ui->endpointsTab); });
+    // A click on a tab leaves the focus where it was, and Ctrl+V would paste a rule's JSON into the name.
+    connect(ui->tabWidget, &QTabWidget::tabBarClicked, this, [this](int index) {
+        if (index == ui->tabWidget->indexOf(ui->rulesTab)) QTimer::singleShot(0, rulesPage, &RouteRulesPage::focusList);
+    });
     // Deferred: both come from the page's own handlers, and syncing the endpoints reloads the page.
     connect(rulesPage, &RouteRulesPage::endpointRemovalRequested, this, [this](int profileId) {
         QTimer::singleShot(0, this, [this, profileId] { removeEndpointRow(profileId); });
@@ -435,7 +439,7 @@ void RouteItem::addEndpointRow(int profileId, bool innerHops) {
     if (hasInnerHops) {
         row.toggle = new QCheckBox(tr("Allow routing to inner hops"), frame);
         row.toggle->setChecked(row.innerHops);
-        row.toggle->setToolTip(tr("Add a rule for each OpenVPN, OpenConnect, IKEv2 or SSTP hop behind this exit."));
+        row.toggle->setToolTip(tr("Add a rule for each OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale or NetBird hop behind this exit."));
         connect(row.toggle, &QCheckBox::toggled, this, [this, profileId](const bool on) {
             for (auto& listedRow : endpointRows) {
                 if (listedRow.profileId == profileId) listedRow.innerHops = on;

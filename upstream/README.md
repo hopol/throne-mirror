@@ -47,6 +47,7 @@ brew install --cask throneproj/tap/throne
 - AnyTLS
 - Mieru
 - Snell
+- Sudoku (v2)
 - NaïveProxy
 - TrustTunnel
 - ShadowTLS
@@ -61,6 +62,7 @@ brew install --cask throneproj/tap/throne
 - OpenVPN/OpenConnect
 - IKEv2
 - SSTP
+- NetBird
 - Custom Outbound (Both sing-box and Xray)
 - Custom Config (Both sing-box and Xray)
 - Chaining outbounds

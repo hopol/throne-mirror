@@ -23,7 +23,6 @@
 #include "include/engine/services/GroupService.h"
 #include "include/engine/services/SettingsService.h"
 #include "include/engine/services/StatsService.h"
-#include "include/engine/supervisor/CoreSupervisor.h"
 #include "include/engine/vpn/VpnAuthController.h"
 #include "include/global/PeriodicRunner.hpp"
 #include "include/global/Logger.hpp"
@@ -95,6 +94,7 @@ MainWindow *UI_InitMainWindow() {
 }
 
 static bool themeUsesDarkLog(const QString &theme) {
+    if (const auto *look = themeManager()->look()) return look->dark;
     const auto lower = theme.toLower();
     if (lower.contains("vista") || lower.contains("flatgray") || lower.contains("lightblue") || lower.contains("softpink")) {
         return false;
@@ -259,6 +259,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(themeManager(), &ThemeManager::themeChanged, this, [=,this](const QString& theme){
         setLogHighlighter(themeUsesDarkLog(theme));
         applyLogBrowserFont();
+        applyThemeLayout();
         scheduleProxyListRefresh();
     });
     SetUserLogSink([=,this](const QString &log) {
@@ -359,7 +360,10 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->toolButton_tools->setMenu(ui->menuTools);
     ui->toolButton_program->installEventFilter(this);
 
+    ui->checkBox_VPN->setProperty("lookMode", static_cast<int>(ThroneLook::Mode::Tun));
+    ui->checkBox_SystemProxy->setProperty("lookMode", static_cast<int>(ThroneLook::Mode::SystemProxy));
     designMinimumSize = minimumSize();
+    applyThemeLayout();
     applyTopBarMetrics();
 
     ui->menubar->setVisible(false);
@@ -830,7 +834,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(ui->actionHide_window, &QAction::triggered, this, [=, this](){ HideWindow(this); });
     connect(ui->menu_open_config_folder, &QAction::triggered, this, [=,this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QDir::currentPath())); });
     connect(ui->menu_open_dashboard, &QAction::triggered, this, [=,this] { OpenDashboard(); });
-    connect(ui->actionRestart_Proxy, &QAction::triggered, this, [=,this] { supervisor()->resetCore(); });
+    connect(ui->actionRestart_Proxy, &QAction::triggered, this, [=,this] { connection()->restartCore(); });
     connect(ui->actionRestart_Program, &QAction::triggered, this, [=,this] { MW_dialog_message(MwMessage::RestartProgram, {}); });
     connect(ui->actionShow_window, &QAction::triggered, this, [=,this] { ActivateWindow(this); });
     connect(ui->actionRemember_last_proxy, &QAction::triggered, this, [=,this](bool checked) {

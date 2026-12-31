@@ -33,6 +33,7 @@
 #include "include/sys/KillSwitch.hpp"
 #include "include/ui/app/GuiStartup.h"
 #include "include/ui/setting/Icon.hpp"
+#include "include/ui/setting/ThemeManager.hpp"
 #include "include/ui/stats/dialog_auto_selector.h"
 #include "include/ui/utils/LatencyGrade.h"
 #include "include/ui/utils/ProfilesTableFilterHeader.h"
@@ -54,6 +55,17 @@ namespace {
         const auto group = Configs::dataManager->groupsRepo->GetGroup(running->gid);
         return {group != nullptr ? group->name : QString(), vpnExitState.isEmpty() ? running->runningCountryInfo : vpnExitState};
     }
+
+    // Empty when the profiles are not all of one group.
+    QString testGroupName(const QList<int> &profileIds) {
+        if (profileIds.isEmpty()) return {};
+        const auto first = Configs::dataManager->profilesRepo->GetProfile(profileIds.first());
+        const auto group = first != nullptr ? Configs::dataManager->groupsRepo->GetGroup(first->gid) : nullptr;
+        if (group == nullptr) return {};
+        const auto members = group->Profiles();
+        const QSet<int> known(members.cbegin(), members.cend());
+        return std::ranges::all_of(profileIds, [&known](int id) { return known.contains(id); }) ? group->name : QString();
+    }
 }
 
 bool MainWindow::usesTightLabels() const {
@@ -61,11 +73,49 @@ bool MainWindow::usesTightLabels() const {
     return locale.startsWith("zh") || locale.startsWith("ru");
 }
 
+void MainWindow::applyThemeLayout() {
+    ui->profilesTableView->applyLook();
+    const bool look = themeManager()->look() != nullptr;
+    if (look == m_lookLayout) return;
+    m_lookLayout = look;
+
+    auto *rows = static_cast<QBoxLayout *>(centralWidget()->layout());
+    auto *top = ui->horizontalLayout_2;
+    auto *status = ui->horizontalLayout;
+    if (look) {
+        m_toolButtonSheet = ui->toolButton_program->styleSheet();
+        rows->setContentsMargins(10, 8, 10, 6);
+        status->setContentsMargins(2, 0, 2, 0);
+        const int start = top->indexOf(ui->toolButton_startstop);
+        top->insertSpacing(start + 1, 6);
+        top->insertSpacing(start, 8);
+    } else {
+        rows->unsetContentsMargins();
+        status->unsetContentsMargins();
+        const int start = top->indexOf(ui->toolButton_startstop);
+        delete top->takeAt(start + 1);
+        delete top->takeAt(start - 1);
+    }
+    rows->setSpacing(look ? 5 : -1);
+    top->setSpacing(look ? 4 : -1);
+    ui->verticalLayout_4->setSpacing(look ? 6 : -1);
+
+    status->setStretchFactor(ui->label_running, look ? 8 : 0);
+    status->setStretchFactor(ui->label_inbound, look ? 7 : 0);
+    status->setStretchFactor(ui->label_speed, look ? 5 : 0);
+
+    // The panes frame them.
+    for (QFrame *view : std::initializer_list<QFrame *>{ui->masterLogBrowser, ui->connections}) view->setFrameShape(look ? QFrame::NoFrame : QFrame::StyledPanel);
+    for (QToolButton *button : topBarButtons()) button->setStyleSheet(look ? QString() : m_toolButtonSheet);
+    applyTopBarMetrics();
+}
+
+QList<QToolButton *> MainWindow::topBarButtons() const {
+    return {ui->toolButton_program, ui->toolButton_preferences, ui->toolButton_testing, ui->toolButton_routing, ui->toolButton_tools};
+}
+
 void MainWindow::applyTopBarMetrics() {
-    const QList<QToolButton*> menuButtons = {
-        ui->toolButton_program, ui->toolButton_preferences, ui->toolButton_testing,
-        ui->toolButton_routing, ui->toolButton_tools,
-    };
+    const QList<QToolButton*> menuButtons = topBarButtons();
     // Drop the previous run's floor: a stale minimum gets baked into minimumSizeHint() below.
     for (auto* b : menuButtons) b->setMinimumWidth(0);
 
@@ -80,6 +130,10 @@ void MainWindow::applyTopBarMetrics() {
         uniformButtonWidth += 2 * fontMetrics().horizontalAdvance(' ');
     }
     for (auto* b : menuButtons) b->setMinimumWidth(uniformButtonWidth);
+
+    // Without room for long speeds, the row would shift with every digit.
+    const QString speed = QStringLiteral("888.88 KiB↑ 888.88 KiB↓");
+    ui->label_speed->setMinimumWidth(m_lookLayout ? ui->label_speed->fontMetrics().size(0, QObject::tr("Proxy: %1\nDirect: %2").arg(speed, speed)).width() : 0);
 
     auto* centralLayout = centralWidget()->layout();
     // Nested layouts keep stale minimums until the next layout pass.
@@ -115,26 +169,27 @@ void MainWindow::UpdateDataView(bool force)
 
 void MainWindow::testPanelSeeded(Engine::TestKind kind, int totalProfiles, const QList<int> &profileIds)
 {
+    const QString groupName = testGroupName(profileIds);
     {
         QMutexLocker lock(&m_testPanelMu);
-        m_testPanel = {kind, profileIds, totalProfiles, QDateTime::currentSecsSinceEpoch()};
+        m_testPanel = {kind, profileIds, totalProfiles, QDateTime::currentSecsSinceEpoch(), groupName};
     }
     int column = -1;
     switch (kind) {
         case Engine::TestKind::Latency:
-            dataViewGenerator_.seedLatencyTest(kind, totalProfiles);
+            dataViewGenerator_.seedLatencyTest(kind, totalProfiles, groupName);
             column = ProfilesTableModel::ColLatency;
             break;
         case Engine::TestKind::Ip:
-            dataViewGenerator_.seedLatencyTest(kind, totalProfiles);
+            dataViewGenerator_.seedLatencyTest(kind, totalProfiles, groupName);
             column = ProfilesTableModel::ColExitIP;
             break;
         case Engine::TestKind::Service:
-            dataViewGenerator_.seedLatencyTest(kind, totalProfiles);
+            dataViewGenerator_.seedLatencyTest(kind, totalProfiles, groupName);
             column = ProfilesTableModel::ColExitIP;
             break;
         case Engine::TestKind::Speed:
-            dataViewGenerator_.seedSpeedTest(totalProfiles);
+            dataViewGenerator_.seedSpeedTest(totalProfiles, groupName);
             column = ProfilesTableModel::ColSpeed;
             break;
     }
@@ -191,6 +246,7 @@ std::optional<DataViewGenerator::TestSummary> MainWindow::testSummary()
     }
     DataViewGenerator::TestSummary summary;
     summary.kind = seed.kind;
+    summary.groupName = seed.groupName;
     summary.stopped = dataViewGenerator_.testsStopping();
     summary.total = seed.total;
     summary.counts = dataViewGenerator_.testCounts();
@@ -272,10 +328,18 @@ void MainWindow::setDownloadReport(const DownloadProgressReport& report, bool sh
 
 void MainWindow::refresh_auto_selector_view()
 {
-    const auto view = Stats::autoSelectorMonitor->Snapshot();
-    dataViewGenerator_.setAutoSelectorStatus(view.valid ? view.summary() : QString(),
-                                                 view.valid ? view.detail() : QString());
-    ui->actionAuto_Selector->setVisible(view.valid);
+    const auto views = Stats::autoSelectorMonitor->Snapshots();
+    QString summary, detail;
+    // The main profile's comes first.
+    if (views.size() == 1 || (!views.isEmpty() && !views.first().forRule)) {
+        summary = views.first().summary();
+        detail = views.first().detail();
+    } else if (!views.isEmpty()) {
+        const auto working = std::ranges::count_if(views, [](const Stats::AutoSelectorView &view) { return view.membersAlive > 0; });
+        summary = tr("Routing rules use %n auto selector(s), %1 with a working profile", nullptr, static_cast<int>(views.size())).arg(working);
+    }
+    dataViewGenerator_.setAutoSelectorStatus(summary, detail);
+    ui->actionAuto_Selector->setVisible(!views.isEmpty());
     UpdateDataView();
     if (m_autoSelectorDialog != nullptr) m_autoSelectorDialog->refresh();
 }

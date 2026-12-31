@@ -97,9 +97,6 @@ namespace RouteEditor {
 
             ProfileCache next;
             for (const auto& [id, name] : Configs::dataManager->profilesRepo->GetAllProfileIDNameMapped()) next.names.insert(id, displayName(id, name));
-            // A selector moves between servers on its own, so a rule cannot pin traffic to it; existing rules still show its name.
-            const auto selectorIDs = Configs::dataManager->profilesRepo->GetProfileIdsByType(QStringLiteral("autoselector"));
-            const QSet<int> selectors(selectorIDs.cbegin(), selectorIDs.cend());
             for (const int groupId : Configs::dataManager->groupsRepo->GetGroupsTabOrder()) {
                 const auto group = Configs::dataManager->groupsRepo->GetGroup(groupId);
                 if (group == nullptr) continue;
@@ -107,7 +104,7 @@ namespace RouteEditor {
                     const auto it = next.names.constFind(profileId);
                     if (it == next.names.cend()) continue;
                     const QString label = QStringLiteral("[%1] %2").arg(group->name, it.value());
-                    if (!selectors.contains(profileId)) next.choices.append({label, profileId});
+                    next.choices.append({label, profileId});
                     if (!next.labels.contains(profileId)) next.labels.insert(profileId, label);
                 }
             }
@@ -443,6 +440,12 @@ namespace RouteEditor {
         return QColor::fromRgbF(static_cast<float>(c.redF() * amount + b.redF() * (1 - amount)),
                                 static_cast<float>(c.greenF() * amount + b.greenF() * (1 - amount)),
                                 static_cast<float>(c.blueF() * amount + b.blueF() * (1 - amount)));
+    }
+
+    QColor SelectionTint(double amount) {
+        if (const auto* look = themeManager()->look()) return look->wash(look->selected);
+        const auto& tokens = themeManager()->tokens;
+        return Mix(tokens.accent, tokens.surface, amount);
     }
 
     void PaintPill(QPainter* painter, const QRect& rect, const QString& text, Tone tone) {
